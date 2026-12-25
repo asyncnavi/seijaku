@@ -15,4 +15,8 @@ export const PRESETS: readonly PresetInfo[] = [
   { id: "undertow", name: "Undertow", category: "Deep Work", description: "A deep, moving current with no notes" },
   { id: "long-horizon", name: "Long Horizon", category: "Deep Work", description: "Slow, wide chords that change one note at a time" },
   { id: "tape-loom", name: "Tape Loom", category: "Deep Work", description: "Warm, worn synth chords" },
+  { id: "steady-state", name: "Steady State", category: "Debugging", description: "Unchanging, dark noise" },
+  { id: "idle-loop", name: "Idle Loop", category: "Debugging", description: "A soft, slow pulse over quiet noise" },
+  { id: "cold-aisle", name: "Cold Aisle", category: "Debugging", description: "Server room air and a faint hum" },
+  { id: "watchpoint", name: "Watchpoint", category: "Debugging", description: "One still chord with shifting balance" },
 ];

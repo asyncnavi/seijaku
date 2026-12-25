@@ -5,11 +5,15 @@ use crate::{
     preset::{Bed, Drops, Harmony, Hold, Pad, Part, Preset, Score, Shape, Space, Sway, Timbre, Wave, Wind},
 };
 
-pub static PRESETS: [Preset; 4] = [
+pub static PRESETS: [Preset; 8] = [
     MIDNIGHT_KERNEL,
     UNDERTOW,
     LONG_HORIZON,
     TAPE_LOOM,
+    STEADY_STATE,
+    IDLE_LOOP,
+    COLD_AISLE,
+    WATCHPOINT,
 ];
 
 const EMPTY: Preset = Preset {
@@ -115,5 +119,66 @@ const TAPE_LOOM: Preset = Preset {
     space: Space::hall(4.0, 3000.0, 0.45),
     evolution: &[Lane { target: Target::PadCutoff, shape: Move::Hill { start: 5.0, peak: 45.0, end: 85.0 }, depth: 0.35 }],
     gain_db: -23.6,
+    ..EMPTY
+};
+
+// ---------------------------------------------------------------- Debugging
+
+const STEADY_STATE: Preset = Preset {
+    id: "steady-state",
+    beds: &[Bed { level_db: 0.0, slope: -8.0, low_hz: 190.0, high_hz: 8000.0, correlation: 0.5, drift: Sway::STILL }],
+    gain_db: -25.1,
+    ..EMPTY
+};
+
+const IDLE_LOOP: Preset = Preset {
+    id: "idle-loop",
+    beds: &[Bed { level_db: 0.0, slope: -4.0, low_hz: 140.0, high_hz: 4000.0, correlation: 0.6, drift: sway(1.0, 30.0, 60.0) }],
+    score: Score::Pulse {
+        bpm: 50.0,
+        note: 57,
+        part: &Part {
+            timbre: Timbre::Partials {
+                partials: &[(1.0, 0.0, 1.4), (2.0, -18.0, 0.9), (3.0, -26.0, 0.6)],
+                attack: 0.09,
+                cutoff_hz: 2000.0,
+            },
+            level_db: 12.0,
+            pan: 0.0,
+            reverb: 0.25,
+            delay: 0.0,
+        },
+    },
+    space: Space::hall(2.5, 2500.0, 0.0),
+    evolution: &[wander(Target::NoteLevel, 10.0, 10.0, 1.5)],
+    gain_db: -26.6,
+    ..EMPTY
+};
+
+const COLD_AISLE: Preset = Preset {
+    id: "cold-aisle",
+    beds: &[
+        Bed { level_db: 0.0, slope: -3.5, low_hz: 120.0, high_hz: 7000.0, correlation: 0.05, drift: sway(0.8, 40.0, 90.0) },
+        Bed { level_db: -4.0, slope: 0.0, low_hz: 650.0, high_hz: 1100.0, correlation: 0.2, drift: sway(0.8, 40.0, 90.0) },
+    ],
+    hum: &[(55.0, -15.0), (110.0, -13.0), (165.0, -20.0)],
+    evolution: &[wander(Target::SecondBed, 15.0, 15.0, 1.5)],
+    gain_db: -28.4,
+    ..EMPTY
+};
+
+const WATCHPOINT: Preset = Preset {
+    id: "watchpoint",
+    beds: &[Bed { level_db: -10.0, slope: -4.0, low_hz: 120.0, high_hz: 3000.0, correlation: 0.4, drift: Sway::STILL }],
+    harmony: Harmony::Fixed(&[48, 55, 57, 62, 67]),
+    pad: Some(Pad {
+        wave: Wave::Sines { partials: 4, falloff_db: 9.0 },
+        cutoff_hz: 1800.0,
+        sway: sway(4.0, 25.0, 70.0),
+        spread: 0.9,
+        ..Pad::BASE
+    }),
+    space: Space::hall(5.0, 3000.0, 0.4),
+    gain_db: -25.1,
     ..EMPTY
 };
