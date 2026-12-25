@@ -104,3 +104,7 @@ The site will live at <https://seijaku.space>. It is not deployed yet.
 
 The page must be served over HTTPS, because browsers allow an AudioWorklet only
 there or on localhost.
+
+## Licence
+
+[MIT](LICENSE)
