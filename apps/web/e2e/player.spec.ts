@@ -33,6 +33,21 @@ test("the page carries the product name", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seijaku 静寂");
 });
 
+test("crawlers find the content without running JavaScript", async ({ request, baseURL }) => {
+  const html = await (await request.get("/")).text();
+  for (const { name, description } of PRESETS) {
+    expect(html).toContain(name);
+    expect(html).toContain(description);
+  }
+  const data = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1];
+  expect(JSON.parse(data ?? "")["@graph"]).toHaveLength(2);
+  const image = /property="og:image" content="https:\/\/seijaku\.space(.*?)"/.exec(html)?.[1];
+  for (const [path, type] of [[image, "image/jpeg"], ["/robots.txt", "text/plain"], ["/sitemap.xml", "xml"]] as const) {
+    const response = await request.get(new URL(path ?? "missing", baseURL).href);
+    expect(response.headers()["content-type"]).toContain(type);
+  }
+});
+
 test("plays, changes volume, pauses and releases the device", async ({ page }) => {
   await tapOutput(page);
   await page.goto("/");
