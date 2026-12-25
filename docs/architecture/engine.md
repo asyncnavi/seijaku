@@ -4,16 +4,17 @@ This design follows from the [DSP matrix](../soundscapes/dsp-matrix.md), which
 follows from the 16 specifications, which follow from the
 [research](../research/00-literature-review.md).
 
-## From 27 primitives to six building blocks
+## From 28 primitives to seven building blocks
 
 | Block | Covers these primitives | Used by |
 |---|---|---|
 | **Bed**: tilted noise, high-pass, low-pass, optional moving band, drift | tilt noise, biquad, svf, drift | 13 |
-| **Pad**: up to five sustained voices with crossfades | sine, triangle, saw and additive oscillators, envelope, drift, chord walk, voice-leading walk, chord loop | 10 |
+| **Pad**: up to five notes, in ten slots so that old and new chords can overlap | sine, triangle, saw and additive oscillators, envelope, drift, chord walk, voice-leading walk, chord loop | 10 |
 | **Notes**: a fixed pool of decaying voices | modal, electric piano, sine, saw, square, kick, noise hit | 5 |
 | **Drops**: a dense cloud of tiny resonators | drop cloud | 1 |
 | **Score**: decides when notes happen | beat clock, step sequencer, arpeggiator, motif mutation, Poisson scheduler, melody walk | 5 |
-| **Space**: reverb, delay, tremolo | reverb, delay, tremolo | 10 |
+| **Space**: reverb, delay, tremolo | reverb, delay, tremolo | 11 |
+| **Arc**: up to three slow lanes over the session | arc | 13 |
 
 Every soundscape is a constant `Preset` value that configures these blocks.
 There are no plugins, no dynamic graph and no trait objects.
@@ -28,10 +29,23 @@ Preset (const data)
  ├─ hum: levels of three fixed sines
  ├─ score: Score              None | Pulse | Groove | Arp | Motifs | Bells
  ├─ space: SpaceSpec
+ ├─ arcs: [Option<Lane>; 3]   parameter, shape, period, depth
  └─ gain_db                   calibrated so that all presets match in loudness
 ```
 
 `Score` is an enum, so a soundscape cannot have two conflicting schedulers.
+
+An arc lane moves one parameter over minutes. It is driven by a whole-sample
+counter. There are four shapes:
+
+| Shape | Behaviour | After 90 minutes |
+|---|---|---|
+| `Wander` | Smooth random movement around the start value | Continues |
+| `Hill` | Rises to a peak and returns | Stays at the start value |
+| `Ease` | Moves once to a new value | Holds the new value |
+| `Dips` | Fades down for a while at regular intervals | Continues |
+
+No soundscape ends or restarts by itself.
 
 ## Ownership
 
@@ -53,6 +67,8 @@ values in place, so it is safe to call on the audio thread.
 
 | Decision | Reason |
 |---|---|
+| Every cutoff is clamped below 45 percent of the sample rate | Some Bluetooth devices run at low rates, where a high cutoff would make a filter unstable |
+| Composition uses integers and the generator only | `sin` and `exp` differ slightly between native and WASM, and must not change which note is chosen |
 | Two scenes with a crossfade | R3 forbids abrupt change. A request during a crossfade waits, and the latest one wins |
 | Parameters update every 32 samples on an internal counter | Output is then identical for every host block length |
 | One seeded generator per scene, split by purpose | The same seed gives the same session. Adding a noise sample does not change the melody |

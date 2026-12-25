@@ -90,17 +90,18 @@ Wave crashes, bubbles and any recognisable water event. No words or voice-like f
 - tilt noise
 - biquad
 - drift
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 50% |
-| Spectral centroid | 350 to 1000 Hz |
+| Energy below 200 Hz | at most 35% |
+| Spectral centroid | 600 to 1000 Hz |
 | Left/right correlation | 0.0 to 0.5 |
 | Onsets per minute | 0 to 1 |
 | Loudness spread | at most 3 LU |

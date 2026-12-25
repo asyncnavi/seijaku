@@ -95,17 +95,18 @@ Drums, vinyl crackle (isolated clicks), melody. No words or voice-like filters (
 - drift
 - reverb
 - chord walk
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 55% |
-| Spectral centroid | 180 to 700 Hz |
+| Energy below 200 Hz | at most 45% |
+| Spectral centroid | 250 to 700 Hz |
 | Left/right correlation | 0.2 to 0.95 |
 | Onsets per minute | 0 to 3 |
 | Loudness spread | at most 5 LU |

@@ -91,17 +91,18 @@ Whistling resonance, gusts, birds, insects. No words or voice-like filters (R1),
 - biquad
 - svf
 - drift
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 50% |
-| Spectral centroid | 350 to 1100 Hz |
+| Energy below 200 Hz | at most 35% |
+| Spectral centroid | 550 to 1100 Hz |
 | Left/right correlation | 0.1 to 0.8 |
 | Onsets per minute | 0 to 1 |
 | Loudness spread | at most 3.5 LU |

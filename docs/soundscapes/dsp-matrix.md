@@ -6,6 +6,7 @@ Generated from `tools/soundscapes/specs.py`. The output limiter is used by all 1
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | biquad | 16 | x | x | x | x | x | x | x | x | x | x | x | x | x | x | x | x |
 | drift | 15 | x | x | x | x |  | x | x | x | x | x | x | x | x | x | x | x |
+| arc | 13 | x | x | x | x |  | x | x |  |  | x | x | x | x | x | x | x |
 | tilt noise | 13 | x | x | x | x | x | x | x | x | x | x |  | x | x |  |  | x |
 | envelope | 10 | x |  | x | x |  | x |  | x |  |  | x |  | x | x | x | x |
 | reverb | 10 | x |  | x | x |  | x |  | x |  |  | x |  | x | x | x | x |

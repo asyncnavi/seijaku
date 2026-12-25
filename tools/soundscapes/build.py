@@ -13,7 +13,7 @@ SECTIONS = ["Name", "Target activity", "Intended listener experience", "Acoustic
 def criteria(s):
     t = s["targets"]
     return "\n".join([
-        "Measured on a rendered file by `tools/soundscapes/analyze.py`:", "",
+        "Measured by `cargo run -p renderer -- --check`, from minute 6 onward:", "",
         "| Measure | Target |", "|---|---|",
         "| Integrated loudness | -23 LUFS, within 1 LU |", "| True peak | at most -1 dBTP |",
         f"| Energy below 200 Hz | at most {t['low']:.0%} |", f"| Spectral centroid | {t['cent'][0]} to {t['cent'][1]} Hz |",

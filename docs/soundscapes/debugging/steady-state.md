@@ -22,7 +22,7 @@ The strictest soundscape. It borrows the spectrum shape used in office speech ma
 
 ## 5. Scientific evidence and limitations
 
-[E] Loud speech noise reduced fault fixing [romano-2018]. [E] A reference office masking spectrum fell 5 dB per octave from 125 Hz to 8 kHz [hongisto-2017]. [I] That figure is probably measured in bands, which equals -8 in power density. Limits: masking in a real office did not improve measured outcomes [lenne-2020].
+[E] Loud speech noise reduced fault fixing [romano-2018]. [E] A reference office masking spectrum fell 5 dB per octave from 125 Hz to 8 kHz [hongisto-2017]. [I] That figure is probably measured in bands, which equals -8 in power density. Starting at 125 Hz would put about two thirds of the energy below 200 Hz and break rule R5, so ours starts at 190 Hz and is not the tested spectrum. Limits: masking in a real office did not improve measured outcomes [lenne-2020].
 
 ## 6. Sound layers
 
@@ -34,11 +34,11 @@ None.
 
 ## 8. Noise characteristics
 
--8 dB per octave in power density from 125 Hz to 8 kHz.
+-8 dB per octave in power density.
 
 ## 9. Frequency ranges
 
-125 Hz to 8 kHz.
+190 Hz to 8 kHz.
 
 ## 10. Tempo
 
@@ -58,7 +58,7 @@ None. The noise is stationary by design.
 
 ## 14. Filter requirements
 
-Second-order high-pass 125 Hz and low-pass 8 kHz.
+Second-order high-pass 190 Hz and low-pass 8 kHz.
 
 ## 15. Required effects
 
@@ -91,14 +91,14 @@ Any drift, tone or event. No words or voice-like filters (R1), no abrupt stop or
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 60% |
-| Spectral centroid | 180 to 450 Hz |
+| Energy below 200 Hz | at most 50% |
+| Spectral centroid | 280 to 450 Hz |
 | Left/right correlation | 0.3 to 0.8 |
 | Onsets per minute | 0 to 0.5 |
 | Loudness spread | at most 1 LU |

@@ -91,10 +91,11 @@ Noise, chord changes, bass. No words or voice-like filters (R1), no abrupt stop 
 - envelope
 - drift
 - reverb
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|

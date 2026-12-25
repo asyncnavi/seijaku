@@ -1,10 +1,10 @@
 {
  "midnight-kernel": {
   "category": "deep-work",
-  "low": 0.5,
+  "low": 0.45,
   "cent": [
-   150,
-   700
+   350,
+   800
   ],
   "corr": [
    0.2,
@@ -18,9 +18,9 @@
  },
  "undertow": {
   "category": "deep-work",
-  "low": 0.5,
+  "low": 0.35,
   "cent": [
-   350,
+   600,
    1000
   ],
   "corr": [
@@ -35,7 +35,7 @@
  },
  "long-horizon": {
   "category": "deep-work",
-  "low": 0.45,
+  "low": 0.35,
   "cent": [
    200,
    600
@@ -52,9 +52,9 @@
  },
  "tape-loom": {
   "category": "deep-work",
-  "low": 0.55,
+  "low": 0.45,
   "cent": [
-   180,
+   250,
    700
   ],
   "corr": [
@@ -69,9 +69,9 @@
  },
  "steady-state": {
   "category": "debugging",
-  "low": 0.6,
+  "low": 0.5,
   "cent": [
-   180,
+   280,
    450
   ],
   "corr": [
@@ -86,10 +86,10 @@
  },
  "idle-loop": {
   "category": "debugging",
-  "low": 0.55,
+  "low": 0.35,
   "cent": [
-   150,
-   700
+   350,
+   900
   ],
   "corr": [
    0.3,
@@ -103,10 +103,10 @@
  },
  "cold-aisle": {
   "category": "debugging",
-  "low": 0.5,
+  "low": 0.4,
   "cent": [
-   450,
-   1300
+   900,
+   1700
   ],
   "corr": [
    0.0,
@@ -120,10 +120,10 @@
  },
  "watchpoint": {
   "category": "debugging",
-  "low": 0.5,
+  "low": 0.45,
   "cent": [
-   170,
-   600
+   250,
+   550
   ],
   "corr": [
    0.0,
@@ -137,10 +137,10 @@
  },
  "quiet-stacks": {
   "category": "reading",
-  "low": 0.5,
+  "low": 0.4,
   "cent": [
-   180,
-   400
+   280,
+   430
   ],
   "corr": [
    0.8,
@@ -188,9 +188,9 @@
  },
  "long-grass": {
   "category": "reading",
-  "low": 0.5,
+  "low": 0.35,
   "cent": [
-   350,
+   550,
    1100
   ],
   "corr": [

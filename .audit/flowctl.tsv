@@ -6,3 +6,6 @@ time	decision	why	evidence	result
 2026-12-25	Exclude Faerovik 2025	Retracted at the authors' request	10.3389/fnins.2025.1720154	listed, supports nothing
 2026-12-25	Treat Woods 2024 as conflicted evidence	Lead author employed by Brain.fm, disclosed by correction	10.1038/s42003-026-10015-3	no focus claims, no fast modulation
 2026-12-25	Six building blocks, preset as constant data	Matrix shows 27 primitives collapse to six	docs/soundscapes/dsp-matrix.md	design written
+2026-12-25	Steady State starts at 190 Hz, not the tested 125 Hz	125 Hz puts 67% of energy below 200 Hz and breaks R5	numeric prediction	spec states it is not the tested spectrum
+2026-12-25	Add Arc primitive	Specs needed session evolution but the matrix missed it	design review	architecture updated
+2026-12-25	Targets change only with a logged reason	Otherwise the check proves nothing	design review	rule

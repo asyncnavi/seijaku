@@ -92,17 +92,18 @@ Alarms, beeps, fan speed changes, drive clicks. No words or voice-like filters (
 - biquad
 - sine osc
 - drift
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 50% |
-| Spectral centroid | 450 to 1300 Hz |
+| Energy below 200 Hz | at most 40% |
+| Spectral centroid | 900 to 1700 Hz |
 | Left/right correlation | 0.0 to 0.5 |
 | Onsets per minute | 0 to 0.5 |
 | Loudness spread | at most 1.5 LU |

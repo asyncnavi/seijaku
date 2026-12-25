@@ -28,7 +28,7 @@ A continuous bed hides nearby speech and a slow drone gives the noise a sense of
 
 - Bed: one continuous noise layer
 - Drone: three-voice chord with long crossfades
-- Sub-voice: a quiet root one octave below
+- Root: one quiet fixed 73 Hz sine
 
 ## 7. Oscillator types
 
@@ -40,7 +40,7 @@ Slope -4.5 dB per octave in power density [T], within the range where darker noi
 
 ## 9. Frequency ranges
 
-Bed 70 Hz to 5 kHz. Drone 73 to 330 Hz fundamentals.
+Bed 110 Hz to 5 kHz. Drone 147 to 330 Hz fundamentals. Quiet root at 73 Hz.
 
 ## 10. Tempo
 
@@ -60,7 +60,7 @@ Bed level drifts by up to 1.5 dB over 25 to 60 s. Each drone voice swells by up 
 
 ## 14. Filter requirements
 
-High-pass 70 Hz and low-pass 5 kHz on the bed. Low-pass 700 Hz on the drone.
+High-pass 110 Hz and low-pass 5 kHz on the bed. Low-pass 700 Hz on the drone.
 
 ## 15. Required effects
 
@@ -80,7 +80,7 @@ Chord order, hold time, drift targets. Pitch set, voicings and timbre are fixed.
 
 ## 19. Evolution over a 90-minute session
 
-0-5 min: bed first, drone fades in slowly. 5-75 min: chords turn over and the bed darkens or brightens by up to 1 dB per octave. 75-90 min and after: the same process, with no ending.
+0-5 min: bed first, drone fades in slowly. 5-75 min: chords turn over and the part of the bed above 600 Hz moves by up to 2 dB. 75-90 min and after: the same process, with no ending.
 
 ## 20. Features explicitly avoided
 
@@ -96,17 +96,18 @@ Brown noise as a focus claim, melody, chord changes that move every voice at onc
 - drift
 - reverb
 - chord walk
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 50% |
-| Spectral centroid | 150 to 700 Hz |
+| Energy below 200 Hz | at most 45% |
+| Spectral centroid | 350 to 800 Hz |
 | Left/right correlation | 0.2 to 0.8 |
 | Onsets per minute | 0 to 1 |
 | Loudness spread | at most 3 LU |

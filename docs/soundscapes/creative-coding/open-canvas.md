@@ -99,10 +99,11 @@ Harsh bell attacks (30 ms onset), low drones, silence longer than 12 s between b
 - poisson scheduler
 - melody walk
 - chord walk
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|

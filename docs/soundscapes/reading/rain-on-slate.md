@@ -92,10 +92,11 @@ Thunder, gusts, gutters, single loud drops. No words or voice-like filters (R1),
 - biquad
 - drop cloud
 - drift
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|

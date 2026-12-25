@@ -98,10 +98,11 @@ Drums, dissonant clashes, bright metallic attacks. No words or voice-like filter
 - step sequencer
 - motif mutation
 - chord loop
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|

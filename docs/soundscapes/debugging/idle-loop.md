@@ -39,7 +39,7 @@ Sine with two quiet partials.
 
 ## 9. Frequency ranges
 
-Pulse 196 Hz. Bed 100 Hz to 4 kHz.
+Pulse 220 Hz. Bed 140 Hz to 4 kHz.
 
 ## 10. Tempo
 
@@ -94,17 +94,18 @@ Accents, fills, skipped beats, sharp attacks. No words or voice-like filters (R1
 - drift
 - reverb
 - beat clock
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 55% |
-| Spectral centroid | 150 to 700 Hz |
+| Energy below 200 Hz | at most 35% |
+| Spectral centroid | 350 to 900 Hz |
 | Left/right correlation | 0.3 to 0.9 |
 | Onsets per minute | 45 to 55 |
 | Loudness spread | at most 2 LU |

@@ -94,16 +94,17 @@ Bass movement, resolution, noise as a main layer. No words or voice-like filters
 - drift
 - reverb
 - voice-leading walk
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 45% |
+| Energy below 200 Hz | at most 35% |
 | Spectral centroid | 200 to 600 Hz |
 | Left/right correlation | 0.2 to 0.95 |
 | Onsets per minute | 0 to 2 |

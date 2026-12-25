@@ -39,7 +39,7 @@ Sine partials, four per voice.
 
 ## 9. Frequency ranges
 
-Fundamentals 131 to 392 Hz. Bed 100 Hz to 3 kHz.
+Fundamentals 131 to 392 Hz. Bed 120 Hz to 3 kHz.
 
 ## 10. Tempo
 
@@ -96,14 +96,14 @@ Any pitch change, filter sweep or event. No words or voice-like filters (R1), no
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
 | Integrated loudness | -23 LUFS, within 1 LU |
 | True peak | at most -1 dBTP |
-| Energy below 200 Hz | at most 50% |
-| Spectral centroid | 170 to 600 Hz |
+| Energy below 200 Hz | at most 45% |
+| Spectral centroid | 250 to 550 Hz |
 | Left/right correlation | 0.0 to 0.9 |
 | Onsets per minute | 0 to 1 |
 | Loudness spread | at most 4 LU |

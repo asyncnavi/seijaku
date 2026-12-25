@@ -101,10 +101,11 @@ Vocal chops, vinyl crackle, drum fills, tempo change. No words or voice-like fil
 - tremolo
 - step sequencer
 - chord loop
+- arc
 
 ## 22. Evaluation criteria
 
-Measured on a rendered file by `tools/soundscapes/analyze.py`:
+Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 
 | Measure | Target |
 |---|---|
