@@ -71,7 +71,7 @@ values in place, so it is safe to call on the audio thread.
 |---|---|
 | Every cutoff is clamped below 45 percent of the sample rate | Some Bluetooth devices run at low rates, where a high cutoff would make a filter unstable |
 | Composition uses integers and the generator only | `sin` and `exp` differ slightly between native and WASM, and must not change which note is chosen |
-| Two scenes with a crossfade | R3 forbids abrupt change. A request during a crossfade waits, and the latest one wins. While paused, a new choice loads at once |
+| Two scenes with a crossfade | R3 forbids abrupt change. It takes 1.5 s with a short overlap, so that two rhythms hardly mix. A request during a crossfade speeds it up, and the latest one wins. While paused, a new choice loads at once |
 | Parameters update every 32 samples on an internal counter | Output is then identical for every host block length |
 | One seeded generator per scene, split by purpose | The same seed gives the same session. Adding a noise sample does not change the melody |
 | Phase is a 32-bit integer that wraps once per cycle, and time is counted in whole samples | A growing `f32` time value loses precision within a 90-minute session |

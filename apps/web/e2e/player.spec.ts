@@ -123,8 +123,8 @@ for (const category of CATEGORIES) {
     for (const { name } of PRESETS.filter((preset) => preset.category === category)) {
       await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check();
       await expect(page.getByRole("status")).toHaveText(`Playing ${name}`);
-      // Wait for the 4 s crossfade, so that only the new soundscape is heard.
-      await page.waitForTimeout(5_000);
+      // Wait for the 1.5 s crossfade, so that only the new soundscape is heard.
+      await page.waitForTimeout(2_500);
       await expect.poll(() => level(page), { message: name }).toBeGreaterThan(0.004);
     }
     expect(errors).toEqual([]);

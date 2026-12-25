@@ -135,7 +135,7 @@ impl Sequencer {
                 let hit = |pattern: &[(usize, f32)]| pattern.iter().find(|(s, _)| *s == at).map(|(_, v)| *v);
                 let first = at == 0;
                 if let Some(v) = hit(KEYS).filter(|_| first || self.rng.chance(0.88)) {
-                    let v = v * self.rng.range((0.8, 1.0)) * enter(0.0, 6.0);
+                    let v = v * self.rng.range((0.8, 1.0)) * enter(0.0, 2.0);
                     // A slight roll from low to high.
                     let start = human(&mut self.rng);
                     for (i, &note) in tones.iter().skip(1).enumerate() {
@@ -168,7 +168,7 @@ impl Sequencer {
                 if sounding && !upper.is_empty() {
                     let tone = usize::from(self.patterns[0][index]);
                     let note = upper[tone % upper.len()] + 12 * (tone / upper.len()) as u8;
-                    let v = accent * self.rng.range((0.8, 1.0)) * enter(0.0, 8.0);
+                    let v = accent * self.rng.range((0.8, 1.0)) * enter(0.0, 2.0);
                     on(arp, note, v, 0, level, 0.0);
                 }
                 if [0, 3, 6, 8, 11, 14].contains(&at) {
@@ -200,10 +200,10 @@ impl Sequencer {
                 }
                 if step % 2 == 0 {
                     let eighth = step / 2;
-                    for (which, part, length, start) in [(0, a, 5, 0.0), (1, b, MOTIF as u64, 25.0)] {
+                    for (which, part, length, start, over) in [(0, a, 5, 0.0, 3.0), (1, b, MOTIF as u64, 25.0, 20.0)] {
                         let i = (eighth % length) as usize;
                         if i == 0 || self.rng.chance(base * density) {
-                            let v = if i == 0 { 1.0 } else { self.rng.range((0.5, 0.85)) } * enter(start, 20.0);
+                            let v = if i == 0 { 1.0 } else { self.rng.range((0.5, 0.85)) } * enter(start, over);
                             let note = scale[usize::from(self.patterns[which][i]).min(scale.len() - 1)];
                             on(part, note, v, 0, level, 0.0);
                         }

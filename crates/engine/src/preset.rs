@@ -146,7 +146,7 @@ impl Pad {
         cutoff_hz: 2000.0,
         cutoff_octaves: 0.0,
         cutoff_seconds: (30.0, 60.0),
-        enter: 5.0,
+        enter: 2.0,
         fade: 12.0,
         stagger: 3.0,
         rest: 0.0,

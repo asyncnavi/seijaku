@@ -1,8 +1,15 @@
 use crate::{BLOCK, Preset, Stereo, scene::Scene};
 use dsp::{effects::Limiter, mixer::Glide};
 
-/// Seconds to cross from one soundscape to the next.
-const CROSSFADE: f32 = 4.0;
+/// Seconds to cross from one soundscape to the next, and to finish a crossfade
+/// when another choice is already waiting.
+const CROSSFADE: f32 = 1.5;
+const HURRY: f32 = 0.25;
+/// The old soundscape has gone at `OLD_GONE` and the new one enters at
+/// `NEW_ENTERS`, as parts of the crossfade. A short overlap keeps two rhythms
+/// from playing together.
+const OLD_GONE: f32 = 0.6;
+const NEW_ENTERS: f32 = 0.3;
 /// Seconds to fade in and out when playback starts and stops.
 const FADE_IN: f32 = 1.5;
 const FADE_OUT: f32 = 0.4;
@@ -52,10 +59,10 @@ impl AudioEngine {
         self.scenes[self.active].preset()
     }
 
-    /// Crossfade to a preset. During a crossfade the request waits, and the
-    /// latest request wins. Loading the current preset changes nothing.
+    /// Crossfade to a preset. A request during a crossfade speeds it up and
+    /// waits, and the latest request wins. Loading the current preset changes nothing.
     pub fn load_preset(&mut self, preset: &'static Preset) {
-        self.waiting = None;
+        let hurried = self.waiting.take().is_some();
         let current = &self.scenes[self.active];
         if current.preset().is_some_and(|p| p.id == preset.id) && current.seed() == self.seed {
             return;
@@ -70,6 +77,9 @@ impl AudioEngine {
             self.crossfade.to(1.0, self.blocks(CROSSFADE));
         } else {
             self.waiting = Some(preset);
+            if !hurried {
+                self.crossfade.to(1.0, self.blocks(HURRY));
+            }
         }
     }
 
@@ -120,8 +130,10 @@ impl AudioEngine {
             self.scenes[self.active ^ 1].render(&mut old);
             for (i, (new, old)) in self.block.iter_mut().zip(old).enumerate() {
                 let x = x0 + (x1 - x0) * i as f32 / BLOCK as f32;
-                let (sin, cos) = (x * core::f32::consts::FRAC_PI_2).sin_cos();
-                *new = [new[0] * sin + old[0] * cos, new[1] * sin + old[1] * cos];
+                let quarter = core::f32::consts::FRAC_PI_2;
+                let fall = ((x / OLD_GONE).min(1.0) * quarter).cos();
+                let rise = (((x - NEW_ENTERS) / (1.0 - NEW_ENTERS)).max(0.0) * quarter).sin();
+                *new = [new[0] * rise + old[0] * fall, new[1] * rise + old[1] * fall];
             }
         } else if let Some(next) = self.waiting.take() {
             self.load_preset(next);

@@ -215,3 +215,22 @@ fn stopping_and_returning_makes_no_click() {
         }
     }
 }
+
+#[test]
+fn the_latest_choice_is_heard_soon_and_alone() {
+    let second = SR as usize;
+    let mut e = started(12, 1);
+    play(&mut e, second * 8, 128);
+    // Browsing: three more choices, half a second apart.
+    for next in [13, 9, 5] {
+        e.load_preset(&PRESETS[next]);
+        play(&mut e, second / 2, 128);
+    }
+    assert_eq!(e.preset().map(|p| p.id), Some(PRESETS[5].id));
+    let x = play(&mut e, second * 3, 128);
+    // The session of the last choice started within half a second of the click.
+    let alone = play(&mut started(5, 1), second * 4, 128);
+    let from = second * 3 / 2;
+    let same = |lag: usize| x[from..from + 500].iter().zip(&alone[from + lag..]).all(|(a, b)| (a[0] - b[0]).abs() < 1e-5);
+    assert!((0..second / 2).any(same), "something else is still playing");
+}
