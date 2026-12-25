@@ -101,8 +101,10 @@ fn works_at_unusual_sample_rates() {
         for p in &PRESETS {
             let mut e = AudioEngine::new(rate, 1);
             e.load_preset(p);
-            let x = play(&mut e, 100_000, 128);
-            assert!(x.iter().flatten().all(|v| v.is_finite()) && rms(&x[50_000..]) > 0.001, "{} at {rate}", p.id);
+            // Long enough for slow pads to enter.
+            let second = if rate > 0.0 { rate as usize } else { SR as usize };
+            let x = play(&mut e, second * 4, 128);
+            assert!(x.iter().flatten().all(|v| v.is_finite()) && rms(&x[second * 2..]) > 0.001, "{} at {rate}", p.id);
         }
     }
 }
@@ -130,4 +132,29 @@ fn stopping_fades_to_silence_and_starting_fades_in() {
     e.set_playing(true);
     let x = play(&mut e, 96_000, 128);
     assert!(rms(&x[..1_000]) < rms(&x[72_000..]) * 0.1);
+}
+
+/// Largest bend between neighbouring samples. A click makes it jump.
+fn sharpest(x: &[[f32; 2]]) -> f32 {
+    x.windows(3).flat_map(|w| [0, 1].map(|c| (w[2][c] - 2.0 * w[1][c] + w[0][c]).abs())).fold(0.0, f32::max)
+}
+
+#[test]
+fn changing_between_any_neighbours_makes_no_click() {
+    let six = SR as usize * 6;
+    let alone: Vec<f32> = (0..PRESETS.len()).map(|p| sharpest(&play(&mut started(p, 1), six * 2, 128))).collect();
+    for from in 0..PRESETS.len() {
+        // 5 shares no factor with 16, so this also crosses categories.
+        for to in [(from + 1) % PRESETS.len(), (from + 5) % PRESETS.len()] {
+            let mut e = started(from, 1);
+            play(&mut e, six, 128);
+            e.load_preset(&PRESETS[to]);
+            let x = play(&mut e, six, 128);
+            let limit = (alone[from] + alone[to]) * 1.25;
+            assert!(sharpest(&x) < limit, "{} to {}: {} against {limit}", PRESETS[from].id, PRESETS[to].id, sharpest(&x));
+            assert_eq!(e.preset().map(|p| p.id), Some(PRESETS[to].id));
+            let quietest = x.chunks(SR as usize).map(rms).fold(f32::MAX, f32::min);
+            assert!(quietest > 0.002, "{} to {} has a hole", PRESETS[from].id, PRESETS[to].id);
+        }
+    }
 }

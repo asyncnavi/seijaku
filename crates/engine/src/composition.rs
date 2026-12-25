@@ -1,7 +1,7 @@
 //! Chooses chords. Works in whole note numbers and block counts, so the result
 //! is identical on every platform.
 
-use crate::preset::Harmony;
+use crate::preset::{Harmony, Hold};
 use dsp::rng::Rng;
 
 pub const MAX_NOTES: usize = 5;
@@ -38,10 +38,12 @@ pub struct Progression {
 impl Progression {
     pub fn new(harmony: Harmony, mut rng: Rng, blocks_per_second: f32) -> Self {
         let (chord, index) = match harmony {
+            Harmony::Fixed(notes) | Harmony::OneVoice { start: notes, .. } => (Chord::new(notes), 0),
             Harmony::Walk { chords, .. } => {
                 let i = rng.below(chords.len());
                 (Chord::new(chords[i]), i)
             }
+            Harmony::Loop { chords, .. } => (Chord::new(chords[0]), 0),
         };
         let mut p = Self { harmony, rng, chord, index, blocks_left: 0 };
         p.blocks_left = p.hold(blocks_per_second);
@@ -53,27 +55,108 @@ impl Progression {
     }
 
     fn hold(&mut self, blocks_per_second: f32) -> u64 {
-        let Harmony::Walk { hold, .. } = self.harmony;
-        (self.rng.range(hold) * blocks_per_second) as u64
+        match self.harmony {
+            Harmony::Walk { hold, .. } | Harmony::OneVoice { hold, .. } | Harmony::Loop { hold: Hold::Seconds(hold), .. } => {
+                (self.rng.range(hold) * blocks_per_second) as u64
+            }
+            Harmony::Fixed(_) | Harmony::Loop { hold: Hold::Bars(_), .. } => u64::MAX,
+        }
     }
 
-    /// Advance one block. Returns true when the chord changed.
-    pub fn tick(&mut self, blocks_per_second: f32) -> bool {
-        if self.blocks_left > 0 {
+    /// Advance one block. `bar` is the number of a bar that starts now, and
+    /// `register` shifts the range that voices may move in. Returns true when
+    /// the chord changed.
+    pub fn tick(&mut self, blocks_per_second: f32, bar: Option<u64>, register: f32) -> bool {
+        let due = match self.harmony {
+            Harmony::Loop { hold: Hold::Bars(n), .. } => bar.is_some_and(|b| b > 0 && b.is_multiple_of(n)),
+            _ => self.blocks_left == 0,
+        };
+        if !due {
             self.blocks_left -= 1;
             return false;
         }
         self.blocks_left = self.hold(blocks_per_second);
         let before = self.chord;
         match self.harmony {
+            Harmony::Fixed(_) => {}
             Harmony::Walk { chords, .. } => {
                 // Any chord except the current one.
                 let step = 1 + self.rng.below(chords.len().saturating_sub(1));
                 self.index = (self.index + step) % chords.len();
                 self.chord = Chord::new(chords[self.index]);
             }
+            Harmony::Loop { chords, substitutes, chance, .. } => {
+                self.index = (self.index + 1) % chords.len();
+                // The first chord is never replaced, so the loop keeps its anchor.
+                let swap = self.rng.chance(chance) && self.index > 0;
+                let source = if swap { substitutes.get(self.index).copied() } else { None };
+                self.chord = Chord::new(source.unwrap_or(chords[self.index]));
+            }
+            Harmony::OneVoice { scale, range, .. } => self.move_one_voice(scale, range, register as i32),
         }
         self.chord != before
+    }
+
+    fn move_one_voice(&mut self, scale: &[u8], range: (u8, u8), register: i32) {
+        let (low, high) = (i32::from(range.0) + register, i32::from(range.1) + register);
+        let outside = |n: i32| (low - n).max(n - high).max(0);
+        for _ in 0..24 {
+            let i = self.rng.below(self.chord.len);
+            let Some(at) = scale.iter().position(|n| *n == self.chord.notes[i]) else { return };
+            let to = if self.rng.chance(0.5) { at + 1 } else { at.wrapping_sub(1) };
+            let Some(&note) = scale.get(to) else { continue };
+            let mut next = self.chord;
+            next.notes[i] = note;
+            let notes = next.notes();
+            // Voices keep their order and stay at least a tone apart. The outer
+            // pair avoids thirds, so that no chord asks to resolve.
+            let spaced = notes.windows(2).all(|w| w[1] >= w[0] + 2);
+            let outer = (notes[notes.len() - 1] - notes[0]) % 12;
+            let nearer = outside(note.into()) == 0 || outside(note.into()) < outside(self.chord.notes[i].into());
+            if spaced && !matches!(outer, 3 | 4) && nearer {
+                self.chord = next;
+                return;
+            }
+        }
+    }
+}
+
+/// Moves by steps and small leaps, and turns back after a leap.
+#[derive(Clone, Debug)]
+pub struct Melody {
+    at: usize,
+    leap: i32,
+    recent: [usize; 3],
+    replay: usize,
+}
+
+impl Melody {
+    pub fn new(start: usize) -> Self {
+        Self { at: start, leap: 0, recent: [start; 3], replay: 0 }
+    }
+
+    /// Next index into a scale of `len` notes.
+    pub fn next(&mut self, len: usize, rng: &mut Rng) -> usize {
+        if self.replay > 0 {
+            self.replay -= 1;
+            return self.recent[2 - self.replay];
+        }
+        if rng.chance(0.125) {
+            self.replay = 2;
+            return self.recent[0];
+        }
+        let size = [1, 1, 1, 2, 2, 3][rng.below(6)];
+        let up = if self.leap == 0 { rng.chance(0.5) } else { self.leap < 0 };
+        let step = if up { size } else { -size };
+        self.leap = if size > 1 { step } else { 0 };
+        let last = len as i32 - 1;
+        let mut to = self.at as i32 + step;
+        if to < 0 || to > last {
+            to = self.at as i32 - step;
+        }
+        self.at = to.clamp(0, last) as usize;
+        self.recent = [self.recent[1], self.recent[2], self.at];
+        self.at
     }
 }
 
@@ -91,7 +174,7 @@ mod tests {
         let mut since = 0;
         for _ in 0..10_000 {
             since += 1;
-            if p.tick(10.0) {
+            if p.tick(10.0, None, 0.0) {
                 assert!((10..=21).contains(&since), "held for {since} blocks");
                 since = 0;
                 heard.push(*p.chord());
@@ -99,5 +182,51 @@ mod tests {
         }
         assert!(heard.windows(2).all(|w| w[0] != w[1]));
         assert!(CHORDS.iter().all(|c| heard.contains(&Chord::new(c))));
+    }
+
+    #[test]
+    fn loops_change_on_bars_and_keep_their_anchor() {
+        let harmony = Harmony::Loop { chords: CHORDS, substitutes: &[&[1], &[2], &[3]], chance: 0.5, hold: Hold::Bars(2) };
+        let mut p = Progression::new(harmony, Rng::new(1), 10.0);
+        let mut swaps = 0;
+        for bar in 1..600 {
+            assert!(!p.tick(10.0, None, 0.0));
+            assert_eq!(p.tick(10.0, Some(bar), 0.0), bar % 2 == 0);
+            let at = (bar / 2 % 3) as usize;
+            let plain = *p.chord() == Chord::new(CHORDS[at]);
+            assert!(plain || (at > 0 && p.chord().notes() == [at as u8 + 1]));
+            swaps += usize::from(!plain);
+        }
+        assert!(swaps > 100);
+    }
+
+    #[test]
+    fn one_voice_moves_one_step_and_follows_the_register() {
+        let scale: Vec<u8> = (40..90).filter(|n| [0, 2, 4, 7, 9].contains(&(n % 12))).collect();
+        let harmony = Harmony::OneVoice { start: &[55, 62, 67, 72], scale: scale.leak(), range: (54, 72), hold: (0.1, 0.1) };
+        let mut p = Progression::new(harmony, Rng::new(4), 10.0);
+        let mut changes = 0;
+        for i in 0..20_000 {
+            let before = *p.chord();
+            let register = if i > 10_000 { 5.0 } else { 0.0 };
+            if p.tick(10.0, None, register) {
+                changes += 1;
+                let moved = before.notes().iter().zip(p.chord().notes()).filter(|(a, b)| a != b).count();
+                assert_eq!(moved, 1);
+            }
+            let notes = p.chord().notes();
+            assert!(notes.windows(2).all(|w| w[1] >= w[0] + 2));
+            if i > 12_000 {
+                assert!(notes[0] >= 59 && notes[3] <= 77, "{notes:?}");
+            }
+        }
+        assert!(changes > 1_000);
+    }
+
+    #[test]
+    fn melody_stays_in_the_scale_and_uses_all_of_it() {
+        let (mut m, mut rng, mut seen) = (Melody::new(4), Rng::new(6), [false; 9]);
+        (0..2_000).for_each(|_| seen[m.next(9, &mut rng)] = true);
+        assert_eq!(seen, [true; 9]);
     }
 }

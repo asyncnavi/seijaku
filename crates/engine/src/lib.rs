@@ -2,12 +2,15 @@
 //! clock access.
 
 mod bed;
+mod catalogue;
 mod composition;
 mod engine;
 mod evolution;
+mod notes;
 mod pad;
 pub mod preset;
 mod scene;
+mod sequencer;
 
 pub use engine::AudioEngine;
 pub use preset::{PRESETS, Preset};
