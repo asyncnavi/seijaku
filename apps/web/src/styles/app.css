@@ -2,23 +2,29 @@
 
 :root {
   color-scheme: light dark;
-  --page: light-dark(#f4f1ea, #161d1c);
-  --ink: light-dark(#1d2624, #e6e2d8);
-  --soft: light-dark(#55605c, #a3aca6);
-  --rule: light-dark(#cfcabd, #35403d);
-  --accent: light-dark(#8a4b12, #e8b86b);
-  --on-accent: light-dark(#ffffff, #1d1406);
+  --page: light-dark(#f6efe5, #15100f);
+  --surface: light-dark(#fffaf2, #231a18);
+  --ink: light-dark(#2a1d19, #f2e8dc);
+  --soft: light-dark(#56443c, #c6b5a9);
+  --rule: light-dark(#dccdbb, #40312c);
+  --edge: light-dark(#927b6c, #82695d);
+  --accent: light-dark(#93430f, #f0b35c);
+  --on-accent: light-dark(#ffffff, #23140a);
   --danger: light-dark(#a02a1c, #ff9c8a);
+  --blush: light-dark(#f3c9a4, #57261b);
+  --haze: light-dark(#d9d3e6, #2c2340);
 }
 
 @theme inline {
-  --color-page: var(--page);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, Georgia, serif;
   --color-muted: var(--soft);
-  --color-line: var(--rule);
   --color-alert: var(--danger);
 }
 
 @layer base {
+  html {
+    scroll-padding-block: 1rem 9rem;
+  }
   body {
     background: var(--page);
     color: var(--ink);
@@ -31,33 +37,120 @@
 }
 
 @layer components {
+  .page {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(56rem 34rem at 88% -6rem, var(--blush), transparent),
+      radial-gradient(48rem 36rem at -8% 8rem, var(--haze), transparent);
+  }
+  .page::before,
+  .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("./grain.png") 0 0 / 96px;
+    pointer-events: none;
+  }
+  .page::before {
+    z-index: -1;
+    opacity: 0.3;
+  }
+
+  .art {
+    position: relative;
+    overflow: hidden;
+  }
+  .art::after {
+    opacity: 0.8;
+  }
+  .art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .tone-deep {
+    --sky: light-dark(#f3d9bd, #41436d);
+    --glow: light-dark(#8fb3b5, #123039);
+    --far: light-dark(#8fb7b8, #21505a);
+    --mid: light-dark(#4c8089, #123945);
+    --near: light-dark(#1f4652, #081b24);
+    --light: light-dark(#fff3d6, #ffe2a6);
+    --lamp: light-dark(#f2b45f, #f0a04b);
+  }
+  .tone-debug {
+    --sky: light-dark(#e9b89a, #2a1524);
+    --glow: light-dark(#f6dcc0, #7a3322);
+    --far: light-dark(#dc9a78, #6a2d24);
+    --mid: light-dark(#b8623f, #b4553a);
+    --near: light-dark(#4d2119, #1d0c0f);
+    --light: light-dark(#fff1d8, #ffdca3);
+    --lamp: light-dark(#f4b56c, #ee8f45);
+  }
+  .tone-read {
+    --sky: light-dark(#f2dfb8, #1f2620);
+    --glow: light-dark(#f0c987, #6b4a1f);
+    --far: light-dark(#c3bd83, #4a5231);
+    --mid: light-dark(#8c9560, #333d28);
+    --near: light-dark(#434a2c, #141a12);
+    --light: light-dark(#fffaea, #f9e6bd);
+    --lamp: light-dark(#f1ab55, #eda548);
+  }
+  .tone-create {
+    --sky: light-dark(#ddcde6, #241b3b);
+    --glow: light-dark(#f7cdb9, #81395a);
+    --far: light-dark(#d79fb4, #7b3c63);
+    --mid: light-dark(#c4647d, #c25a72);
+    --near: light-dark(#533357, #180f26);
+    --light: light-dark(#fff0dc, #ffd9ae);
+    --lamp: light-dark(#f3a263, #f1934f);
+  }
+
   .option {
     display: flex;
     gap: 0.75rem;
-    padding: 0.6rem 0.5rem;
-    margin-inline: -0.5rem;
-    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.75rem;
     cursor: pointer;
   }
-  .option:hover,
+  .option:hover {
+    background: color-mix(in oklab, var(--accent) 7%, transparent);
+  }
   .option:has(:checked) {
-    background: color-mix(in oklab, var(--accent) 12%, transparent);
+    background: linear-gradient(100deg, color-mix(in oklab, var(--accent) 12%, transparent), color-mix(in oklab, var(--accent) 4%, transparent));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+
+  .player {
+    border: 1px solid var(--rule);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 0.75rem 2rem -0.75rem rgb(30 12 4 / 0.35);
   }
   .primary,
   .quiet {
     min-height: 2.75rem;
     padding-inline: 1.25rem;
-    border-radius: 0.5rem;
+    border-radius: 99rem;
     cursor: pointer;
+    transition: background-color 0.15s;
   }
   .primary {
-    min-width: 7rem;
+    min-width: 6.5rem;
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 600;
   }
+  .primary:hover:enabled {
+    background: color-mix(in oklab, var(--accent), var(--ink) 15%);
+  }
   .quiet {
-    border: 1px solid var(--soft);
+    padding-inline: 0.875rem;
+    border: 1px solid var(--edge);
+    font-size: 0.875rem;
+  }
+  .quiet:hover:enabled {
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
   }
   .primary:disabled,
   .quiet:disabled {
