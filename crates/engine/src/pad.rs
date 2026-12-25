@@ -3,7 +3,7 @@ use crate::{
     composition::{Chord, MAX_NOTES},
     preset::{Pad, Wave},
 };
-use dsp::{
+use seijaku_dsp::{
     envelope::{Adsr, AdsrSpec},
     filter::{BUTTERWORTH, Svf},
     mixer::{db, note_hz, pan},
@@ -184,7 +184,8 @@ impl PadLayer {
         let cutoff = self.spec.cutoff_hz * (moves.cutoff_octaves + self.cutoff_drift.next(dt) * self.spec.cutoff_octaves).exp2();
         self.filters.iter_mut().for_each(|f| f.set(cutoff, BUTTERWORTH, self.sample_rate));
         self.entry = (self.entry + dt / self.spec.enter.max(dt)).min(1.0);
-        let root_target = self.spec.root.map_or(0.0, |(_, level)| db(self.spec.level_db + level) * dsp::envelope::smoothstep(self.entry));
+        let root_target =
+            self.spec.root.map_or(0.0, |(_, level)| db(self.spec.level_db + level) * seijaku_dsp::envelope::smoothstep(self.entry));
         let root_slope = (root_target - self.root_gain) / BLOCK as f32;
         for frame in out {
             self.root_gain += root_slope;

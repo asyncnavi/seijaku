@@ -1,6 +1,6 @@
 //! Guarantees the audio thread depends on.
 
-use engine::{AudioEngine, PRESETS, Preset};
+use seijaku_engine::{AudioEngine, PRESETS, Preset};
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,

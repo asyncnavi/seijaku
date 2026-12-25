@@ -12,8 +12,8 @@ pub mod preset;
 mod scene;
 mod sequencer;
 
-pub use engine::AudioEngine;
 pub use preset::{PRESETS, Preset};
+pub use engine::AudioEngine;
 
 /// Samples per control update. Fixed, so output never depends on the host's
 /// block length.

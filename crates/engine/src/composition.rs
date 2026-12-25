@@ -2,7 +2,7 @@
 //! is identical on every platform.
 
 use crate::preset::{Harmony, Hold};
-use dsp::rng::Rng;
+use seijaku_dsp::rng::Rng;
 
 pub const MAX_NOTES: usize = 5;
 

@@ -461,7 +461,7 @@ const OPEN_CANVAS: Preset = Preset {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use dsp::mixer::note_hz;
+    use seijaku_dsp::mixer::note_hz;
 
     /// R7 forbids modulation from 8 to 40 Hz, and two held notes that are this
     /// close produce it by beating.

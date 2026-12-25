@@ -2,7 +2,7 @@ use crate::{
     BLOCK, Stereo,
     preset::{Bed, Drops, Wind},
 };
-use dsp::{
+use seijaku_dsp::{
     filter::{BUTTERWORTH, Biquad, Svf},
     mixer::{db, pan},
     modulation::Drift,

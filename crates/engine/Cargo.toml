@@ -1,13 +1,13 @@
 [package]
-name = "engine"
+name = "seijaku-engine"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "Soundscapes, composition and playback for Flowctl"
+description = "Soundscapes, composition and playback for Seijaku"
 
 [dependencies]
-dsp.workspace = true
+seijaku-dsp.workspace = true
 
 [lints]
 workspace = true

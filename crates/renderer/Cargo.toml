@@ -7,7 +7,7 @@ publish.workspace = true
 description = "Render soundscapes to WAV and check them against their targets"
 
 [dependencies]
-engine.workspace = true
+seijaku-engine.workspace = true
 serde_json = "1"
 
 [lints]

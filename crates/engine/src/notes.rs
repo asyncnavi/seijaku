@@ -4,7 +4,7 @@ use crate::{
     BLOCK, Stereo,
     preset::{Part, Shape, Timbre},
 };
-use dsp::{
+use seijaku_dsp::{
     filter::Svf,
     mixer::{db, note_hz, pan},
     oscillator::Phase,

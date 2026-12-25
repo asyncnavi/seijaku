@@ -1,6 +1,6 @@
 //! Browser bindings. This crate only moves data across the boundary.
 
-use engine::{AudioEngine, PRESETS};
+use seijaku_engine::{AudioEngine, PRESETS};
 use wasm_bindgen::prelude::*;
 
 /// Largest block that `process` accepts. The caller splits longer ones.

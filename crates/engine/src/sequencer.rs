@@ -8,7 +8,7 @@ use crate::{
     notes::{NoteOn, Notes},
     preset::{Part, Score},
 };
-use dsp::rng::Rng;
+use seijaku_dsp::rng::Rng;
 
 const STEPS_PER_BAR: u64 = 16;
 
@@ -77,7 +77,7 @@ impl Sequencer {
         let cutoff = evolution.get(Target::NoteCutoff);
         let density = 1.0 + evolution.get(Target::Density);
         // Parts fade in one after another during the first minutes.
-        let enter = |from: f64, over: f64| dsp::envelope::smoothstep(((seconds - from) / over) as f32);
+        let enter = |from: f64, over: f64| seijaku_dsp::envelope::smoothstep(((seconds - from) / over) as f32);
         let drums = evolution.get(Target::Drums);
 
         if let Score::Bells { part, scale, per_minute, min_gap, max_gap } = self.score {

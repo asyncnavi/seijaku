@@ -15,17 +15,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
-name = "dsp"
-version = "0.1.0"
-
-[[package]]
-name = "engine"
-version = "0.1.0"
-dependencies = [
- "dsp",
-]
-
-[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -59,7 +48,7 @@ dependencies = [
 name = "renderer"
 version = "0.1.0"
 dependencies = [
- "engine",
+ "seijaku-engine",
  "serde_json",
 ]
 
@@ -68,6 +57,25 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "seijaku-dsp"
+version = "0.1.0"
+
+[[package]]
+name = "seijaku-engine"
+version = "0.1.0"
+dependencies = [
+ "seijaku-dsp",
+]
+
+[[package]]
+name = "seijaku-wasm"
+version = "0.1.0"
+dependencies = [
+ "seijaku-engine",
+ "wasm-bindgen",
+]
 
 [[package]]
 name = "serde"
@@ -127,14 +135,6 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "wasm"
-version = "0.1.0"
-dependencies = [
- "engine",
- "wasm-bindgen",
-]
 
 [[package]]
 name = "wasm-bindgen"

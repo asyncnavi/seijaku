@@ -1,10 +1,10 @@
 [package]
-name = "dsp"
+name = "seijaku-dsp"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "Allocation-free signal processing for Flowctl"
+description = "Allocation-free signal processing for Seijaku"
 
 [lints]
 workspace = true

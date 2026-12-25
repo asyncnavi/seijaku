@@ -1,6 +1,6 @@
 //! Slow change across a session.
 
-use dsp::{envelope::smoothstep, modulation::Drift, rng::Rng};
+use seijaku_dsp::{envelope::smoothstep, modulation::Drift, rng::Rng};
 
 /// What a lane moves. The unit is given for each.
 #[derive(Clone, Copy, Debug, PartialEq)]

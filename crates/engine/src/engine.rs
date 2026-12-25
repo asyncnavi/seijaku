@@ -1,5 +1,5 @@
 use crate::{BLOCK, Preset, Stereo, scene::Scene};
-use dsp::{effects::Limiter, mixer::Glide};
+use seijaku_dsp::{effects::Limiter, mixer::Glide};
 
 /// Seconds to cross from one soundscape to the next, and to finish a crossfade
 /// when another choice is already waiting.

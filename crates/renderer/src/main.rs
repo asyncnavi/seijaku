@@ -3,7 +3,7 @@
 mod stats;
 mod wav;
 
-use engine::{AudioEngine, PRESETS, Preset};
+use seijaku_engine::{AudioEngine, PRESETS, Preset};
 use stats::{Report, Stats};
 use std::{fmt::Write as _, process::ExitCode, thread};
 

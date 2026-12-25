@@ -8,7 +8,7 @@ use crate::{
     preset::{Harmony, Preset, Score},
     sequencer::Sequencer,
 };
-use dsp::{
+use seijaku_dsp::{
     effects::{Delay, Reverb},
     envelope::smoothstep,
     mixer::db,
