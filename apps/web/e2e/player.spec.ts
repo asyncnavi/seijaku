@@ -85,6 +85,22 @@ test("a soundscape chosen after a silent, stopped page waits for Play", async ({
   await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
 });
 
+test("on a phone every soundscape is two taps away without scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/");
+  for (const category of CATEGORIES) {
+    await page.getByRole("button", { name: category }).click();
+    for (const { name } of PRESETS.filter((preset) => preset.category === category)) {
+      await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check();
+      await expect(page.getByRole("status")).toHaveText(name);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
+  }
+  await page.getByRole("button", { name: "Silence" }).click();
+  await page.getByRole("radio", { name: /^\/dev\/null/ }).check();
+  await expect(page.getByRole("status")).toHaveText("/dev/null");
+});
+
 test("a missing engine shows an error and can be retried", async ({ page }) => {
   await page.route("**/*.wasm", (route) => route.fulfill({ status: 503 }));
   await page.goto("/");
