@@ -1,18 +1,21 @@
 import { AudioController, newSeed } from "@flowctl/audio-controller";
 import wasmUrl from "@flowctl/audio-controller/wasm-binary?url";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type Settings, saveSettings } from "../audio/settings.ts";
 import workletUrl from "../worklets/flowctl.worklet.ts?worker&url";
 
 export function usePlayer(initial: Settings) {
   const [settings, setSettings] = useState(initial);
   const [controller] = useState(
-    () => new AudioController({ workletUrl, wasmUrl }, { ...initial, presetId: initial.presetId ?? "" }),
+    () => new AudioController({ workletUrl, wasmUrl }, initial),
   );
   const state = useSyncExternalStore(
     (listener) => controller.subscribe(listener),
     () => controller.state,
   );
+
+  /** Whether sound was on when silence was chosen. */
+  const resume = useRef(false);
 
   useEffect(() => {
     const timer = setTimeout(() => void saveSettings(settings), 250);
@@ -22,10 +25,16 @@ export function usePlayer(initial: Settings) {
   return {
     settings,
     state,
-    select(presetId: string | undefined) {
-      setSettings((s) => ({ ...s, presetId }));
-      if (presetId === undefined) controller.stop();
-      else controller.selectPreset(presetId);
+    select(presetId: string) {
+      setSettings((s) => ({ ...s, presetId, silent: false }));
+      controller.selectPreset(presetId);
+      if (resume.current) void controller.play();
+      resume.current = false;
+    },
+    silence() {
+      setSettings((s) => ({ ...s, silent: true }));
+      resume.current = state.status === "playing" || state.status === "loading";
+      controller.stop();
     },
     setVolume(volume: number) {
       setSettings((s) => ({ ...s, volume }));

@@ -11,7 +11,7 @@ coding.
 
 Steady sound can cover nearby voices, and many people enjoy it. We found no study
 showing that it makes programmers write better code, and silence is often as
-good. The app offers silence as an equal choice. The
+good. So the app has a fifth mode, Silence, which switches the engine off. The
 [literature review](docs/research/00-literature-review.md) covers 115 sources and
 says where the evidence is weak.
 

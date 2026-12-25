@@ -198,3 +198,20 @@ fn a_choice_made_while_paused_is_heard_at_once() {
     e.load_preset(&PRESETS[10]);
     assert!(resumed(e) == resumed(paused(10, 1)));
 }
+
+#[test]
+fn stopping_and_returning_makes_no_click() {
+    for (p, Preset { id, .. }) in PRESETS.iter().enumerate() {
+        let mut e = started(p, 1);
+        let before = sharpest(&play(&mut e, SR as usize * 12, 128));
+        for next in [p, (p + 5) % PRESETS.len()] {
+            let alone = sharpest(&play(&mut started(next, 1), SR as usize * 12, 128));
+            e.set_playing(false);
+            let fade = sharpest(&play(&mut e, SR as usize, 128));
+            e.load_preset(&PRESETS[next]);
+            e.set_playing(true);
+            let back = sharpest(&play(&mut e, SR as usize * 4, 128));
+            assert!(fade < before * 1.5 && back < before.max(alone) * 1.5, "{id}: {fade} and {back} against {before} and {alone}");
+        }
+    }
+}

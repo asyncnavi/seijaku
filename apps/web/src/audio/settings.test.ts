@@ -2,19 +2,24 @@ import "fake-indexeddb/auto";
 import { expect, test } from "vitest";
 import { loadSettings, parseSettings, type Settings, saveSettings } from "./settings.ts";
 
-const defaults: Settings = { presetId: "a", volume: 0.5, seed: [1, 2] };
+const defaults: Settings = { presetId: "a", silent: false, volume: 0.5, seed: [1, 2] };
 const ids = ["a", "b"];
 
 test("settings survive a reload", async () => {
   expect(await loadSettings(defaults, ids)).toEqual(defaults);
-  const saved: Settings = { presetId: "b", volume: 0.25, seed: [4294967295, 0] };
+  const saved: Settings = { presetId: "b", silent: false, volume: 0.25, seed: [4294967295, 0] };
   await saveSettings(saved);
   expect(await loadSettings(defaults, ids)).toEqual(saved);
 });
 
-test("a choice of silence is remembered", async () => {
-  await saveSettings({ ...defaults, presetId: undefined });
-  expect((await loadSettings(defaults, ids)).presetId).toBeUndefined();
+test("silence keeps the soundscape and its seed", async () => {
+  const saved: Settings = { presetId: "b", silent: true, volume: 0.25, seed: [3, 4] };
+  await saveSettings(saved);
+  expect(await loadSettings(defaults, ids)).toEqual(saved);
+});
+
+test("silence saved by the first version is understood", () => {
+  expect(parseSettings({ presetId: undefined, volume: 0.5, seed: [1, 2] }, defaults, ids)).toEqual({ ...defaults, silent: true });
 });
 
 test.each([

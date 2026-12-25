@@ -6,7 +6,7 @@ import { loadSettings } from "./audio/settings.ts";
 import { App } from "./components/App.tsx";
 import "./styles/app.css";
 
-const defaults = { presetId: "midnight-kernel", volume: 0.6, seed: newSeed() };
+const defaults = { presetId: "midnight-kernel", silent: false, volume: 0.6, seed: newSeed() };
 const initial = await loadSettings(
   defaults,
   PRESETS.map((p) => p.id),

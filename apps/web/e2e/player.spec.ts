@@ -9,7 +9,7 @@ async function tapOutput(page: Page) {
       if (this instanceof AudioWorkletNode) {
         const tap = new AnalyserNode(this.context, { fftSize: 32768 });
         connect.call(this, tap);
-        Object.assign(window, { tap, audioContext: this.context });
+        Object.assign(window, { tap, audioContext: this.context, engines: ((window as { engines?: number }).engines ?? 0) + 1 });
       }
       return connect.apply(this, args);
     } as typeof AudioNode.prototype.connect;
@@ -40,17 +40,49 @@ test("plays, changes volume, pauses and releases the device", async ({ page }) =
   await expect.poll(() => contextState(page)).toBe("suspended");
 });
 
-test("silence stops playback and is remembered", async ({ page }) => {
-  await tapOutput(page);
+test("silence is a mode of its own and is remembered", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Play" }).click();
-  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
-  await page.getByLabel(/^Silence/).check();
-  await expect(page.getByRole("status")).toHaveText("Silence");
-  await expect(page.getByRole("button", { name: "Play" })).toBeDisabled();
+  await page.getByRole("radio", { name: /^\/dev\/null/ }).check();
+  await expect(page.getByRole("status")).toHaveText("/dev/null");
+  await expect(page.getByText("Enjoy the silence.")).toBeVisible();
+  await expect(page.getByRole("button")).toHaveCount(0);
+  await expect(page.getByLabel("Volume")).toHaveCount(0);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.getByLabel(/^Silence/)).toBeChecked();
+  await expect(page.getByRole("radio", { name: /^\/dev\/null/ })).toBeChecked();
+});
+
+test("silence stops the engine, and sound returns without a second one", async ({ page }) => {
+  await tapOutput(page);
+  const silence = page.getByRole("radio", { name: /^\/dev\/null/ });
+  const time = () => page.evaluate(() => (window as unknown as { audioContext: AudioContext }).audioContext.currentTime);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect.poll(() => level(page), { timeout: 10_000 }).toBeGreaterThan(0.004);
+  for (const name of ["Rain on Slate", "Side Project", "Rain on Slate"]) {
+    await silence.check();
+    await expect.poll(() => contextState(page)).toBe("suspended");
+    const stopped = await time();
+    await page.waitForTimeout(300);
+    expect(await time()).toBe(stopped);
+    await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check();
+    await expect(page.getByRole("status")).toHaveText(`Playing ${name}`);
+    await expect.poll(() => level(page), { timeout: 10_000 }).toBeGreaterThan(0.004);
+  }
+  // Changing back during the fade must not leave the device suspended.
+  await silence.check();
+  await page.getByRole("radio", { name: /^Undertow/ }).check();
+  await page.waitForTimeout(1_000);
+  expect(await contextState(page)).toBe("running");
+  expect(await page.evaluate(() => (window as unknown as { engines: number }).engines)).toBe(1);
+});
+
+test("a soundscape chosen after a silent, stopped page waits for Play", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: /^\/dev\/null/ }).check();
+  await page.getByRole("radio", { name: /^Tape Loom/ }).check();
+  await expect(page.getByRole("status")).toHaveText("Tape Loom");
+  await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
 });
 
 test("a missing engine shows an error and can be retried", async ({ page }) => {

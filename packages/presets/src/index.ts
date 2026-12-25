@@ -8,6 +8,9 @@ export interface PresetInfo {
   readonly description: string;
 }
 
+/** The fifth mode. It has no preset, because the engine does not run. */
+export const SILENCE = { category: "Silence", name: "/dev/null", description: "The sound of absolutely nothing." } as const;
+
 export const CATEGORIES: readonly Category[] = ["Deep Work", "Debugging", "Reading", "Creative Coding"];
 
 export const PRESETS: readonly PresetInfo[] = [

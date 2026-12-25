@@ -1,5 +1,7 @@
-import type { Category } from "@flowctl/presets";
+import type { Category, SILENCE } from "@flowctl/presets";
 import { type ReactNode, useId } from "react";
+
+export type Mode = Category | typeof SILENCE.category;
 
 const mirror = "matrix(-1 0 0 1 320 0)";
 
@@ -70,11 +72,13 @@ const TILES: readonly (readonly [keyof typeof SHAPES, number, number, number, "f
 interface Scene {
   readonly tone: string;
   readonly light: { readonly cx: number; readonly cy: number; readonly r: number };
+  /** Draw the light as a thin moon. */
+  readonly crescent?: true;
   readonly behind: ReactNode;
   readonly front: ReactNode;
 }
 
-const SCENES: Record<Category, Scene> = {
+const SCENES: Record<Mode, Scene> = {
   "Deep Work": {
     tone: "tone-deep",
     light: { cx: 198, cy: 121, r: 17 },
@@ -136,11 +140,23 @@ const SCENES: Record<Category, Scene> = {
       </g>
     ),
   },
+  Silence: {
+    tone: "tone-silent",
+    light: { cx: 206, cy: 64, r: 15 },
+    crescent: true,
+    behind: null,
+    front: (
+      <>
+        <path d="M0 158c84-20 200-16 320-4v46H0z" fill="var(--far)" />
+        <path d="M0 176c110-14 214 4 320-8v32H0z" fill="var(--near)" />
+      </>
+    ),
+  },
 };
 
-export function Illustration({ category, className }: { readonly category: Category; readonly className: string }) {
+export function Illustration({ mode, className }: { readonly mode: Mode; readonly className: string }) {
   const id = useId();
-  const { tone, light, behind, front } = SCENES[category];
+  const { tone, light, crescent, behind, front } = SCENES[mode];
   return (
     <div aria-hidden="true" className={`art ${tone} ${className}`}>
       <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" focusable="false">
@@ -160,8 +176,16 @@ export function Illustration({ category, className }: { readonly category: Categ
         </defs>
         <rect width="320" height="200" fill={`url(#${id}sky)`} />
         {behind}
-        <circle cx={light.cx} cy={light.cy} r={light.r * 1.4 + 44} fill={`url(#${id}halo)`} />
-        <circle {...light} fill={`url(#${id}disc)`} />
+        <circle cx={light.cx} cy={light.cy} r={light.r * 1.4 + 44} opacity={crescent && 0.4} fill={`url(#${id}halo)`} />
+        {crescent ? (
+          <path
+            d="M.5-.87A1 1 0 1 0 .5.87 1 1 0 0 1 .5-.87z"
+            transform={`translate(${light.cx} ${light.cy}) rotate(-28) scale(${light.r})`}
+            fill={`url(#${id}disc)`}
+          />
+        ) : (
+          <circle {...light} fill={`url(#${id}disc)`} />
+        )}
         {front}
       </svg>
     </div>
