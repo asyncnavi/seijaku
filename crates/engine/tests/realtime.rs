@@ -41,6 +41,18 @@ fn started(preset: usize, seed: u64) -> AudioEngine {
     e
 }
 
+fn paused(preset: usize, seed: u64) -> AudioEngine {
+    let mut e = AudioEngine::new(SR, seed);
+    e.silence();
+    e.load_preset(&PRESETS[preset]);
+    e
+}
+
+fn resumed(mut e: AudioEngine) -> Vec<[f32; 2]> {
+    e.set_playing(true);
+    play(&mut e, 96_000, 128)
+}
+
 fn rms(x: &[[f32; 2]]) -> f32 {
     (x.iter().map(|f| f[0] * f[0] + f[1] * f[1]).sum::<f32>() / x.len() as f32 / 2.0).sqrt()
 }
@@ -61,11 +73,14 @@ fn a_seed_fixes_the_session() {
         let a = play(&mut started(p, 1), 96_000, 128);
         assert!(a == play(&mut started(p, 1), 96_000, 128), "{id}");
         assert!(a != play(&mut started(p, 2), 96_000, 128), "{id}");
+
+        // A reset while paused gives the same session as a new engine.
         let mut e = started(p, 9);
-        play(&mut e, 5_000 * 32, 128);
+        play(&mut e, 48_000, 128);
+        e.set_playing(false);
+        play(&mut e, 48_000, 128);
         e.reset(1);
-        // The limiter still holds 3 ms of the old session.
-        assert!(play(&mut e, 96_000, 128)[144..] == a[144..], "{id} after reset");
+        assert!(resumed(e) == resumed(paused(p, 1)), "{id} after reset");
     }
 }
 
@@ -114,7 +129,7 @@ fn volume_rejects_bad_values_and_scales_output() {
     let mut e = started(0, 1);
     e.set_volume(f32::NAN);
     let full = rms(&play(&mut e, 96_000, 128)[48_000..]);
-    e.reset(1);
+    let mut e = started(0, 1);
     e.set_volume(0.5);
     let half = rms(&play(&mut e, 96_000, 128)[48_000..]);
     assert!((half / full - 0.5).abs() < 0.01, "{}", half / full);
@@ -157,4 +172,29 @@ fn changing_between_any_neighbours_makes_no_click() {
             assert!(quietest > 0.002, "{} to {} has a hole", PRESETS[from].id, PRESETS[to].id);
         }
     }
+}
+
+#[test]
+fn a_new_variation_makes_no_click_or_hole() {
+    for (p, Preset { id, .. }) in PRESETS.iter().enumerate() {
+        let mut e = started(p, 1);
+        let before = play(&mut e, SR as usize * 12, 128);
+        e.reset(2);
+        let after = play(&mut e, SR as usize * 6, 128);
+        assert!(sharpest(&after) < sharpest(&before) * 2.5, "{id}: {} after {}", sharpest(&after), sharpest(&before));
+        let quietest = after.chunks(SR as usize / 2).map(rms).fold(f32::MAX, f32::min);
+        assert!(quietest > 0.002, "{id} has a hole: {quietest}");
+        assert!(after != play(&mut started(p, 1), SR as usize * 18, 128)[SR as usize * 12..], "{id} did not change");
+    }
+}
+
+#[test]
+fn a_choice_made_while_paused_is_heard_at_once() {
+    let mut e = started(4, 1);
+    play(&mut e, 48_000, 128);
+    e.set_playing(false);
+    play(&mut e, 48_000, 128);
+    e.load_preset(&PRESETS[0]);
+    e.load_preset(&PRESETS[10]);
+    assert!(resumed(e) == resumed(paused(10, 1)));
 }

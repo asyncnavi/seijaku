@@ -55,15 +55,15 @@ impl AudioEngine {
     /// Crossfade to a preset. During a crossfade the request waits, and the
     /// latest request wins. Loading the current preset changes nothing.
     pub fn load_preset(&mut self, preset: &'static Preset) {
-        let Some(current) = self.preset() else {
-            self.scenes[self.active].load(preset, self.seed);
-            return;
-        };
         self.waiting = None;
-        if current.id == preset.id {
+        let current = &self.scenes[self.active];
+        if current.preset().is_some_and(|p| p.id == preset.id) && current.seed() == self.seed {
             return;
         }
-        if self.crossfade.is_settled() {
+        if current.preset().is_none() || self.is_paused() {
+            self.scenes[self.active].load(preset, self.seed);
+            self.crossfade = Glide::new(1.0);
+        } else if self.crossfade.is_settled() {
             self.active ^= 1;
             self.scenes[self.active].load(preset, self.seed);
             self.crossfade = Glide::new(0.0);
@@ -73,13 +73,16 @@ impl AudioEngine {
         }
     }
 
-    /// Restart the current preset with a new seed.
+    /// Crossfade to another variation of the current preset.
     pub fn reset(&mut self, seed: u64) {
         self.seed = seed;
-        if let Some(preset) = self.waiting.take().or(self.preset()) {
-            self.scenes[self.active].load(preset, seed);
-            self.crossfade = Glide::new(1.0);
+        if let Some(preset) = self.waiting.or(self.preset()) {
+            self.load_preset(preset);
         }
+    }
+
+    fn is_paused(&self) -> bool {
+        self.transport.is_settled() && self.transport.value() == 0.0
     }
 
     /// Linear gain from 0 to 1. Other values are clamped, and NaN is ignored.
@@ -103,7 +106,7 @@ impl AudioEngine {
     fn render_block(&mut self) {
         let before = self.volume.value() * self.transport.value();
         let after = self.volume.next() * self.transport.next();
-        if self.transport.is_settled() && self.transport.value() == 0.0 && before == 0.0 {
+        if self.is_paused() && before == 0.0 {
             // Paused: the composition waits here too.
             self.block = [[0.0; 2]; BLOCK];
             self.block.iter_mut().for_each(|f| *f = self.limiter.process(*f));

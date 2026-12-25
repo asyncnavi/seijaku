@@ -25,6 +25,7 @@ const MAX_HUM: usize = 3;
 pub struct Scene {
     sample_rate: f32,
     preset: Option<&'static Preset>,
+    seed: u64,
     beds: [Option<BedLayer>; MAX_BEDS],
     wind: Option<WindLayer>,
     drops: Option<DropCloud>,
@@ -48,6 +49,7 @@ impl Scene {
         Self {
             sample_rate,
             preset: None,
+            seed: 0,
             beds: [const { None }; MAX_BEDS],
             wind: None,
             drops: None,
@@ -70,10 +72,14 @@ impl Scene {
         self.preset
     }
 
+    pub fn seed(&self) -> u64 {
+        self.seed
+    }
+
     /// Start a preset from its beginning. Does not allocate.
     pub fn load(&mut self, preset: &'static Preset, seed: u64) {
         let (rate, rng) = (self.sample_rate, Rng::new(seed));
-        self.preset = Some(preset);
+        (self.preset, self.seed) = (Some(preset), seed);
         self.samples = 0;
         self.beds = core::array::from_fn(|i| preset.beds.get(i).map(|b| BedLayer::new(b, rate, &rng.fork(10 + i as u64))));
         self.wind = preset.wind.as_ref().map(|w| WindLayer::new(w, rate, &rng.fork(15)));
