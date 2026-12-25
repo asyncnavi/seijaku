@@ -102,6 +102,10 @@ pnpm dlx wrangler pages deploy apps/web/dist
 
 The site will live at <https://seijaku.space>. It is not deployed yet.
 
+To deploy the static files to Cloudflare Workers, log in with `npx wrangler login`,
+then run `pnpm build` and `npx wrangler deploy`. `wrangler.jsonc` holds the
+settings.
+
 The page must be served over HTTPS, because browsers allow an AudioWorklet only
 there or on localhost.
 
