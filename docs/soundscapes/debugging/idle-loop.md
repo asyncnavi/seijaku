@@ -27,11 +27,12 @@ A pulse can feel supportive, and an unchanging one is the least risky kind. The 
 ## 6. Sound layers
 
 - Pulse: one soft repeated note
+- Pad: a very quiet open fifth
 - Bed: low noise
 
 ## 7. Oscillator types
 
-Sine with two quiet partials.
+Six decaying sines for the pulse, two of them 0.4 Hz apart so that the tone turns slowly as it rings. Soft sines for the pad.
 
 ## 8. Noise characteristics
 
@@ -39,7 +40,7 @@ Sine with two quiet partials.
 
 ## 9. Frequency ranges
 
-Pulse 220 Hz. Bed 140 Hz to 4 kHz.
+Pulse 220 to 294 Hz. Bed 140 Hz to 4 kHz.
 
 ## 10. Tempo
 
@@ -47,7 +48,7 @@ Pulse 220 Hz. Bed 140 Hz to 4 kHz.
 
 ## 11. Harmonic structure
 
-One note.
+One note over a held fifth. The seed picks one of three keys.
 
 ## 12. Rhythmic complexity
 
@@ -55,7 +56,7 @@ Isochronous. The simplest possible.
 
 ## 13. Modulation parameters
 
-Bed drifts by up to 1 dB over 30 to 60 s.
+Bed drifts by up to 0.8 dB over 30 to 60 s, and each pad note by up to 2 dB.
 
 ## 14. Filter requirements
 
@@ -63,7 +64,7 @@ High-pass and low-pass on the bed.
 
 ## 15. Required effects
 
-Short reverb on the pulse, 2.5 s. Output limiter.
+Light chorus on the pad. Reverb, 3.5 s. Output limiter.
 
 ## 16. Stereo characteristics
 
@@ -75,7 +76,7 @@ Play the same note on every beat. Attack 90 ms, so there is no click.
 
 ## 18. Randomization boundaries
 
-Noise only. The pulse has no randomness.
+Noise, pad levels and the key. The pulse has no randomness.
 
 ## 19. Evolution over a 90-minute session
 
@@ -92,6 +93,7 @@ Accents, fills, skipped beats, sharp attacks. No words or voice-like filters (R1
 - sine osc
 - envelope
 - drift
+- chorus
 - reverb
 - beat clock
 - arc

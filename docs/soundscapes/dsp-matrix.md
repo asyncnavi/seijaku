@@ -8,12 +8,13 @@ Generated from `tools/soundscapes/specs.py`. The output limiter is used by all 1
 | drift | 15 | x | x | x | x |  | x | x | x | x | x | x | x | x | x | x | x |
 | arc | 13 | x | x | x | x |  | x | x |  |  | x | x | x | x | x | x | x |
 | tilt noise | 13 | x | x | x | x | x | x | x | x | x | x |  | x | x |  |  | x |
+| reverb | 11 | x |  | x | x |  | x |  | x |  | x | x |  | x | x | x | x |
 | envelope | 10 | x |  | x | x |  | x |  | x |  |  | x |  | x | x | x | x |
-| reverb | 10 | x |  | x | x |  | x |  | x |  |  | x |  | x | x | x | x |
 | additive osc | 5 |  |  | x |  |  |  |  | x |  |  | x |  |  |  | x | x |
 | sine osc | 4 | x |  |  |  |  | x | x |  |  |  |  |  | x |  |  |  |
 | chord loop | 3 |  |  |  |  |  |  |  |  |  |  |  |  | x | x | x |  |
 | chord walk | 3 | x |  |  | x |  |  |  |  |  |  |  |  |  |  |  | x |
+| chorus | 3 |  |  |  | x |  | x |  |  |  |  |  |  | x |  |  |  |
 | delay | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x | x |
 | step sequencer | 3 |  |  |  |  |  |  |  |  |  |  |  |  | x | x | x |  |
 | svf | 3 |  |  |  | x |  |  |  |  |  |  |  | x |  | x |  |  |
@@ -28,6 +29,7 @@ Generated from `tools/soundscapes/specs.py`. The output limiter is used by all 1
 | melody walk | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |
 | motif mutation | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |
 | poisson scheduler | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |
+| saturation | 1 |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |
 | square osc | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |
 | tremolo | 1 |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |
 | triangle osc | 1 | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

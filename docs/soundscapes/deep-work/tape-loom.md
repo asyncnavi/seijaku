@@ -31,7 +31,7 @@ Chosen music reduced mind-wandering on an easy, monotonous task. This is the mos
 
 ## 7. Oscillator types
 
-Band-limited sawtooth, two per note, detuned by a few cents equally in both ears.
+Band-limited sawtooth, two per note, detuned by a few cents equally in both ears. The second is quieter, so the pair never cancels out.
 
 ## 8. Noise characteristics
 
@@ -47,7 +47,7 @@ Free of tempo. Chords change every 32 to 48 s.
 
 ## 11. Harmonic structure
 
-Major-key cycle of four seventh chords with common tones, in F [T].
+Major-key cycle of four seventh chords with common tones, in F [T]. The seed picks one of three: this cycle, a second one two semitones higher, or an open one with fewer notes.
 
 ## 12. Rhythmic complexity
 
@@ -55,7 +55,7 @@ None. Chord changes are irregular.
 
 ## 13. Modulation parameters
 
-Pad cutoff moves between 500 and 900 Hz over 30 to 70 s. Pitch wow of 3 cents over 6 to 10 s [T].
+Pad cutoff moves between 500 and 900 Hz over 30 to 70 s. Pitch wow of 3 cents over 6 to 10 s [T]. Each note also opens by up to 1.3 octaves as it arrives, and closes again [T].
 
 ## 14. Filter requirements
 
@@ -63,7 +63,7 @@ State-variable low-pass on the pad, because its cutoff moves. High-pass and low-
 
 ## 15. Required effects
 
-Reverb, 4 s. Output limiter.
+Light saturation on the pad, chorus, reverb of 5 s. Output limiter.
 
 ## 16. Stereo characteristics
 
@@ -75,7 +75,7 @@ Follow the four-chord cycle. One time in five, replace a chord with its relative
 
 ## 18. Randomization boundaries
 
-Hold time, substitutions, cutoff targets.
+Hold time, substitutions, cutoff targets, and which of the three versions plays.
 
 ## 19. Evolution over a 90-minute session
 
@@ -93,6 +93,8 @@ Drums, vinyl crackle (isolated clicks), melody. No words or voice-like filters (
 - saw osc
 - envelope
 - drift
+- chorus
+- saturation
 - reverb
 - chord walk
 - arc

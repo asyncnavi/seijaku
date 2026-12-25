@@ -27,12 +27,13 @@ Rain covers the mid and high range where speech consonants sit. It is dense enou
 ## 6. Sound layers
 
 - Wash: broad noise
-- Drops: hundreds of tiny resonant events per second
+- Far drops: hundreds of tiny resonant events per second
+- Near drops: fewer, lower, and each scatters
 - Roof: a low, soft band
 
 ## 7. Oscillator types
 
-Short decaying sine per drop.
+Short decaying sine per drop. A near drop falls slightly in pitch and throws up to three small splashes.
 
 ## 8. Noise characteristics
 
@@ -40,7 +41,7 @@ Wash at -2 dB per octave with the top rolled off.
 
 ## 9. Frequency ranges
 
-Wash 300 Hz to 7 kHz. Drops 900 Hz to 4.5 kHz. Roof 150 to 500 Hz.
+Wash 300 Hz to 7 kHz. Far drops 900 Hz to 4.5 kHz. Near drops 420 Hz to 1.5 kHz. Roof 150 to 500 Hz.
 
 ## 10. Tempo
 
@@ -56,7 +57,7 @@ A random (Poisson) stream, too dense to hear as rhythm.
 
 ## 13. Modulation parameters
 
-Density drifts by up to 12 percent and the wash by up to 0.5 dB, separately, over 40 to 90 s [I].
+Weather moves the wash and the drops together by up to 1.2 dB over 20 to 60 s [T].
 
 ## 14. Filter requirements
 
@@ -64,7 +65,7 @@ High-pass and low-pass on each layer.
 
 ## 15. Required effects
 
-Output limiter only.
+A short reverb, 0.7 s, on the drops. Output limiter.
 
 ## 16. Stereo characteristics
 
@@ -72,15 +73,15 @@ Drops placed at random positions. Wide.
 
 ## 17. Composition rules
 
-About 220 drops per second. Drop level varies within 9 dB, so none stands out.
+About 260 far drops and 18 near drops per second. Far drops vary within 9 dB and near drops within 12 dB, so none stands out. The seed picks slate, thick tiles in slower rain, or thin metal in quicker rain.
 
 ## 18. Randomization boundaries
 
-Drop time, pitch, level, position.
+Drop time, pitch, level, position, splashes, and the kind of roof.
 
 ## 19. Evolution over a 90-minute session
 
-Density moves between 180 and 260 per second over 10 to 20 minute spans.
+Density moves by up to 15 percent over 10 to 20 minute spans.
 
 ## 20. Features explicitly avoided
 
@@ -92,6 +93,7 @@ Thunder, gusts, gutters, single loud drops. No words or voice-like filters (R1),
 - biquad
 - drop cloud
 - drift
+- reverb
 - arc
 
 ## 22. Evaluation criteria

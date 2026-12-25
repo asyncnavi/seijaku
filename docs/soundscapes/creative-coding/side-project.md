@@ -33,7 +33,7 @@ Enjoyment is the goal here. A relaxed groove with medium syncopation and warm ch
 
 ## 7. Oscillator types
 
-Sine with a decaying second and third partial for keys. Sine for bass and kick.
+Phase-modulated sine for keys and bass, which brightens with touch and mellows as it rings. Sine for the kick.
 
 ## 8. Noise characteristics
 
@@ -49,7 +49,7 @@ Bass 55 to 110 Hz. Keys 165 to 660 Hz. Brush 2 to 7 kHz.
 
 ## 11. Harmonic structure
 
-Eight-chord loop in E flat major with sevenths and ninths. One in six chords is substituted [I, from cheung-2019].
+Eight-chord loop in E flat major with sevenths and ninths. The seed picks this loop, or a second one in one of two other keys. One in six chords is substituted [I, from cheung-2019].
 
 ## 12. Rhythmic complexity
 
@@ -57,15 +57,15 @@ Medium syncopation. Swing of 58 percent [T].
 
 ## 13. Modulation parameters
 
-Slow stereo tremolo on the keys at 0.7 Hz, 2 dB deep.
+Slow stereo tremolo on the keys at 0.7 Hz, 2.5 dB deep.
 
 ## 14. Filter requirements
 
-Low-pass 1.8 kHz on the keys. Band-pass on the brush.
+Low-pass 2.6 kHz on the keys. Band-pass on the brush.
 
 ## 15. Required effects
 
-Reverb 2 s, tremolo, output limiter.
+Chorus, reverb of 2.4 s, tremolo, output limiter.
 
 ## 16. Stereo characteristics
 
@@ -73,11 +73,11 @@ Keys moderately wide. Bass and kick in the centre.
 
 ## 17. Composition rules
 
-Play chords on a syncopated two-bar pattern. Drop single drum hits at random, never the first beat.
+Play chords on one of three syncopated two-bar patterns. Some phrases end with a quiet two-note answer. Drop single drum hits at random, never the first beat.
 
 ## 18. Randomization boundaries
 
-Substitutions, small timing shifts up to 12 ms, note velocity, hit probability.
+Loop and key, patterns, answers, substitutions, small timing shifts up to 12 ms, note velocity, hit probability.
 
 ## 19. Evolution over a 90-minute session
 
@@ -97,6 +97,7 @@ Vocal chops, vinyl crackle, drum fills, tempo change. No words or voice-like fil
 - noise hit
 - envelope
 - drift
+- chorus
 - reverb
 - tremolo
 - step sequencer

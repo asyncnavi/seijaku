@@ -11,9 +11,9 @@ follows from the 16 specifications, which follow from the
 | **Bed**: tilted noise, high-pass, low-pass, drift. A separate wind layer has a moving band | tilt noise, biquad, svf, drift | 13 |
 | **Pad**: up to five notes, in ten slots so that old and new chords can overlap | sine, triangle, saw and additive oscillators, envelope, drift, chord walk, voice-leading walk, chord loop | 8 |
 | **Notes**: a fixed pool of decaying voices | modal, electric piano, sine, saw, square, kick, noise hit | 5 |
-| **Drops**: a dense cloud of tiny resonators | drop cloud | 1 |
+| **Drops**: up to two dense clouds of tiny resonators. Near drops fall in pitch and splash | drop cloud | 1 |
 | **Score**: decides when notes happen | beat clock, step sequencer, arpeggiator, motif mutation, Poisson scheduler, melody walk | 5 |
-| **Space**: reverb, delay, tremolo | reverb, delay, tremolo | 10 |
+| **Space**: chorus, reverb, delay, tremolo | chorus, reverb, delay, tremolo | 10 |
 | **Arc**: up to three slow lanes over the session | arc | 13 |
 
 Every soundscape is a constant `Preset` value that configures these blocks.
@@ -23,12 +23,14 @@ There are no plugins, no dynamic graph and no trait objects.
 
 ```text
 Preset (const data)
- ├─ beds: up to 3 Bed         wind: Option<Wind>     drops: Option<Drops>
+ ├─ beds: up to 3 Bed         wind: Option<Wind>     drops: up to 2 Drops
  ├─ hum: up to 3 steady tones, as frequency and level
  ├─ harmony: Harmony          Fixed | Walk | OneVoice | Loop
  ├─ pad: Option<Pad>          plays the current chord
  ├─ score: Score              None | Pulse | Groove | Arp | Motifs | Bells
- ├─ space: Space              reverb, delay, tremolo
+ ├─ space: Space              chorus, reverb, delay, tremolo
+ ├─ weather: Sway             moves noise and drops together
+ ├─ variants: up to 3 Variant key, harmony, drop rate. The seed picks one
  ├─ evolution: up to 3 Lane   target, shape, depth
  └─ gain_db                   calibrated so that all presets match in loudness
 ```
@@ -80,6 +82,8 @@ values in place, so it is safe to call on the audio thread.
 | One tilt filter makes every noise colour | A row of one-pole sections gives any slope, including the -8 dB per octave that Steady State needs |
 | Sawtooth and square use two-sample PolyBLEP | Reported clean to 2135 Hz at 44.1 kHz [valimaki-2012]. Our highest is 784 Hz |
 | Triangle is not corrected | Its harmonics fall 12 dB per octave, and the highest fundamental is 330 Hz |
+| The electric piano uses phase modulation | One extra sine per note gives a tone that brightens with touch, at little cost |
+| Chorus is kept light, and a second saw can be quieter | In Tape Loom, strong chorus or two equal saws made held notes swell like new events |
 | Detuning is identical in both ears | Different tuning per ear would create binaural beats by accident (R7) |
 
 ## Left out on purpose
@@ -87,7 +91,7 @@ values in place, so it is safe to call on the audio thread.
 | Not built | Why |
 |---|---|
 | Binaural and isochronic generators | R7 |
-| Granular synthesis, wavetables, FM, samples | No specification needs them |
+| Granular synthesis, wavetables, samples | No specification needs them |
 | General compressor | Layers are level-matched by design. The limiter is the only dynamics stage |
 | Modulation matrix, plugin graph, MIDI | No specification needs them |
 | Adaptation to typing or activity | Adaptive music raised tension in one study [plut-2019], and it would need monitoring |

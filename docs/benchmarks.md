@@ -52,6 +52,18 @@ None of the 180,000 blocks went over the budget. The slowest single block took
 WASM in Node and in Chromium share the V8 compiler, but Firefox and Safari may
 differ.
 
+Four soundscapes were redesigned on 2026-12-26, and one new run of the same script
+gave these figures. The machine was again in light use, and no block went over the
+budget. The ranges overlap for Side Project, so read the table above and this one
+as similar. The engine file is now 134 kB, or 57 kB gzipped.
+
+| Soundscape | Mean per block | Range of runs | Share of budget |
+|---|---|---|---|
+| Side Project | 40.0 µs | 32.0 to 47.0 | 1.50% |
+| Rain on Slate | 26.6 µs | 25.4 to 27.7 | 1.00% |
+| Tape Loom | 23.7 µs | 20.7 to 26.5 | 0.89% |
+| Idle Loop | 22.6 µs | 22.5 to 22.8 | 0.85% |
+
 ## CPU, memory and missed deadlines
 
 Hot Reload in headless Chromium, playing for ten minutes while the machine also
@@ -72,7 +84,7 @@ chords, which add no work.
 ## Browser output against native output
 
 `node tools/benchmark.mjs --compare` renders 40 seconds of every soundscape both
-ways. The difference is at most -114 dB relative to the signal, so measurements
+ways. The difference is at most -87 dB relative to the signal (Side Project), so measurements
 from the native renderer also hold for the browser.
 
 ## Long sessions
@@ -84,6 +96,8 @@ soundscape natively, faster than real time, and compares it with the targets.
 - Loudness stayed between -23.5 and -22.7 LUFS.
 - All 16 met every target with the default seed. Tape Loom was measured again
   after one of its chords changed, and the others were not affected.
+- The four redesigned soundscapes met every target again over 90 minutes, and
+  with twelve seeds each over ten minutes.
 - Long Horizon varies most between seeds, so we ran four. One of them had 36% of
   its energy below 200 Hz against a limit of 35%. The others met every target.
 
