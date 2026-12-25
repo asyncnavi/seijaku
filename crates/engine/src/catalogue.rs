@@ -5,8 +5,11 @@ use crate::{
     preset::{Bed, Drops, Harmony, Hold, Pad, Part, Preset, Score, Shape, Space, Sway, Timbre, Wave, Wind},
 };
 
-pub static PRESETS: [Preset; 1] = [
+pub static PRESETS: [Preset; 4] = [
     MIDNIGHT_KERNEL,
+    UNDERTOW,
+    LONG_HORIZON,
+    TAPE_LOOM,
 ];
 
 const EMPTY: Preset = Preset {
@@ -51,5 +54,66 @@ const MIDNIGHT_KERNEL: Preset = Preset {
     space: Space::hall(6.0, 2500.0, 0.5),
     evolution: &[wander(Target::BedTone, 10.0, 18.0, 2.0)],
     gain_db: -28.4,
+    ..EMPTY
+};
+
+const UNDERTOW: Preset = Preset {
+    id: "undertow",
+    beds: &[
+        Bed { level_db: 0.0, slope: -3.0, low_hz: 90.0, high_hz: 3500.0, correlation: 0.05, drift: sway(1.0, 20.0, 45.0) },
+        Bed { level_db: -3.0, slope: -6.0, low_hz: 180.0, high_hz: 700.0, correlation: 0.4, drift: sway(3.0, 20.0, 45.0) },
+    ],
+    evolution: &[wander(Target::SecondBed, 10.0, 15.0, 2.0)],
+    gain_db: -28.1,
+    ..EMPTY
+};
+
+const LONG_HORIZON: Preset = Preset {
+    id: "long-horizon",
+    beds: &[Bed { level_db: -24.0, slope: -3.0, low_hz: 150.0, high_hz: 4000.0, correlation: 0.2, drift: Sway::STILL }],
+    harmony: Harmony::OneVoice {
+        start: &[50, 57, 62, 67],
+        // G major.
+        scale: &[50, 52, 54, 55, 57, 59, 60, 62, 64, 66, 67, 69, 71, 72, 74, 76],
+        range: (50, 69),
+        hold: (60.0, 120.0),
+    },
+    pad: Some(Pad {
+        wave: Wave::Sines { partials: 6, falloff_db: 9.0 },
+        cutoff_hz: 2500.0,
+        fade: 15.0,
+        sway: sway(2.5, 30.0, 80.0),
+        spread: 0.3,
+        ..Pad::BASE
+    }),
+    space: Space::hall(9.0, 3000.0, 0.7),
+    evolution: &[Lane { target: Target::Register, shape: Move::Hill { start: 20.0, peak: 40.0, end: 75.0 }, depth: 5.0 }],
+    gain_db: -25.3,
+    ..EMPTY
+};
+
+const TAPE_LOOM: Preset = Preset {
+    id: "tape-loom",
+    beds: &[Bed { level_db: -8.0, slope: -4.0, low_hz: 150.0, high_hz: 6000.0, correlation: 0.4, drift: sway(0.5, 30.0, 60.0) }],
+    harmony: Harmony::Loop {
+        // F major seventh, D minor ninth, B flat major seventh, C ninth suspended.
+        chords: &[&[45, 53, 60, 64, 67], &[50, 53, 57, 60, 64], &[46, 53, 57, 62, 65], &[48, 55, 58, 62, 65]],
+        substitutes: &[&[], &[45, 53, 57, 60, 64], &[46, 53, 58, 62, 67], &[45, 55, 60, 64, 67]],
+        chance: 0.2,
+        hold: Hold::Seconds((32.0, 48.0)),
+    },
+    pad: Some(Pad {
+        wave: Wave::Saw { detune_cents: 8.0 },
+        cutoff_hz: 670.0,
+        cutoff_octaves: 0.42,
+        cutoff_seconds: (30.0, 70.0),
+        sway: sway(1.0, 30.0, 60.0),
+        wow_cents: 3.0,
+        wow_hz: 0.13,
+        ..Pad::BASE
+    }),
+    space: Space::hall(4.0, 3000.0, 0.45),
+    evolution: &[Lane { target: Target::PadCutoff, shape: Move::Hill { start: 5.0, peak: 45.0, end: 85.0 }, depth: 0.35 }],
+    gain_db: -23.6,
     ..EMPTY
 };

@@ -67,7 +67,7 @@ Output limiter only.
 
 ## 16. Stereo characteristics
 
-Wide. The body is strongly decorrelated and the current is nearly mono.
+Wide. The body is strongly decorrelated and the current less so.
 
 ## 17. Composition rules
 
