@@ -16,3 +16,4 @@ time	decision	why	evidence	result
 2026-12-25	Minimum rise for an onset is 5 dB, was 3	Tempered fifths beat slowly in their overtones and were counted as notes	known rates unchanged: Idle Loop 49.8, Paper Prototype 165.6	Long Horizon 0 to 3.4 per minute over 90 minutes, four seeds
 2026-12-25	Held notes stay at least 40 Hz apart	R7 forbids 8 to 40 Hz modulation, and close notes beat at that rate. Found by independent review in Watchpoint, then in four more	unit test over every chord	chords respaced
 2026-12-25	Six specifications follow the code	Review found small mismatches, and the built version was simpler and as good	review	specs.py updated; Cold Aisle, tremolo and motif rate fixed in code instead
+2026-12-25	Accept Tape Loom at 3.9 onsets over 90 minutes	Standard check passes at 2.7. Detuned saws beat slowly by design, and the target stays as it was	renderer --check --start 0 --duration 5400	recorded in docs/benchmarks.md
