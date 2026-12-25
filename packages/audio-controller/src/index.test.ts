@@ -27,6 +27,7 @@ class FakeContext {
 let notice: Notice | undefined;
 let sent: Command[];
 let node: FakeNode;
+let connected: boolean;
 
 class FakeNode {
   onprocessorerror: (() => void) | null = null;
@@ -38,7 +39,9 @@ class FakeNode {
     node = this;
     queueMicrotask(() => notice && this.port.onmessage?.({ data: notice }));
   }
-  connect() {}
+  connect() {
+    connected = true;
+  }
 }
 
 const make = () => new AudioController({ workletUrl: "w", wasmUrl: "e" }, { presetId: "b", volume: 0.5, seed: [0, 1] });
@@ -47,6 +50,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   FakeContext.all = [];
   sent = [];
+  connected = false;
   notice = { type: "ready", presetIds: ["a", "b"] };
   vi.stubGlobal("AudioContext", FakeContext);
   vi.stubGlobal("AudioWorkletNode", FakeNode);
@@ -130,4 +134,36 @@ test("a device that the system suspends shows as stopped", async () => {
   await c.play();
   await FakeContext.all[0]?.suspend();
   expect(c.state.status).toBe("stopped");
+});
+
+/** Hold the device's `resume` until the returned function runs. */
+function holdResume() {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  vi.spyOn(FakeContext.prototype, "resume").mockReturnValueOnce(held);
+  return release;
+}
+
+test("a crash before the device starts is reported", async () => {
+  const release = holdResume();
+  const c = make();
+  const starting = c.play();
+  await vi.waitFor(() => expect(connected).toBe(true));
+  node.port.onmessage?.({ data: { type: "failed", message: "boom" } });
+  release();
+  await starting;
+  expect(c.state).toEqual({ status: "failed", error: "boom" });
+});
+
+test("a variation chosen while loading is used", async () => {
+  const release = holdResume();
+  const c = make();
+  const starting = c.play();
+  await vi.waitFor(() => expect(connected).toBe(true));
+  c.setSeed([7, 8]);
+  release();
+  await starting;
+  expect(sent[0]).toEqual({ type: "reset", seed: [7, 8] });
 });

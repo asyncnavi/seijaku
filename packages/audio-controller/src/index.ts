@@ -32,6 +32,10 @@ interface Graph {
   readonly context: AudioContext;
   readonly node: AudioWorkletNode;
   readonly presetIds: readonly string[];
+  /** The seed that the engine was created with. */
+  readonly seed: Seed;
+  /** Set when the engine fails before playback begins. */
+  earlyFailure?: string;
 }
 
 export function newSeed(): Seed {
@@ -90,13 +94,17 @@ export class AudioController {
         // Created before any await, while the click still counts.
         context = new AudioContext({ latencyHint: "playback" });
         const resumed = context.resume();
+        // A failed build closes the context, which may reject this first.
+        resumed.catch(() => {});
         const graph = await this.#build(context);
         await resumed;
         if (turn !== this.#turn) {
           await context.close();
           return;
         }
+        if (graph.earlyFailure) throw new Error(graph.earlyFailure);
         this.#graph = graph;
+        if (graph.seed !== this.#session.seed) this.#send({ type: "reset", seed: this.#session.seed });
         this.#load();
         this.#send({ type: "volume", value: toGain(this.#session.volume) });
       } else {
@@ -151,12 +159,6 @@ export class AudioController {
     await context?.close();
   }
 
-  /** Underrun counters. Only some browsers provide them. */
-  playbackStats(): unknown {
-    const context = this.#graph?.context;
-    return context && "playbackStats" in context ? context.playbackStats : undefined;
-  }
-
   #load(): void {
     if (!this.#graph) return;
     const index = this.#graph.presetIds.indexOf(this.#session.presetId);
@@ -174,11 +176,13 @@ export class AudioController {
   async #build(context: AudioContext): Promise<Graph> {
     if (!context.audioWorklet) throw new Error("This browser needs a secure (https) page to play audio");
     const [module] = await Promise.all([compile(this.#options.wasmUrl), context.audioWorklet.addModule(this.#options.workletUrl)]);
-    const processorOptions: ProcessorOptions = { module, seed: this.#session.seed };
+    const { seed } = this.#session;
+    const processorOptions: ProcessorOptions = { module, seed };
     const node = new AudioWorkletNode(context, PROCESSOR_NAME, { numberOfInputs: 0, outputChannelCount: [2], processorOptions });
-    const presetIds = await ready(node);
+    const graph: Graph = { context, node, presetIds: await ready(node), seed };
     const failed = (message: string) => {
-      if (this.#graph?.node === node) this.#fail(message);
+      if (this.#graph === graph) this.#fail(message);
+      else graph.earlyFailure = message;
     };
     node.onprocessorerror = () => failed("The audio engine stopped unexpectedly");
     node.port.onmessage = ({ data }: MessageEvent<Notice>) => {
@@ -191,7 +195,7 @@ export class AudioController {
       }
     };
     node.connect(context.destination);
-    return { context, node, presetIds };
+    return graph;
   }
 }
 
