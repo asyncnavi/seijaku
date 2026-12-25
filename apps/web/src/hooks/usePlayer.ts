@@ -12,6 +12,7 @@ export function usePlayer(initial: Settings) {
   const state = useSyncExternalStore(
     (listener) => controller.subscribe(listener),
     () => controller.state,
+    () => controller.state,
   );
 
   /** Whether sound was on when silence was chosen. */

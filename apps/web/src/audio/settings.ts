@@ -8,6 +8,9 @@ export interface Settings {
   readonly seed: Seed;
 }
 
+/** The seed is random on a first visit. */
+export const DEFAULTS = { presetId: "midnight-kernel", silent: false, volume: 0.6 } as const;
+
 const DATABASE = "seijaku";
 /** The name before the product was renamed. */
 const OLD_DATABASE = "flowctl";

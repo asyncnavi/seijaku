@@ -2,13 +2,12 @@ import { newSeed } from "@seijaku/audio-controller";
 import { PRESETS } from "@seijaku/presets";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { loadSettings } from "./audio/settings.ts";
+import { DEFAULTS, loadSettings } from "./audio/settings.ts";
 import { App } from "./components/App.tsx";
 import "./styles/app.css";
 
-const defaults = { presetId: "midnight-kernel", silent: false, volume: 0.6, seed: newSeed() };
 const initial = await loadSettings(
-  defaults,
+  { ...DEFAULTS, seed: newSeed() },
   PRESETS.map((p) => p.id),
 );
 const root = document.getElementById("root");
