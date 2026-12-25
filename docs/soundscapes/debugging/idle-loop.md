@@ -1,0 +1,112 @@
+# Idle Loop
+
+Preset ID: `idle-loop`. Category: Debugging.
+
+Generated from `tools/soundscapes/specs.py`. Tags: [E] evidence, [I] inference, [T] taste. Untagged numbers are taste. Source IDs are in the [bibliography](../../research/06-bibliography.md) and rules R1 to R12 are in the [literature review](../../research/00-literature-review.md#design-rules).
+
+## 1. Name
+
+Idle Loop
+
+## 2. Target activity
+
+Working step by step through a reproduction or a bisect.
+
+## 3. Intended listener experience
+
+A slow, soft, regular tick of a machine that is fine.
+
+## 4. Acoustic design rationale
+
+A pulse can feel supportive, and an unchanging one is the least risky kind. The pitch and timing never vary.
+
+## 5. Scientific evidence and limitations
+
+[E] A repeated tone did not disrupt problem solving, while changing tones did [marsh-2021]. [E] Regular rhythm did not sharpen attention in preregistered tests [romancaballero-2024], so the pulse is there for feel only. Limits: an unexpected change in a repeated sequence captures attention [bell-2019], so the pulse must never skip or stop suddenly.
+
+## 6. Sound layers
+
+- Pulse: one soft repeated note
+- Bed: low noise
+
+## 7. Oscillator types
+
+Sine with two quiet partials.
+
+## 8. Noise characteristics
+
+-4 dB per octave.
+
+## 9. Frequency ranges
+
+Pulse 196 Hz. Bed 100 Hz to 4 kHz.
+
+## 10. Tempo
+
+50 BPM, fixed for the whole session [T].
+
+## 11. Harmonic structure
+
+One note.
+
+## 12. Rhythmic complexity
+
+Isochronous. The simplest possible.
+
+## 13. Modulation parameters
+
+Bed drifts by up to 1 dB over 30 to 60 s.
+
+## 14. Filter requirements
+
+High-pass and low-pass on the bed.
+
+## 15. Required effects
+
+Short reverb on the pulse, 2.5 s. Output limiter.
+
+## 16. Stereo characteristics
+
+Pulse in the centre. Bed moderately wide.
+
+## 17. Composition rules
+
+Play the same note on every beat. Attack 90 ms, so there is no click.
+
+## 18. Randomization boundaries
+
+Noise only. The pulse has no randomness.
+
+## 19. Evolution over a 90-minute session
+
+Pulse level fades between two close settings, 3 dB apart, over 10 minute spans.
+
+## 20. Features explicitly avoided
+
+Accents, fills, skipped beats, sharp attacks. No words or voice-like filters (R1), no abrupt stop or new layer (R3), no binaural beats or 8 to 40 Hz modulation (R7).
+
+## 21. Required Rust DSP primitives
+
+- tilt noise
+- biquad
+- sine osc
+- envelope
+- drift
+- reverb
+- beat clock
+
+## 22. Evaluation criteria
+
+Measured on a rendered file by `tools/soundscapes/analyze.py`:
+
+| Measure | Target |
+|---|---|
+| Integrated loudness | -23 LUFS, within 1 LU |
+| True peak | at most -1 dBTP |
+| Energy below 200 Hz | at most 55% |
+| Spectral centroid | 150 to 700 Hz |
+| Left/right correlation | 0.3 to 0.9 |
+| Onsets per minute | 45 to 55 |
+| Loudness spread | at most 2 LU |
+
+Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.

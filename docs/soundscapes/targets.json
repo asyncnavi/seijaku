@@ -1,0 +1,274 @@
+{
+ "midnight-kernel": {
+  "category": "deep-work",
+  "low": 0.5,
+  "cent": [
+   150,
+   700
+  ],
+  "corr": [
+   0.2,
+   0.8
+  ],
+  "onsets": [
+   0,
+   1
+  ],
+  "swing": 3
+ },
+ "undertow": {
+  "category": "deep-work",
+  "low": 0.5,
+  "cent": [
+   350,
+   1000
+  ],
+  "corr": [
+   0.0,
+   0.5
+  ],
+  "onsets": [
+   0,
+   1
+  ],
+  "swing": 3
+ },
+ "long-horizon": {
+  "category": "deep-work",
+  "low": 0.45,
+  "cent": [
+   200,
+   600
+  ],
+  "corr": [
+   0.2,
+   0.95
+  ],
+  "onsets": [
+   0,
+   2
+  ],
+  "swing": 4
+ },
+ "tape-loom": {
+  "category": "deep-work",
+  "low": 0.55,
+  "cent": [
+   180,
+   700
+  ],
+  "corr": [
+   0.2,
+   0.95
+  ],
+  "onsets": [
+   0,
+   3
+  ],
+  "swing": 5
+ },
+ "steady-state": {
+  "category": "debugging",
+  "low": 0.6,
+  "cent": [
+   180,
+   450
+  ],
+  "corr": [
+   0.3,
+   0.8
+  ],
+  "onsets": [
+   0,
+   0.5
+  ],
+  "swing": 1
+ },
+ "idle-loop": {
+  "category": "debugging",
+  "low": 0.55,
+  "cent": [
+   150,
+   700
+  ],
+  "corr": [
+   0.3,
+   0.9
+  ],
+  "onsets": [
+   45,
+   55
+  ],
+  "swing": 2
+ },
+ "cold-aisle": {
+  "category": "debugging",
+  "low": 0.5,
+  "cent": [
+   450,
+   1300
+  ],
+  "corr": [
+   0.0,
+   0.5
+  ],
+  "onsets": [
+   0,
+   0.5
+  ],
+  "swing": 1.5
+ },
+ "watchpoint": {
+  "category": "debugging",
+  "low": 0.5,
+  "cent": [
+   170,
+   600
+  ],
+  "corr": [
+   0.0,
+   0.9
+  ],
+  "onsets": [
+   0,
+   1
+  ],
+  "swing": 4
+ },
+ "quiet-stacks": {
+  "category": "reading",
+  "low": 0.5,
+  "cent": [
+   180,
+   400
+  ],
+  "corr": [
+   0.8,
+   0.99
+  ],
+  "onsets": [
+   0,
+   0.5
+  ],
+  "swing": 1.5
+ },
+ "rain-on-slate": {
+  "category": "reading",
+  "low": 0.2,
+  "cent": [
+   1100,
+   2800
+  ],
+  "corr": [
+   0.0,
+   0.5
+  ],
+  "onsets": [
+   0,
+   6
+  ],
+  "swing": 2
+ },
+ "paper-lantern": {
+  "category": "reading",
+  "low": 0.35,
+  "cent": [
+   220,
+   480
+  ],
+  "corr": [
+   0.3,
+   1
+  ],
+  "onsets": [
+   0,
+   1
+  ],
+  "swing": 4
+ },
+ "long-grass": {
+  "category": "reading",
+  "low": 0.5,
+  "cent": [
+   350,
+   1100
+  ],
+  "corr": [
+   0.1,
+   0.8
+  ],
+  "onsets": [
+   0,
+   1
+  ],
+  "swing": 3.5
+ },
+ "side-project": {
+  "category": "creative-coding",
+  "low": 0.8,
+  "cent": [
+   100,
+   700
+  ],
+  "corr": [
+   0.4,
+   1
+  ],
+  "onsets": [
+   40,
+   260
+  ],
+  "swing": 6
+ },
+ "hot-reload": {
+  "category": "creative-coding",
+  "low": 0.8,
+  "cent": [
+   120,
+   1400
+  ],
+  "corr": [
+   0.4,
+   1
+  ],
+  "onsets": [
+   150,
+   480
+  ],
+  "swing": 6
+ },
+ "paper-prototype": {
+  "category": "creative-coding",
+  "low": 0.35,
+  "cent": [
+   220,
+   900
+  ],
+  "corr": [
+   0.2,
+   0.95
+  ],
+  "onsets": [
+   80,
+   320
+  ],
+  "swing": 6
+ },
+ "open-canvas": {
+  "category": "creative-coding",
+  "low": 0.35,
+  "cent": [
+   220,
+   900
+  ],
+  "corr": [
+   0.0,
+   0.9
+  ],
+  "onsets": [
+   4,
+   30
+  ],
+  "swing": 7
+ }
+}

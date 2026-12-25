@@ -205,7 +205,7 @@ The soundscape specifications cite these by number.
 | **R2** Tones connect and swell. No sharp attacks outside Creative Coding | Evidence from serial recall [schlittmeier-2008a] |
 | **R3** No abrupt tempo change, stop, or new layer. Layers fade | Evidence [schweppe-2020], [roer-2014a]. Fade lengths are taste |
 | **R4** Noise level drifts slowly and shallowly, well below 1 Hz | Evidence [virjonen-2019], [schaffer-2018] |
-| **R5** Energy below 200 Hz does not dominate, by A-weighted share | Evidence that dominance is a problem [liang-2024]. Our limit is taste |
+| **R5** Energy below 200 Hz stays under half of the total, unweighted | Evidence that dominance is a problem [liang-2024]. Our limit is taste |
 | **R6** Noise is pink or darker, never white | Weak evidence on comfort [lu-2020] |
 | **R7** No binaural beats, and no 8 to 40 Hz modulation | Evidence of no dependable benefit [klichowski-2026], [virjonen-2019] |
 | **R8** One fixed palette per soundscape, varied inside set limits | Inference from [bell-2012], [szpunar-2004] |
