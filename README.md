@@ -106,6 +106,10 @@ To deploy the static files to Cloudflare Workers, log in with `npx wrangler logi
 then run `pnpm build` and `npx wrangler deploy`. `wrangler.jsonc` holds the
 settings.
 
+Cloudflare can also build from GitHub, with the build command `pnpm run build` and
+the deploy command `npx wrangler deploy`. The build then installs Rust and
+wasm-pack by itself.
+
 The page must be served over HTTPS, because browsers allow an AudioWorklet only
 there or on localhost.
 
