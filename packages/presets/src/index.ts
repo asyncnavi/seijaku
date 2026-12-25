@@ -19,4 +19,8 @@ export const PRESETS: readonly PresetInfo[] = [
   { id: "idle-loop", name: "Idle Loop", category: "Debugging", description: "A soft, slow pulse over quiet noise" },
   { id: "cold-aisle", name: "Cold Aisle", category: "Debugging", description: "Server room air and a faint hum" },
   { id: "watchpoint", name: "Watchpoint", category: "Debugging", description: "One still chord with shifting balance" },
+  { id: "quiet-stacks", name: "Quiet Stacks", category: "Reading", description: "Soft, dark room tone" },
+  { id: "rain-on-slate", name: "Rain on Slate", category: "Reading", description: "Steady rain on a roof" },
+  { id: "paper-lantern", name: "Paper Lantern", category: "Reading", description: "One warm chord that swells and settles" },
+  { id: "long-grass", name: "Long Grass", category: "Reading", description: "Gentle wind across a field" },
 ];

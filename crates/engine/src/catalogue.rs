@@ -5,7 +5,7 @@ use crate::{
     preset::{Bed, Drops, Harmony, Hold, Pad, Part, Preset, Score, Shape, Space, Sway, Timbre, Wave, Wind},
 };
 
-pub static PRESETS: [Preset; 8] = [
+pub static PRESETS: [Preset; 12] = [
     MIDNIGHT_KERNEL,
     UNDERTOW,
     LONG_HORIZON,
@@ -14,6 +14,10 @@ pub static PRESETS: [Preset; 8] = [
     IDLE_LOOP,
     COLD_AISLE,
     WATCHPOINT,
+    QUIET_STACKS,
+    RAIN_ON_SLATE,
+    PAPER_LANTERN,
+    LONG_GRASS,
 ];
 
 const EMPTY: Preset = Preset {
@@ -180,5 +184,52 @@ const WATCHPOINT: Preset = Preset {
     }),
     space: Space::hall(5.0, 3000.0, 0.4),
     gain_db: -25.1,
+    ..EMPTY
+};
+
+// ------------------------------------------------------------------ Reading
+
+const QUIET_STACKS: Preset = Preset {
+    id: "quiet-stacks",
+    beds: &[Bed { level_db: 0.0, slope: -6.0, low_hz: 200.0, high_hz: 900.0, correlation: 0.92, drift: sway(0.7, 60.0, 120.0) }],
+    gain_db: -25.1,
+    ..EMPTY
+};
+
+const RAIN_ON_SLATE: Preset = Preset {
+    id: "rain-on-slate",
+    beds: &[
+        Bed { level_db: 0.0, slope: -2.0, low_hz: 300.0, high_hz: 7000.0, correlation: 0.1, drift: sway(0.5, 40.0, 90.0) },
+        Bed { level_db: -6.0, slope: -4.0, low_hz: 150.0, high_hz: 500.0, correlation: 0.5, drift: sway(0.5, 40.0, 90.0) },
+    ],
+    drops: Some(Drops { level_db: -3.0, per_second: 220.0, hz: (900.0, 4500.0), range_db: 9.0 }),
+    evolution: &[wander(Target::Density, 10.0, 20.0, 0.15)],
+    gain_db: -28.9,
+    ..EMPTY
+};
+
+const PAPER_LANTERN: Preset = Preset {
+    id: "paper-lantern",
+    harmony: Harmony::Fixed(&[55, 62, 69, 71]),
+    pad: Some(Pad {
+        wave: Wave::Sines { partials: 3, falloff_db: 9.0 },
+        cutoff_hz: 1500.0,
+        sway: sway(2.0, 35.0, 80.0),
+        together: true,
+        spread: 0.3,
+        ..Pad::BASE
+    }),
+    space: Space::hall(7.0, 2500.0, 0.5),
+    evolution: &[Lane { target: Target::PadUpper, shape: Move::Ease { over: 60.0 }, depth: -3.0 }],
+    gain_db: -22.4,
+    ..EMPTY
+};
+
+const LONG_GRASS: Preset = Preset {
+    id: "long-grass",
+    beds: &[Bed { level_db: 0.0, slope: -4.0, low_hz: 120.0, high_hz: 5000.0, correlation: 0.3, drift: Sway::STILL }],
+    wind: Some(Wind { level_db: -1.0, centre_hz: (380.0, 620.0), q: 1.2, depth_db: 2.5, seconds: (12.0, 35.0) }),
+    evolution: &[Lane { target: Target::Calm, shape: Move::Ease { over: 30.0 }, depth: 0.5 }],
+    gain_db: -28.5,
     ..EMPTY
 };
