@@ -1,60 +1,87 @@
 import type { State } from "@seijaku/audio-controller";
 import { PRESETS, SILENCE } from "@seijaku/presets";
+import type { CSSProperties } from "react";
+import { type Plan, progress, type Timer } from "../audio/timer.ts";
 import { Illustration } from "../illustrations/Illustration.tsx";
+import { PauseIcon, PlayIcon, RetryIcon, VolumeIcon } from "./icons.tsx";
+import { TimerMenu } from "./TimerMenu.tsx";
 
 interface Props {
   readonly state: State;
+  readonly timer: Timer;
   readonly presetId: string;
   readonly silent: boolean;
   readonly volume: number;
   readonly onToggle: () => void;
   readonly onVolume: (volume: number) => void;
+  readonly onPlan: (plan: Plan) => void;
 }
 
 const LABELS = { stopped: "Play", loading: "Pause", playing: "Pause", failed: "Try again" } as const;
+const ICONS = { stopped: PlayIcon, loading: PauseIcon, playing: PauseIcon, failed: RetryIcon } as const;
 
-export function Transport({ state, presetId, silent, volume, onToggle, onVolume }: Props) {
+export function Transport({ state, timer, presetId, silent, volume, onToggle, onVolume, onPlan }: Props) {
   const preset = PRESETS.find((p) => p.id === presetId);
-  const name = preset?.name ?? "";
-  const message = {
-    stopped: name,
-    loading: `Starting ${name}`,
-    playing: `Playing ${name}`,
-    failed: state.error ?? "Something went wrong",
-  }[state.status];
+  const name = silent ? SILENCE.name : (preset?.name ?? "");
   const mode = silent ? SILENCE.category : preset?.category;
-  const failed = state.status === "failed" && !silent;
+  const playing = state.status === "playing" && !silent;
+  const error = state.status === "failed" && !silent ? (state.error ?? "Something went wrong") : undefined;
+  const pause = timer.phase === "break" ? "Break" : timer.phase === "done" ? "Session complete" : undefined;
+
+  let message = error ?? name;
+  if (!silent && state.status === "loading") message = `Starting ${name}`;
+  else if (playing) message = `Playing ${name}`;
+  else if (!silent && !error && pause) message = pause;
+
+  const Icon = ICONS[state.status];
   return (
     <footer className="sticky bottom-0 mx-auto w-full max-w-6xl px-2 pb-2 sm:px-5 sm:pb-4 xl:max-w-7xl">
-      <div className="player grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-3 py-2 sm:flex sm:gap-x-6 sm:py-3">
-        <div className={`flex min-w-0 flex-1 items-center gap-3 ${silent ? "max-sm:col-span-2" : ""}`}>
-          {mode && <Illustration mode={mode} className="size-10 shrink-0 rounded-full sm:size-12" />}
+      <div className={`player ${silent ? "silent" : ""}`} style={{ "--progress": silent ? 0 : progress(timer) } as CSSProperties}>
+        <div className="flex min-w-0 items-center gap-3">
+          {mode && (
+            <div className={`cover ${playing ? "playing" : ""}`}>
+              <Illustration mode={mode} className="size-11 rounded-xl sm:size-13" />
+              <span className="bars" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+          )}
           <div className="min-w-0">
-            <p role="status" className={failed ? "text-sm text-alert" : "font-serif leading-tight sm:text-lg"}>
-              {silent ? SILENCE.name : message}
+            <p role="status" className="sr-only">
+              {message}
             </p>
-            {silent && <p className="text-sm text-muted">{SILENCE.description}</p>}
+            <p aria-hidden="true" className="truncate font-serif text-lg leading-tight sm:text-xl">
+              {name}
+            </p>
+            <p aria-hidden={!silent} className={`truncate text-sm ${error ? "text-alert" : "text-muted"}`}>
+              {silent ? "Enjoy the silence." : (error ?? pause ?? mode)}
+            </p>
           </div>
         </div>
-        {silent ? (
-          <p className="font-serif text-muted italic max-sm:col-span-2 max-sm:pl-13 sm:pr-3">Enjoy the silence.</p>
-        ) : (
+        {!silent && (
           <>
-            <button type="button" onClick={onToggle} className="primary">
-              {LABELS[state.status]}
+            <button type="button" onClick={onToggle} aria-label={LABELS[state.status]} className="play">
+              <Icon />
             </button>
-            <label className="flex min-w-0 items-center gap-3 text-sm max-sm:col-span-2">
-              Volume
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={Math.round(volume * 100)}
-                aria-valuetext={`${Math.round(volume * 100)} percent`}
-                onChange={(e) => onVolume(e.currentTarget.valueAsNumber / 100)}
-                className="h-11 w-full min-w-0 sm:w-32"
-              />
-            </label>
+            <div className="controls">
+              <TimerMenu timer={timer} onPlan={onPlan} />
+              <label className="flex min-w-0 flex-1 items-center gap-2 text-muted sm:flex-none">
+                <span className="sr-only">Volume</span>
+                <VolumeIcon level={volume} />
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(volume * 100)}
+                  aria-valuetext={`${Math.round(volume * 100)} percent`}
+                  onChange={(e) => onVolume(e.currentTarget.valueAsNumber / 100)}
+                  className="slider sm:w-28"
+                  style={{ "--fill": `${volume * 100}%` } as CSSProperties}
+                />
+              </label>
+            </div>
           </>
         )}
       </div>

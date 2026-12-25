@@ -35,6 +35,8 @@ export function App({ initial }: { readonly initial: Settings }) {
       </main>
       <Transport
         state={player.state}
+        timer={player.timer}
+        onPlan={player.setPlan}
         presetId={player.settings.presetId}
         silent={player.settings.silent}
         volume={player.settings.volume}

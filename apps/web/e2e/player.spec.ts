@@ -98,12 +98,61 @@ test("silence stops the engine, and sound returns without a second one", async (
   expect(await page.evaluate(() => (window as unknown as { engines: number }).engines)).toBe(1);
 });
 
-test("a soundscape chosen after a silent, stopped page waits for Play", async ({ page }) => {
+test("one click on a soundscape plays it, even the one already chosen", async ({ page }) => {
+  await tapOutput(page);
   await page.goto("/");
-  await page.getByRole("radio", { name: /^\/dev\/null/ }).check();
-  await page.getByRole("radio", { name: /^Tape Loom/ }).check();
-  await expect(page.getByRole("status")).toHaveText("Tape Loom");
-  await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
+  await page.getByRole("radio", { name: /^Midnight Kernel/ }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+  await expect.poll(() => level(page), { timeout: 10_000 }).toBeGreaterThan(0.004);
+  await page.getByRole("button", { name: "Pause" }).click();
+  await page.getByRole("radio", { name: /^Tape Loom/ }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Tape Loom");
+});
+
+test("arrow keys move through the list quietly, and Space plays", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: /^Midnight Kernel/ }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("radio", { name: /^Undertow/ })).toBeChecked();
+  await expect(page.getByRole("status")).toHaveText("Undertow");
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("status")).toHaveText("Playing Undertow");
+});
+
+test("a timer fades the sound out, ends the session and is remembered", async ({ page }) => {
+  await tapOutput(page);
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Timer, off" }).click();
+  await page.getByLabel("Other").fill("1");
+  await page.getByRole("button", { name: "Set" }).click();
+  await expect(page.getByRole("dialog", { name: "Timer" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Timer, 1:00 left" })).toBeVisible();
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+  await page.clock.runFor(61_000);
+  await expect(page.getByRole("status")).toHaveText("Session complete");
+  await page.clock.runFor(1_000);
+  await expect.poll(() => contextState(page)).toBe("suspended");
+  // Playing again starts a new session at full volume.
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.getByRole("button", { name: /^Timer, (1:00|0:5\d) left/ })).toBeVisible();
+  await expect.poll(() => level(page), { timeout: 10_000 }).toBeGreaterThan(0.004);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Timer, 1:00 left" })).toBeVisible();
+});
+
+test("sessions and breaks take turns without a click", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Timer, off" }).click();
+  await page.getByRole("button", { name: "25 min, 5 min break" }).click();
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+  await page.clock.runFor(25 * 60_000 + 1_000);
+  await expect(page.getByRole("status")).toHaveText("Break");
+  await page.clock.runFor(5 * 60_000);
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
 });
 
 test("on a phone every soundscape is two taps away without scrolling", async ({ page }) => {
@@ -112,8 +161,8 @@ test("on a phone every soundscape is two taps away without scrolling", async ({ 
   for (const category of CATEGORIES) {
     await page.getByRole("button", { name: category }).click();
     for (const { name } of PRESETS.filter((preset) => preset.category === category)) {
-      await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check();
-      await expect(page.getByRole("status")).toHaveText(name);
+      await page.getByRole("radio", { name: new RegExp(`^${name}`) }).click();
+      await expect(page.getByRole("status")).toHaveText(`Playing ${name}`);
     }
     expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
   }
