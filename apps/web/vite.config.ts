@@ -1,4 +1,6 @@
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -64,8 +66,25 @@ function prerender(): Plugin {
   };
 }
 
+/** Write the service worker with the names and hashes of the files it saves. */
+function offline(): Plugin {
+  return {
+    name: "offline",
+    apply: "build",
+    writeBundle({ dir }) {
+      if (!dir) throw new Error("the build has no output folder");
+      const hash = (path: string) => `sha256-${createHash("sha256").update(readFileSync(`${dir}${path}`)).digest("base64")}`;
+      const paths = ["/icon.svg", ...readdirSync(`${dir}/assets`).sort().map((name) => `/assets/${name}`)];
+      const files = Object.fromEntries([["/", hash("/index.html")], ...paths.map((path) => [path, hash(path)])]);
+      const code = readFileSync(new URL("service-worker.js", import.meta.url), "utf8");
+      const version = createHash("sha256").update(JSON.stringify(files) + code).digest("hex").slice(0, 12);
+      writeFileSync(`${dir}/sw.js`, `const VERSION = "${version}";\nconst FILES = ${JSON.stringify(files, null, 2)};\n${code}`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), rustEngine(), prerender()],
+  plugins: [react(), tailwindcss(), rustEngine(), prerender(), offline()],
   worker: { format: "es" },
   build: { target: "es2023" },
   server: { fs: { allow: [root] } },

@@ -17,3 +17,8 @@ createRoot(root).render(
     <App initial={initial} />
   </StrictMode>,
 );
+
+// Only a secure page has service workers. Without one the site needs a network.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch((error: unknown) => console.warn("Offline use is off:", error));
+}

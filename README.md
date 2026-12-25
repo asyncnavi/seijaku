@@ -7,6 +7,8 @@ explores how sound, silence and concentration relate. A Rust engine, compiled to
 WebAssembly, makes every sample in your browser while you listen. There are no
 recordings, no accounts and no server.
 
+After one visit it also opens and plays without a network.
+
 It has 16 soundscapes: four each for deep work, debugging, reading and creative
 coding.
 
