@@ -12,6 +12,10 @@ publish = false
 dsp = { path = "crates/dsp" }
 engine = { path = "crates/engine" }
 
+[workspace.lints.clippy]
+# `next` is the natural name for "advance one step" in signal code.
+should_implement_trait = "allow"
+
 [profile.release]
 lto = true
 codegen-units = 1

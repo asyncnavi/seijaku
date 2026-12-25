@@ -92,18 +92,18 @@ impl Reverb {
             }
         }
         let mut y = [0.0; LINES];
-        for i in 0..LINES {
+        for (i, y) in y.iter_mut().enumerate() {
             let x = self.lines[i].read() * self.gains[i];
             self.damp[i] = flush(x + (self.damp[i] - x) * self.damping);
-            y[i] = self.damp[i];
+            *y = self.damp[i];
         }
         let feedback = y.iter().sum::<f32>() * (2.0 / LINES as f32);
         let mut out = [0.0; 2];
-        for i in 0..LINES {
+        for (i, y) in y.into_iter().enumerate() {
             let side = i & 1;
             let sign = if i & 2 == 0 { 1.0 } else { -1.0 };
-            self.lines[i].write(wide[side] * sign + y[i] - feedback);
-            out[side] += y[i] * sign;
+            self.lines[i].write(wide[side] * sign + y - feedback);
+            out[side] += y * sign;
         }
         out.map(|x| x * self.level * 0.5)
     }

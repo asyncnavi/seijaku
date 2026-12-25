@@ -1,0 +1,143 @@
+use crate::{BLOCK, Preset, Stereo, scene::Scene};
+use dsp::{effects::Limiter, mixer::Glide};
+
+/// Seconds to cross from one soundscape to the next.
+const CROSSFADE: f32 = 4.0;
+/// Seconds to fade in and out when playback starts and stops.
+const FADE_IN: f32 = 1.5;
+const FADE_OUT: f32 = 0.4;
+/// About -1.5 dBFS, which leaves room for peaks between samples.
+const CEILING: f32 = 0.84;
+
+/// Owns every soundscape resource. All memory is allocated in [`AudioEngine::new`].
+pub struct AudioEngine {
+    sample_rate: f32,
+    seed: u64,
+    scenes: [Scene; 2],
+    active: usize,
+    /// 1 when the active scene has fully arrived.
+    crossfade: Glide,
+    waiting: Option<&'static Preset>,
+    volume: Glide,
+    transport: Glide,
+    limiter: Limiter,
+    block: [Stereo; BLOCK],
+    used: usize,
+}
+
+impl AudioEngine {
+    /// A sample rate outside 8 to 384 kHz falls back to 48 kHz.
+    pub fn new(sample_rate: f32, seed: u64) -> Self {
+        let sample_rate = if (8_000.0..=384_000.0).contains(&sample_rate) { sample_rate } else { 48_000.0 };
+        Self {
+            sample_rate,
+            seed,
+            scenes: [Scene::new(sample_rate), Scene::new(sample_rate)],
+            active: 0,
+            crossfade: Glide::new(1.0),
+            waiting: None,
+            volume: Glide::new(1.0),
+            transport: Glide::new(1.0),
+            limiter: Limiter::new(CEILING, sample_rate),
+            block: [[0.0; 2]; BLOCK],
+            used: BLOCK,
+        }
+    }
+
+    fn blocks(&self, seconds: f32) -> f32 {
+        seconds * self.sample_rate / BLOCK as f32
+    }
+
+    pub fn preset(&self) -> Option<&'static Preset> {
+        self.scenes[self.active].preset()
+    }
+
+    /// Crossfade to a preset. During a crossfade the request waits, and the
+    /// latest request wins. Loading the current preset changes nothing.
+    pub fn load_preset(&mut self, preset: &'static Preset) {
+        let Some(current) = self.preset() else {
+            self.scenes[self.active].load(preset, self.seed);
+            return;
+        };
+        self.waiting = None;
+        if current.id == preset.id {
+            return;
+        }
+        if self.crossfade.is_settled() {
+            self.active ^= 1;
+            self.scenes[self.active].load(preset, self.seed);
+            self.crossfade = Glide::new(0.0);
+            self.crossfade.to(1.0, self.blocks(CROSSFADE));
+        } else {
+            self.waiting = Some(preset);
+        }
+    }
+
+    /// Restart the current preset with a new seed.
+    pub fn reset(&mut self, seed: u64) {
+        self.seed = seed;
+        if let Some(preset) = self.waiting.take().or(self.preset()) {
+            self.scenes[self.active].load(preset, seed);
+            self.crossfade = Glide::new(1.0);
+        }
+    }
+
+    /// Linear gain from 0 to 1. Other values are clamped, and NaN is ignored.
+    pub fn set_volume(&mut self, volume: f32) {
+        if !volume.is_nan() {
+            self.volume.to(volume.clamp(0.0, 1.0), self.blocks(0.05));
+        }
+    }
+
+    /// Fade in or out. Starts out playing.
+    pub fn set_playing(&mut self, playing: bool) {
+        let (target, seconds) = if playing { (1.0, FADE_IN) } else { (0.0, FADE_OUT) };
+        self.transport.to(target, self.blocks(seconds));
+    }
+
+    /// Start silent, so that the first `set_playing(true)` fades in.
+    pub fn silence(&mut self) {
+        self.transport = Glide::new(0.0);
+    }
+
+    fn render_block(&mut self) {
+        let before = self.volume.value() * self.transport.value();
+        let after = self.volume.next() * self.transport.next();
+        if self.transport.is_settled() && self.transport.value() == 0.0 && before == 0.0 {
+            // Paused: the composition waits here too.
+            self.block = [[0.0; 2]; BLOCK];
+            self.block.iter_mut().for_each(|f| *f = self.limiter.process(*f));
+            return;
+        }
+        let x0 = self.crossfade.value();
+        self.scenes[self.active].render(&mut self.block);
+        if !self.crossfade.is_settled() {
+            let x1 = self.crossfade.next();
+            let mut old = [[0.0; 2]; BLOCK];
+            self.scenes[self.active ^ 1].render(&mut old);
+            for (i, (new, old)) in self.block.iter_mut().zip(old).enumerate() {
+                let x = x0 + (x1 - x0) * i as f32 / BLOCK as f32;
+                let (sin, cos) = (x * core::f32::consts::FRAC_PI_2).sin_cos();
+                *new = [new[0] * sin + old[0] * cos, new[1] * sin + old[1] * cos];
+            }
+        } else if let Some(next) = self.waiting.take() {
+            self.load_preset(next);
+        }
+        for (i, frame) in self.block.iter_mut().enumerate() {
+            let gain = before + (after - before) * i as f32 / BLOCK as f32;
+            *frame = self.limiter.process(frame.map(|x| x * gain));
+        }
+    }
+
+    /// Fill both channels. Any length works, and the shorter slice sets it.
+    pub fn process(&mut self, left: &mut [f32], right: &mut [f32]) {
+        for (l, r) in left.iter_mut().zip(right) {
+            if self.used == BLOCK {
+                self.render_block();
+                self.used = 0;
+            }
+            [*l, *r] = self.block[self.used];
+            self.used += 1;
+        }
+    }
+}
