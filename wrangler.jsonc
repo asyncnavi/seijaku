@@ -2,5 +2,10 @@
   // The site is only static files, so there is no Worker script.
   "name": "seijaku",
   "compatibility_date": "2026-12-01",
+  // A route needs a proxied DNS record for the domain. The address in that record
+  // is never used, because every request goes to these files.
+  "routes": [{ "pattern": "seijaku.space/*", "zone_name": "seijaku.space" }],
+  // Keep the workers.dev address, which is off by default once there is a route.
+  "workers_dev": true,
   "assets": { "directory": "./apps/web/dist" }
 }
