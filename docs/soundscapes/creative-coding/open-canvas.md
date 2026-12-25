@@ -40,7 +40,7 @@ Decaying sine partials for bells. Sine partials for the pad.
 
 ## 9. Frequency ranges
 
-Bells 294 to 1175 Hz. Pad 147 to 440 Hz.
+Bells 294 to 1175 Hz. Pad 147 to 494 Hz.
 
 ## 10. Tempo
 

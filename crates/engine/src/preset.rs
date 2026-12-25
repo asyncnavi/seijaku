@@ -124,8 +124,8 @@ pub struct Pad {
     /// Seconds between one voice starting to change and the next.
     pub stagger: f32,
     pub sway: Sway,
-    /// Seconds that a new note waits for the old one to fade, so that
-    /// neighbouring pitches do not beat.
+    /// Seconds that a new note waits while the old one fades, so that
+    /// neighbouring pitches beat less.
     pub rest: f32,
     /// All notes swell together instead of one by one.
     pub together: bool,

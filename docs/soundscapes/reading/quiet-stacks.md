@@ -22,7 +22,7 @@ The smallest sound that still fills silence. Meant for low volume.
 
 ## 5. Scientific evidence and limitations
 
-[E] Noise was close to neutral for reading on average, and silence was not beaten [vasilev-2018]. [E] Louder background sequences lowered recall [alikadic-2022], so the interface suggests a low level here. Limits: it does not mask speech well. In a quiet room, silence is the better first try.
+[E] Noise was close to neutral for reading on average, and silence was not beaten [vasilev-2018]. [E] Louder background sequences lowered recall [alikadic-2022], so a low level suits it. Limits: it does not mask speech well. In a quiet room, silence is the better first try.
 
 ## 6. Sound layers
 

@@ -8,7 +8,9 @@ Run them again with:
 
 ```sh
 pnpm build
+cargo build --release -p renderer
 node tools/benchmark.mjs
+node tools/benchmark.mjs --compare
 node tools/benchmark-browser.mjs 10
 ```
 
@@ -81,7 +83,8 @@ soundscape natively, faster than real time, and compares it with the targets.
 - No invalid samples, and no peak above -5.4 dBTP.
 - Loudness stayed between -23.5 and -22.7 LUFS.
 - 15 of 16 met every target. Tape Loom had 3.9 detected note starts per minute
-  against a limit of 3. It meets the limit in the standard ten-minute check.
+  against a limit of 3. It meets the limit in the standard ten-minute check. The
+  cause is probably its second chord: with other notes there it had 0.7.
 - Long Horizon varies most between seeds, so we ran four. One of them had 36% of
   its energy below 200 Hz against a limit of 35%. The others met every target.
 

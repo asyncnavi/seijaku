@@ -40,7 +40,7 @@ None.
 
 ## 9. Frequency ranges
 
-Mallets 131 to 1050 Hz. Pad 131 to 330 Hz.
+Mallets 131 to 1050 Hz. Pad 110 to 392 Hz.
 
 ## 10. Tempo
 
