@@ -40,7 +40,6 @@ export function App({ initial }: { readonly initial: Settings }) {
         volume={player.settings.volume}
         onToggle={player.toggle}
         onVolume={player.setVolume}
-        onNewVariation={player.newVariation}
       />
     </div>
   );

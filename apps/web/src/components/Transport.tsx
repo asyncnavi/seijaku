@@ -9,12 +9,11 @@ interface Props {
   readonly volume: number;
   readonly onToggle: () => void;
   readonly onVolume: (volume: number) => void;
-  readonly onNewVariation: () => void;
 }
 
 const LABELS = { stopped: "Play", loading: "Pause", playing: "Pause", failed: "Try again" } as const;
 
-export function Transport({ state, presetId, silent, volume, onToggle, onVolume, onNewVariation }: Props) {
+export function Transport({ state, presetId, silent, volume, onToggle, onVolume }: Props) {
   const preset = PRESETS.find((p) => p.id === presetId);
   const name = preset?.name ?? "";
   const message = {
@@ -44,7 +43,7 @@ export function Transport({ state, presetId, silent, volume, onToggle, onVolume,
             <button type="button" onClick={onToggle} className="primary">
               {LABELS[state.status]}
             </button>
-            <label className="flex min-w-0 items-center gap-3 text-sm">
+            <label className="flex min-w-0 items-center gap-3 text-sm max-sm:col-span-2">
               Volume
               <input
                 type="range"
@@ -56,9 +55,6 @@ export function Transport({ state, presetId, silent, volume, onToggle, onVolume,
                 className="h-11 w-full min-w-0 sm:w-32"
               />
             </label>
-            <button type="button" onClick={onNewVariation} className="quiet">
-              New variation
-            </button>
           </>
         )}
       </div>

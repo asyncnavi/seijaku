@@ -1,4 +1,4 @@
-import { AudioController, newSeed } from "@seijaku/audio-controller";
+import { AudioController } from "@seijaku/audio-controller";
 import wasmUrl from "@seijaku/audio-controller/wasm-binary?url";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type Settings, saveSettings } from "../audio/settings.ts";
@@ -40,11 +40,6 @@ export function usePlayer(initial: Settings) {
     setVolume(volume: number) {
       setSettings((s) => ({ ...s, volume }));
       controller.setVolume(volume);
-    },
-    newVariation() {
-      const seed = newSeed();
-      setSettings((s) => ({ ...s, seed }));
-      controller.setSeed(seed);
     },
     toggle() {
       if (state.status === "playing" || state.status === "loading") controller.stop();
