@@ -140,12 +140,16 @@ struct Drop {
     level: f32,
     attack: f32,
     decay: f32,
+    /// Samples before the drop starts.
+    wait: u32,
+    /// The step shrinks by this factor on every grid point.
+    fall: f32,
 }
 
 impl DropCloud {
     pub fn new(spec: &Drops, sample_rate: f32, rng: &Rng) -> Self {
         // Mean energy of one drop is amplitude^2 * time constant / 4.
-        let norm = db(spec.level_db) / (spec.per_second * 0.005 / 4.0).sqrt();
+        let norm = db(spec.level_db) / (spec.per_second * spec.ring * 0.005 / 4.0).sqrt();
         Self {
             spec: *spec,
             rng: rng.fork(1),
@@ -164,6 +168,10 @@ impl DropCloud {
                 self.start();
             }
             for d in self.drops.iter_mut().filter(|d| d.level > 0.0) {
+                if d.wait > 0 {
+                    d.wait = d.wait.saturating_sub(GRID as u32);
+                    continue;
+                }
                 for frame in part.iter_mut() {
                     d.attack = (d.attack + 0.04).min(1.0);
                     let y = d.phase.sine() * d.level * d.attack;
@@ -171,6 +179,9 @@ impl DropCloud {
                     d.level *= d.decay;
                     frame[0] += y * d.gains[0];
                     frame[1] += y * d.gains[1];
+                }
+                if d.fall < 1.0 {
+                    d.step = (d.step as f32 * d.fall) as u32;
                 }
                 if d.level < self.norm * 1e-3 {
                     d.level = 0.0;
@@ -184,12 +195,25 @@ impl DropCloud {
         let (low, high) = self.spec.hz;
         let hz = low * (high / low).powf(r.unit());
         let level = db(-self.spec.range_db * r.unit()) * self.norm;
-        let gains = pan(r.bipolar());
+        let place = r.bipolar();
+        self.add(hz, level, place, 0, 1.0);
+        for _ in 0..self.spec.splash {
+            let r = &mut self.rng;
+            // The splash is higher, quieter and a little to the side.
+            let (up, after) = (r.range((1.5, 3.5)), r.range((0.008, 0.06)));
+            let (quieter, aside) = (db(-r.range((6.0, 14.0))), r.bipolar() * 0.2);
+            self.add(hz * up, level * quieter, (place + aside).clamp(-1.0, 1.0), (after * self.sample_rate) as u32, 0.4);
+        }
+    }
+
+    fn add(&mut self, hz: f32, level: f32, place: f32, wait: u32, ring: f32) {
         // Higher drops ring for less time: 3 to 7 ms.
-        let seconds = 0.003 + 0.004 * low / hz;
+        let seconds = (0.003 + 0.004 * self.spec.hz.0 / hz) * self.spec.ring * ring;
         if let Some(d) = self.drops.iter_mut().find(|d| d.level == 0.0) {
             let decay = (-1.0 / (seconds * self.sample_rate)).exp();
-            *d = Drop { phase: Phase::default(), step: Phase::step(hz, self.sample_rate), gains, level, attack: 0.0, decay };
+            let fall = (-self.spec.fall * GRID as f32 / (seconds * self.sample_rate)).exp2();
+            let step = Phase::step(hz, self.sample_rate);
+            *d = Drop { phase: Phase::default(), step, gains: pan(place), level, attack: 0.0, decay, wait, fall };
         }
     }
 }

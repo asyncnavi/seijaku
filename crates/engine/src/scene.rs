@@ -5,20 +5,21 @@ use crate::{
     evolution::{Evolution, Target},
     notes::{Buses, Notes},
     pad::{PadLayer, PadMoves},
-    preset::{Harmony, Preset, Score},
+    preset::{Drops, Harmony, Preset, Score, Sway, Variant},
     sequencer::Sequencer,
 };
 use seijaku_dsp::{
-    effects::{Delay, Reverb},
+    effects::{Chorus, Delay, Reverb},
     envelope::smoothstep,
     mixer::db,
-    modulation::Lfo,
+    modulation::{Drift, Lfo},
     oscillator::Phase,
     rng::Rng,
 };
 
 const MAX_BEDS: usize = 3;
 const MAX_HUM: usize = 3;
+const MAX_DROPS: usize = 2;
 
 /// One soundscape with all of its state. Effect memory is allocated once and
 /// reused by every preset that this scene plays.
@@ -28,7 +29,10 @@ pub struct Scene {
     seed: u64,
     beds: [Option<BedLayer>; MAX_BEDS],
     wind: Option<WindLayer>,
-    drops: Option<DropCloud>,
+    drops: [Option<DropCloud>; MAX_DROPS],
+    weather: Drift,
+    variant: Variant,
+    chorus: Chorus,
     hum: [Phase; MAX_HUM],
     progression: Progression,
     pad: Option<PadLayer>,
@@ -52,11 +56,14 @@ impl Scene {
             seed: 0,
             beds: [const { None }; MAX_BEDS],
             wind: None,
-            drops: None,
+            drops: [const { None }; MAX_DROPS],
+            weather: Drift::new(Sway::STILL.seconds, rng.clone()),
+            variant: Variant::SAME,
+            chorus: Chorus::new(sample_rate),
             hum: Default::default(),
-            progression: Progression::new(Harmony::Fixed(&[]), rng.clone(), 1.0),
+            progression: Progression::new(Harmony::Fixed(&[]), 0, rng.clone(), 1.0),
             pad: None,
-            sequencer: Sequencer::new(Score::None, sample_rate, rng.clone()),
+            sequencer: Sequencer::new(Score::None, 0, sample_rate, rng.clone()),
             notes: Notes::new(sample_rate, rng.clone()),
             reverb: Reverb::new(sample_rate),
             delay: Delay::new(sample_rate),
@@ -83,11 +90,23 @@ impl Scene {
         self.samples = 0;
         self.beds = core::array::from_fn(|i| preset.beds.get(i).map(|b| BedLayer::new(b, rate, &rng.fork(10 + i as u64))));
         self.wind = preset.wind.as_ref().map(|w| WindLayer::new(w, rate, &rng.fork(15)));
-        self.drops = preset.drops.as_ref().map(|d| DropCloud::new(d, rate, &rng.fork(16)));
+        self.variant = match preset.variants {
+            [] => Variant::SAME,
+            all => all[rng.fork(40).below(all.len())],
+        };
+        let shift = self.variant.shift;
+        let pitch = (f32::from(shift) / 12.0).exp2();
+        self.drops = core::array::from_fn(|i| {
+            let d = preset.drops.get(i)?;
+            let d = Drops { hz: (d.hz.0 * pitch, d.hz.1 * pitch), per_second: d.per_second * self.variant.drops, ..*d };
+            Some(DropCloud::new(&d, rate, &rng.fork(16 + i as u64)))
+        });
+        self.weather = Drift::new(preset.weather.seconds, rng.fork(18));
+        self.chorus.clear();
         self.hum = Default::default();
-        self.progression = Progression::new(preset.harmony, rng.fork(20), rate / BLOCK as f32);
-        self.pad = preset.pad.as_ref().map(|p| PadLayer::new(p, self.progression.chord(), rate, rng.fork(21)));
-        self.sequencer = Sequencer::new(preset.score, rate, rng.fork(22));
+        self.progression = Progression::new(self.variant.harmony.unwrap_or(preset.harmony), shift, rng.fork(20), rate / BLOCK as f32);
+        self.pad = preset.pad.as_ref().map(|p| PadLayer::new(p, self.progression.chord(), shift, rate, rng.fork(21)));
+        self.sequencer = Sequencer::new(preset.score, shift, rate, rng.fork(22));
         self.notes = Notes::new(rate, rng.fork(23));
         self.evolution = Evolution::new(preset.evolution, &rng.fork(30));
         self.reverb.configure(preset.space.reverb, preset.space.damping_hz);
@@ -104,7 +123,8 @@ impl Scene {
         self.evolution.update(seconds, dt);
         self.samples += BLOCK as u64;
 
-        self.render_steady(preset, out, dt, seconds);
+        let mut drops = [[0.0; 2]; BLOCK];
+        self.render_steady(preset, out, &mut drops, dt, seconds);
 
         let bar = self.sequencer.tick();
         let changed = self.progression.tick(1.0 / dt, bar, self.evolution.get(Target::Register));
@@ -120,41 +140,49 @@ impl Scene {
         let mut notes = Buses { dry: [[0.0; 2]; BLOCK], swaying: [[0.0; 2]; BLOCK], reverb: [[0.0; 2]; BLOCK], delay: [0.0; BLOCK] };
         self.sequencer.play(self.progression.chord(), &mut self.notes, &self.evolution, seconds);
         self.notes.render(&mut notes);
-        self.mix(preset, out, &pad_out, &notes);
+        self.mix(preset, out, &drops, &mut pad_out, &mut notes);
     }
 
     /// Everything that has no notes: noise, wind, rain and hum.
-    fn render_steady(&mut self, preset: &Preset, out: &mut [Stereo; BLOCK], dt: f32, seconds: f64) {
+    fn render_steady(&mut self, preset: &Preset, out: &mut [Stereo; BLOCK], rain: &mut [Stereo; BLOCK], dt: f32, seconds: f64) {
+        // Every layer of rain follows the same curve, as in real weather.
+        let weather = self.weather.next(dt) * preset.weather.depth_db;
         let tone = self.evolution.get(Target::BedTone);
         for (i, bed) in self.beds.iter_mut().flatten().enumerate() {
             let level = if i == 1 { self.evolution.get(Target::SecondBed) } else { 0.0 };
-            bed.render(out, dt, self.split, level, tone);
+            bed.render(out, dt, self.split, level + weather, tone);
         }
         if let Some(wind) = &mut self.wind {
             wind.render(out, dt, self.evolution.get(Target::Calm));
         }
-        if let Some(drops) = &mut self.drops {
-            drops.render(out, dt, self.evolution.get(Target::Density));
+        for drops in self.drops.iter_mut().flatten() {
+            drops.render(rain, dt, self.evolution.get(Target::Density) + weather * 0.12);
         }
         if !preset.hum.is_empty() {
             render_hum(out, preset.hum, &mut self.hum, smoothstep(seconds as f32 / 8.0), self.sample_rate);
         }
     }
 
-    fn mix(&mut self, preset: &Preset, out: &mut [Stereo; BLOCK], pad: &[Stereo; BLOCK], notes: &Buses) {
+    fn mix(&mut self, preset: &Preset, out: &mut [Stereo; BLOCK], rain: &[Stereo; BLOCK], pad: &mut [Stereo; BLOCK], notes: &mut Buses) {
         let space = &preset.space;
         let gain = db(preset.gain_db);
+        if space.chorus > 0.0 {
+            let bus = if preset.pad.is_some() { &mut *pad } else { &mut notes.swaying };
+            for frame in bus.iter_mut() {
+                *frame = self.chorus.process(*frame, space.chorus);
+            }
+        }
         // The two sides move in opposite directions, by `tremolo_db` in all.
         let before = self.tremolo_gain;
         self.tremolo_gain = self.tremolo.next() * (1.0 - db(-space.tremolo_db)) / 2.0;
         for (i, frame) in out.iter_mut().enumerate() {
             let sway = before + (self.tremolo_gain - before) * i as f32 / BLOCK as f32;
             let echo = if space.delay > 0.0 { self.delay.process(notes.delay[i]) } else { [0.0; 2] };
-            let send = [0, 1].map(|s| pad[i][s] * space.pad_send + notes.reverb[i][s] + echo[s] * 0.25);
+            let send = [0, 1].map(|s| pad[i][s] * space.pad_send + rain[i][s] * space.drop_send + notes.reverb[i][s] + echo[s] * 0.25);
             let wet = if space.reverb > 0.0 { self.reverb.process(send) } else { [0.0; 2] };
             for side in 0..2 {
                 let dry = notes.dry[i][side] + notes.swaying[i][side] * (1.0 + if side == 0 { sway } else { -sway });
-                frame[side] = (frame[side] + pad[i][side] + dry + echo[side] + wet[side]) * gain;
+                frame[side] = (frame[side] + rain[i][side] + pad[i][side] + dry + echo[side] + wet[side]) * gain;
             }
         }
     }

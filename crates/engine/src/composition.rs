@@ -21,6 +21,11 @@ impl Chord {
         c
     }
 
+    fn shifted(mut self, semitones: i8) -> Self {
+        self.notes[..self.len].iter_mut().for_each(|n| *n = n.saturating_add_signed(semitones));
+        self
+    }
+
     pub fn notes(&self) -> &[u8] {
         &self.notes[..self.len]
     }
@@ -30,14 +35,17 @@ impl Chord {
 pub struct Progression {
     harmony: Harmony,
     rng: Rng,
-    chord: Chord,
+    base: Chord,
     index: usize,
     blocks_left: u64,
+    /// The chord that is heard: `base`, moved by `shift` semitones.
+    chord: Chord,
+    shift: i8,
 }
 
 impl Progression {
-    pub fn new(harmony: Harmony, mut rng: Rng, blocks_per_second: f32) -> Self {
-        let (chord, index) = match harmony {
+    pub fn new(harmony: Harmony, shift: i8, mut rng: Rng, blocks_per_second: f32) -> Self {
+        let (base, index) = match harmony {
             Harmony::Fixed(notes) | Harmony::OneVoice { start: notes, .. } => (Chord::new(notes), 0),
             Harmony::Walk { chords, .. } => {
                 let i = rng.below(chords.len());
@@ -45,7 +53,7 @@ impl Progression {
             }
             Harmony::Loop { chords, .. } => (Chord::new(chords[0]), 0),
         };
-        let mut p = Self { harmony, rng, chord, index, blocks_left: 0 };
+        let mut p = Self { harmony, rng, chord: base.shifted(shift), shift, base, index, blocks_left: 0 };
         p.blocks_left = p.hold(blocks_per_second);
         p
     }
@@ -76,45 +84,46 @@ impl Progression {
             return false;
         }
         self.blocks_left = self.hold(blocks_per_second);
-        let before = self.chord;
+        let before = self.base;
         match self.harmony {
             Harmony::Fixed(_) => {}
             Harmony::Walk { chords, .. } => {
                 // Any chord except the current one.
                 let step = 1 + self.rng.below(chords.len().saturating_sub(1));
                 self.index = (self.index + step) % chords.len();
-                self.chord = Chord::new(chords[self.index]);
+                self.base = Chord::new(chords[self.index]);
             }
             Harmony::Loop { chords, substitutes, chance, .. } => {
                 self.index = (self.index + 1) % chords.len();
                 // The first chord is never replaced, so the loop keeps its anchor.
                 let swap = self.rng.chance(chance) && self.index > 0;
                 let source = if swap { substitutes.get(self.index).copied() } else { None };
-                self.chord = Chord::new(source.unwrap_or(chords[self.index]));
+                self.base = Chord::new(source.unwrap_or(chords[self.index]));
             }
             Harmony::OneVoice { scale, range, .. } => self.move_one_voice(scale, range, register as i32),
         }
-        self.chord != before
+        self.chord = self.base.shifted(self.shift);
+        self.base != before
     }
 
     fn move_one_voice(&mut self, scale: &[u8], range: (u8, u8), register: i32) {
         let (low, high) = (i32::from(range.0) + register, i32::from(range.1) + register);
         let outside = |n: i32| (low - n).max(n - high).max(0);
         for _ in 0..24 {
-            let i = self.rng.below(self.chord.len);
-            let Some(at) = scale.iter().position(|n| *n == self.chord.notes[i]) else { return };
+            let i = self.rng.below(self.base.len);
+            let Some(at) = scale.iter().position(|n| *n == self.base.notes[i]) else { return };
             let to = if self.rng.chance(0.5) { at + 1 } else { at.wrapping_sub(1) };
             let Some(&note) = scale.get(to) else { continue };
-            let mut next = self.chord;
+            let mut next = self.base;
             next.notes[i] = note;
             let notes = next.notes();
             // Close notes beat roughly, and more so when low. The outer pair
             // avoids thirds, so that no chord asks to resolve.
             let spaced = notes.windows(2).all(|w| w[1] >= w[0] + if w[0] < 57 { 5 } else { 3 });
             let outer = (notes[notes.len() - 1] - notes[0]) % 12;
-            let nearer = outside(note.into()) == 0 || outside(note.into()) < outside(self.chord.notes[i].into());
+            let nearer = outside(note.into()) == 0 || outside(note.into()) < outside(self.base.notes[i].into());
             if spaced && !matches!(outer, 3 | 4) && nearer {
-                self.chord = next;
+                self.base = next;
                 return;
             }
         }
@@ -171,7 +180,7 @@ mod tests {
     #[test]
     fn walk_never_repeats_and_visits_everything() {
         let walk = Harmony::Walk { chords: CHORDS, hold: (1.0, 2.0) };
-        let mut p = Progression::new(walk, Rng::new(9), 10.0);
+        let mut p = Progression::new(walk, 0, Rng::new(9), 10.0);
         let mut heard = vec![*p.chord()];
         let mut since = 0;
         for _ in 0..10_000 {
@@ -189,7 +198,7 @@ mod tests {
     #[test]
     fn loops_change_on_bars_and_keep_their_anchor() {
         let harmony = Harmony::Loop { chords: CHORDS, substitutes: &[&[1], &[2], &[3]], chance: 0.5, hold: Hold::Bars(2) };
-        let mut p = Progression::new(harmony, Rng::new(1), 10.0);
+        let mut p = Progression::new(harmony, 0, Rng::new(1), 10.0);
         let mut swaps = 0;
         for bar in 1..600 {
             assert!(!p.tick(10.0, None, 0.0));
@@ -206,7 +215,7 @@ mod tests {
     fn one_voice_moves_one_step_and_follows_the_register() {
         let scale: Vec<u8> = (40..90).filter(|n| [0, 2, 4, 7, 9].contains(&(n % 12))).collect();
         let harmony = Harmony::OneVoice { start: &[55, 62, 67, 72], scale: scale.leak(), range: (54, 72), hold: (0.1, 0.1) };
-        let mut p = Progression::new(harmony, Rng::new(4), 10.0);
+        let mut p = Progression::new(harmony, 0, Rng::new(4), 10.0);
         let mut changes = 0;
         for i in 0..20_000 {
             let before = *p.chord();

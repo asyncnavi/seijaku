@@ -28,7 +28,8 @@ const EMPTY: Preset = Preset {
     id: "",
     beds: &[],
     wind: None,
-    drops: None,
+    drops: &[],
+    weather: Sway::STILL,
     hum: &[],
     harmony: Harmony::Fixed(&[]),
     pad: None,
@@ -36,6 +37,7 @@ const EMPTY: Preset = Preset {
     space: Space::DRY,
     evolution: &[],
     gain_db: 0.0,
+    variants: &[],
 };
 
 const fn sway(depth_db: f32, from: f32, to: f32) -> Sway {
@@ -208,7 +210,7 @@ const RAIN_ON_SLATE: Preset = Preset {
         Bed { level_db: 0.0, slope: -2.0, low_hz: 300.0, high_hz: 7000.0, correlation: 0.1, drift: sway(0.5, 40.0, 90.0) },
         Bed { level_db: -6.0, slope: -4.0, low_hz: 150.0, high_hz: 500.0, correlation: 0.5, drift: sway(0.5, 40.0, 90.0) },
     ],
-    drops: Some(Drops { level_db: -3.0, per_second: 220.0, hz: (900.0, 4500.0), range_db: 9.0 }),
+    drops: &[Drops { level_db: -3.0, per_second: 220.0, ..Drops::FAR }],
     evolution: &[wander(Target::Density, 10.0, 20.0, 0.15)],
     gain_db: -28.9,
     ..EMPTY
@@ -301,7 +303,7 @@ const SIDE_PROJECT: Preset = Preset {
             tremolo: false,
         },
         brush: &Part {
-            timbre: Timbre::Hit { centre_hz: 3600.0, q: 0.8, decay: 0.16 },
+            timbre: Timbre::Hit { centre_hz: 3600.0, q: 0.8, attack: 0.002, decay: 0.16 },
             level_db: -11.0,
             pan: 0.0,
             reverb: 0.15,
@@ -364,7 +366,7 @@ const HOT_RELOAD: Preset = Preset {
             tremolo: false,
         },
         hat: &Part {
-            timbre: Timbre::Hit { centre_hz: 7500.0, q: 1.0, decay: 0.07 },
+            timbre: Timbre::Hit { centre_hz: 7500.0, q: 1.0, attack: 0.002, decay: 0.07 },
             level_db: -15.0,
             pan: 0.0,
             reverb: 0.05,

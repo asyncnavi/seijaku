@@ -12,7 +12,9 @@ use seijaku_dsp::{
 };
 
 const VOICES: usize = 32;
-const PARTIALS: usize = 4;
+const PARTIALS: usize = 6;
+/// Ratio of the bell of an electric piano to its note.
+const BELL: f32 = 13.96;
 
 /// Where notes are mixed: dry, dry with tremolo, and the two effect inputs.
 pub struct Buses {
@@ -36,6 +38,8 @@ pub struct NoteOn {
     /// Octaves added to the filter cutoff.
     pub cutoff: f32,
     pub gain_db: f32,
+    /// Small change of pitch, or of the colour of a noise hit.
+    pub cents: f32,
 }
 
 #[derive(Clone, Debug)]
@@ -87,7 +91,8 @@ impl Notes {
         };
         let level = db(on.part.level_db + on.gain_db) * on.velocity;
         v.gains = pan(on.part.pan + on.pan).map(|g| g * level);
-        let hz = note_hz(on.note.into());
+        let bend = (on.cents / 1200.0).exp2();
+        let hz = if on.cents == 0.0 { note_hz(on.note.into()) } else { note_hz(on.note.into()) * bend };
         let (attack, longest) = match on.part.timbre {
             Timbre::Partials { partials, attack, cutoff_hz } => {
                 for (i, &(ratio, level_db, seconds)) in partials.iter().take(PARTIALS).enumerate() {
@@ -111,10 +116,21 @@ impl Notes {
                 v.sweep = 1.0;
                 (0.004, seconds)
             }
-            Timbre::Hit { centre_hz, q, decay: seconds } => {
+            Timbre::Hit { centre_hz, q, attack, decay: seconds } => {
                 (v.levels[0], v.decays[0]) = (1.0, decay(seconds));
-                v.filter.set(centre_hz, q, rate);
-                (0.002, seconds)
+                v.filter.set(centre_hz * bend, q, rate);
+                (attack, seconds)
+            }
+            Timbre::Tine { attack, decay: seconds, bright, mellow, bell_db, cutoff_hz } => {
+                // High notes are shorter and purer, as on the real instrument.
+                let height = (hz / 262.0).log2();
+                let seconds = seconds * (-0.35 * height).exp2();
+                v.steps[0] = Phase::step(hz, rate);
+                v.steps[1] = Phase::step(hz * BELL, rate);
+                v.levels[..3].copy_from_slice(&[1.0, bright * on.velocity * (-0.5 * height).exp2(), db(bell_db) * on.velocity]);
+                v.decays[..3].copy_from_slice(&[decay(seconds), decay(mellow), decay(0.25)]);
+                v.filter.set(cutoff_hz, 0.7, rate);
+                (attack, seconds)
             }
         };
         v.attack = 1.0 / (attack * rate).max(1.0);
@@ -166,6 +182,13 @@ impl Notes {
                         v.phases[0].advance((v.steps[0] as f32 * (1.0 + sweep * v.sweep)) as u32);
                         v.sweep *= 1.0 - 60.0 / self.sample_rate;
                         v.levels[0] *= v.decays[0];
+                    }
+                    Timbre::Tine { .. } => {
+                        let body = v.phases[0].sine_plus(v.levels[1] * v.phases[0].sine());
+                        y = v.filter.process((body + v.phases[1].sine() * v.levels[2]) * v.levels[0]).low;
+                        v.phases[0].advance(v.steps[0]);
+                        v.phases[1].advance(v.steps[1]);
+                        (0..3).for_each(|k| v.levels[k] *= v.decays[k]);
                     }
                     Timbre::Hit { .. } => {
                         y = v.filter.process(self.rng.bipolar()).band * v.levels[0];

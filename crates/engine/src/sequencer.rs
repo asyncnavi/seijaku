@@ -45,6 +45,8 @@ pub struct Sequencer {
     /// Blocks since the last free note.
     since: u32,
     sample_rate: f32,
+    /// Semitones added to notes that do not come from the chord.
+    shift: i8,
 }
 
 /// Original motifs, as positions in the scale of the preset.
@@ -53,14 +55,14 @@ const MOTIFS: [[u8; MOTIF]; 2] = [[7, 9, 8, 11, 10, 0, 0, 0], [3, 5, 6, 5, 2, 4,
 const ARPEGGIO: [u8; MOTIF] = [0, 2, 4, 1, 3, 5, 2, 4];
 
 impl Sequencer {
-    pub fn new(score: Score, sample_rate: f32, rng: Rng) -> Self {
+    pub fn new(score: Score, shift: i8, sample_rate: f32, rng: Rng) -> Self {
         let bpm = match score {
             Score::Pulse { bpm, .. } | Score::Groove { bpm, .. } | Score::Arp { bpm, .. } | Score::Motifs { bpm, .. } => bpm,
             Score::None | Score::Bells { .. } => 1.0,
         };
         let clock = Clock { samples_per_step: f64::from(sample_rate) * 15.0 / f64::from(bpm), step: 0, sample: 0 };
         let patterns = if matches!(score, Score::Arp { .. }) { [ARPEGGIO; 2] } else { MOTIFS };
-        Self { score, clock, rng, now: None, patterns, melody: Melody::new(4), since: u32::MAX / 2, sample_rate }
+        Self { score, clock, rng, now: None, patterns, melody: Melody::new(4), since: u32::MAX / 2, sample_rate, shift }
     }
 
     /// Advance the clock. Returns the number of a bar that starts in this block.
@@ -90,9 +92,9 @@ impl Sequencer {
                 self.since = 0;
                 let shift = (evolution.get(Target::Register) / 2.0) as i32;
                 let i = self.melody.next(scale.len() - 2, &mut self.rng) as i32 + 1 + shift;
-                let note = scale[i.clamp(0, scale.len() as i32 - 1) as usize];
+                let note = scale[i.clamp(0, scale.len() as i32 - 1) as usize].saturating_add_signed(self.shift);
                 let (velocity, pan) = (self.rng.range((0.45, 1.0)), self.rng.bipolar() * 0.8);
-                notes.play(NoteOn { part, note, velocity, pan, wait: 0, cutoff, gain_db: level });
+                notes.play(NoteOn { part, note, velocity, pan, wait: 0, cutoff, gain_db: level, cents: 0.0 });
             }
             return;
         }
@@ -100,7 +102,7 @@ impl Sequencer {
         let Some((step, wait)) = self.now else { return };
         let mut on = |part: &'static Part, note: u8, velocity: f32, extra: u32, gain_db: f32, pan: f32| {
             if velocity > 0.002 {
-                notes.play(NoteOn { part, note, velocity, pan, wait: wait + extra, cutoff, gain_db });
+                notes.play(NoteOn { part, note, velocity, pan, wait: wait + extra, cutoff, gain_db, cents: 0.0 });
             }
         };
         let tones = chord.notes();
@@ -108,7 +110,7 @@ impl Sequencer {
             Score::None | Score::Bells { .. } => {}
             Score::Pulse { part, note, .. } => {
                 if step.is_multiple_of(4) {
-                    on(part, note, enter(0.0, 20.0), 0, level, 0.0);
+                    on(part, note.saturating_add_signed(self.shift), enter(0.0, 20.0), 0, level, 0.0);
                 }
             }
             Score::Groove { keys, bass, kick, brush, swing, humanise, .. } => {
@@ -204,7 +206,7 @@ impl Sequencer {
                         let i = (eighth % length) as usize;
                         if i == 0 || self.rng.chance(base * density) {
                             let v = if i == 0 { 1.0 } else { self.rng.range((0.5, 0.85)) } * enter(start, over);
-                            let note = scale[usize::from(self.patterns[which][i]).min(scale.len() - 1)];
+                            let note = scale[usize::from(self.patterns[which][i]).min(scale.len() - 1)].saturating_add_signed(self.shift);
                             on(part, note, v, 0, level, 0.0);
                         }
                     }

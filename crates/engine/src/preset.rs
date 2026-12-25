@@ -10,7 +10,11 @@ pub struct Preset {
     /// Up to three noise layers.
     pub beds: &'static [Bed],
     pub wind: Option<Wind>,
-    pub drops: Option<Drops>,
+    /// Up to two clouds of drops.
+    pub drops: &'static [Drops],
+    /// Rain that comes and goes: beds get louder by up to this much while drops
+    /// get denser.
+    pub weather: Sway,
     /// Up to three steady tones, as frequency and RMS level in dB.
     pub hum: &'static [(f32, f32)],
     pub harmony: Harmony,
@@ -21,6 +25,27 @@ pub struct Preset {
     pub evolution: &'static [Lane],
     /// Brings the preset to -23 LUFS. Measured with `renderer --check`.
     pub gain_db: f32,
+    /// The seed picks one. Empty means that every session has the same material.
+    pub variants: &'static [Variant],
+}
+
+/// A clearly different version of the same soundscape.
+#[derive(Clone, Copy, Debug)]
+pub struct Variant {
+    /// Moves every pitch by this many semitones.
+    pub shift: i8,
+    /// Replaces the chords.
+    pub harmony: Option<Harmony>,
+    /// Multiplies the number of drops.
+    pub drops: f32,
+}
+
+impl Variant {
+    pub const SAME: Self = Self { shift: 0, harmony: None, drops: 1.0 };
+
+    pub const fn shifted(shift: i8) -> Self {
+        Self { shift, ..Self::SAME }
+    }
 }
 
 impl Preset {
@@ -72,6 +97,16 @@ pub struct Drops {
     pub hz: (f32, f32),
     /// The quietest drop, below the loudest.
     pub range_db: f32,
+    /// How long drops ring, as a multiple of the 3 to 7 ms of a small one.
+    pub ring: f32,
+    /// Octaves that the pitch falls while a drop rings.
+    pub fall: f32,
+    /// Tiny quieter drops that follow each one within 60 ms.
+    pub splash: u32,
+}
+
+impl Drops {
+    pub const FAR: Self = Self { level_db: 0.0, per_second: 200.0, hz: (900.0, 4500.0), range_db: 9.0, ring: 1.0, fall: 0.0, splash: 0 };
 }
 
 /// Chords are lists of MIDI notes, lowest first.
@@ -117,6 +152,11 @@ pub struct Pad {
     /// The cutoff wanders by up to this much either way.
     pub cutoff_octaves: f32,
     pub cutoff_seconds: (f32, f32),
+    /// Each note has its own filter, which opens by this many octaves as the
+    /// note swells. 0 turns it off.
+    pub bloom: f32,
+    /// Tape-like rounding of loud moments. 0 turns it off.
+    pub drive: f32,
     /// Seconds for the first chord to fade in.
     pub enter: f32,
     /// Seconds for later notes to fade in and out.
@@ -146,6 +186,8 @@ impl Pad {
         cutoff_hz: 2000.0,
         cutoff_octaves: 0.0,
         cutoff_seconds: (30.0, 60.0),
+        bloom: 0.0,
+        drive: 0.0,
         enter: 2.0,
         fade: 12.0,
         stagger: 3.0,
@@ -189,14 +231,17 @@ pub struct Part {
 /// Every `decay` is the time in seconds to fall by 60 dB.
 #[derive(Clone, Copy, Debug)]
 pub enum Timbre {
-    /// Up to four sines: frequency ratio, level in dB and decay.
+    /// Up to six sines: frequency ratio, level in dB and decay.
     Partials { partials: &'static [(f32, f32, f32)], attack: f32, cutoff_hz: f32 },
     /// A bright wave through a low-pass filter that closes with the note.
     Filtered { shape: Shape, attack: f32, decay: f32, cutoff_hz: f32, sweep_octaves: f32 },
     /// A sine that starts `sweep` times higher and falls to `hz`.
     Kick { hz: f32, sweep: f32, decay: f32 },
     /// A short burst of band-passed noise.
-    Hit { centre_hz: f32, q: f32, decay: f32 },
+    Hit { centre_hz: f32, q: f32, attack: f32, decay: f32 },
+    /// Electric piano: a sine that bends its own phase, which is brighter for
+    /// louder notes and mellows as it rings, with a small bell on top.
+    Tine { attack: f32, decay: f32, bright: f32, mellow: f32, bell_db: f32, cutoff_hz: f32 },
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -265,11 +310,24 @@ pub struct Space {
     /// Slow left-right movement of the parts that ask for it.
     pub tremolo_hz: f32,
     pub tremolo_db: f32,
+    /// Chorus on the pad, or without a pad on the parts with tremolo. 0 to 1.
+    pub chorus: f32,
+    /// Reverb send of the drops.
+    pub drop_send: f32,
 }
 
 impl Space {
-    pub const DRY: Self =
-        Self { reverb: 0.0, damping_hz: 4000.0, pad_send: 0.0, delay: 0.0, feedback: 0.0, tremolo_hz: 0.0, tremolo_db: 0.0 };
+    pub const DRY: Self = Self {
+        reverb: 0.0,
+        damping_hz: 4000.0,
+        pad_send: 0.0,
+        delay: 0.0,
+        feedback: 0.0,
+        tremolo_hz: 0.0,
+        tremolo_db: 0.0,
+        chorus: 0.0,
+        drop_send: 0.0,
+    };
 
     pub const fn hall(reverb: f32, damping_hz: f32, pad_send: f32) -> Self {
         Self { reverb, damping_hz, pad_send, ..Self::DRY }
