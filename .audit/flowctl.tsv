@@ -1,3 +1,4 @@
 time	decision	why	evidence	result
 2026-12-25	Research before design before architecture	User-specified order	user brief	in progress
 2026-12-25	No remote, no deploy	Not requested yet	user brief	open
+2026-12-25	Compile WASM on main thread, start in worklet with a decoder shim	Glue crashes without TextDecoder	docs/architecture/wasm-worklet-findings.md	works in 3 engines
