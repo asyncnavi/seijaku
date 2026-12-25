@@ -2,7 +2,7 @@
 
 use crate::{
     evolution::{Lane, Shape as Move, Target},
-    preset::{Bed, Drops, Harmony, Hold, Pad, Part, Preset, Score, Shape, Space, Sway, Timbre, Wave, Wind},
+    preset::{Bed, Drops, Harmony, Hold, Pad, Part, Preset, Score, Shape, Space, Sway, Timbre, Variant, Wave, Wind},
 };
 
 pub static PRESETS: [Preset; 16] = [
@@ -107,6 +107,21 @@ const LONG_HORIZON: Preset = Preset {
     ..EMPTY
 };
 
+/// B flat major seventh, F major seventh over A, D minor eleventh, C.
+const LOOM_EVENING: Harmony = Harmony::Loop {
+    chords: &[&[46, 53, 57, 62, 65], &[45, 53, 57, 60, 64], &[50, 57, 60, 64, 67], &[48, 55, 62, 67]],
+    substitutes: &[&[], &[45, 53, 60, 64, 67], &[50, 57, 62, 65], &[48, 58, 62, 65, 67]],
+    chance: 0.2,
+    hold: Hold::Seconds((32.0, 48.0)),
+};
+/// Fewer notes and wider gaps. C and G hold while the bass moves below them.
+const LOOM_OPEN: Harmony = Harmony::Loop {
+    chords: &[&[45, 53, 60, 67], &[48, 55, 60, 67], &[50, 57, 60, 67], &[46, 53, 60, 67]],
+    substitutes: &[&[], &[48, 55, 60, 64], &[50, 57, 60, 65], &[46, 53, 60, 65]],
+    chance: 0.25,
+    hold: Hold::Seconds((28.0, 44.0)),
+};
+
 const TAPE_LOOM: Preset = Preset {
     id: "tape-loom",
     beds: &[Bed { level_db: -8.0, slope: -4.0, low_hz: 150.0, high_hz: 6000.0, correlation: 0.4, drift: sway(0.5, 30.0, 60.0) }],
@@ -118,18 +133,25 @@ const TAPE_LOOM: Preset = Preset {
         hold: Hold::Seconds((32.0, 48.0)),
     },
     pad: Some(Pad {
-        wave: Wave::Saw { detune_cents: 8.0 },
-        cutoff_hz: 670.0,
+        wave: Wave::Saw { detune_cents: 8.0, second: 0.5 },
+        cutoff_hz: 900.0,
         cutoff_octaves: 0.42,
+        bloom: 1.3,
+        drive: 0.45,
         cutoff_seconds: (30.0, 70.0),
-        sway: sway(1.0, 30.0, 60.0),
+        sway: sway(1.5, 25.0, 50.0),
         wow_cents: 3.0,
         wow_hz: 0.13,
         ..Pad::BASE
     }),
-    space: Space::hall(4.0, 3000.0, 0.45),
+    space: Space { chorus: 0.3, ..Space::hall(5.0, 3500.0, 0.5) },
     evolution: &[Lane { target: Target::PadCutoff, shape: Move::Hill { start: 5.0, peak: 45.0, end: 85.0 }, depth: 0.35 }],
-    gain_db: -23.6,
+    gain_db: -23.0,
+    variants: &[
+        Variant::SAME,
+        Variant { harmony: Some(LOOM_EVENING), ..Variant::shifted(2) },
+        Variant { harmony: Some(LOOM_OPEN), ..Variant::SAME },
+    ],
     ..EMPTY
 };
 
@@ -144,13 +166,21 @@ const STEADY_STATE: Preset = Preset {
 
 const IDLE_LOOP: Preset = Preset {
     id: "idle-loop",
-    beds: &[Bed { level_db: 0.0, slope: -4.0, low_hz: 140.0, high_hz: 4000.0, correlation: 0.6, drift: sway(1.0, 30.0, 60.0) }],
+    beds: &[Bed { level_db: 0.0, slope: -4.0, low_hz: 140.0, high_hz: 4000.0, correlation: 0.6, drift: sway(0.8, 30.0, 60.0) }],
     score: Score::Pulse {
         bpm: 50.0,
         note: 57,
         part: &Part {
             timbre: Timbre::Partials {
-                partials: &[(1.0, 0.0, 1.4), (2.0, -18.0, 0.9), (3.0, -26.0, 0.6)],
+                // The second and third are 0.4 Hz apart and turn slowly as they ring.
+                partials: &[
+                    (0.5, -21.0, 1.1),
+                    (1.0, 0.0, 1.5),
+                    (1.002, -8.0, 1.7),
+                    (2.0, -17.0, 0.8),
+                    (3.0, -25.0, 0.5),
+                    (4.03, -33.0, 0.25),
+                ],
                 attack: 0.09,
                 cutoff_hz: 2000.0,
             },
@@ -161,9 +191,21 @@ const IDLE_LOOP: Preset = Preset {
             tremolo: false,
         },
     },
-    space: Space::hall(2.5, 2500.0, 0.0),
+    // A very quiet open fifth, so that the pulse has something to rest on.
+    harmony: Harmony::Fixed(&[57, 64, 69]),
+    pad: Some(Pad {
+        level_db: -9.0,
+        wave: Wave::Sines { partials: 4, falloff_db: 10.0 },
+        cutoff_hz: 1200.0,
+        enter: 12.0,
+        sway: sway(2.0, 25.0, 60.0),
+        spread: 0.8,
+        ..Pad::BASE
+    }),
+    space: Space { chorus: 0.25, ..Space::hall(3.5, 2500.0, 0.5) },
     evolution: &[wander(Target::NoteLevel, 10.0, 10.0, 1.5)],
-    gain_db: -26.6,
+    gain_db: -27.7,
+    variants: &[Variant::SAME, Variant::shifted(3), Variant::shifted(5)],
     ..EMPTY
 };
 
@@ -207,12 +249,20 @@ const QUIET_STACKS: Preset = Preset {
 const RAIN_ON_SLATE: Preset = Preset {
     id: "rain-on-slate",
     beds: &[
-        Bed { level_db: 0.0, slope: -2.0, low_hz: 300.0, high_hz: 7000.0, correlation: 0.1, drift: sway(0.5, 40.0, 90.0) },
+        Bed { level_db: -2.0, slope: -2.5, low_hz: 300.0, high_hz: 7000.0, correlation: 0.1, drift: Sway::STILL },
         Bed { level_db: -6.0, slope: -4.0, low_hz: 150.0, high_hz: 500.0, correlation: 0.5, drift: sway(0.5, 40.0, 90.0) },
     ],
-    drops: &[Drops { level_db: -3.0, per_second: 220.0, ..Drops::FAR }],
+    drops: &[
+        Drops { level_db: -3.0, per_second: 260.0, ..Drops::FAR },
+        // Near drops ring on the roof and scatter.
+        Drops { level_db: -8.0, per_second: 18.0, hz: (420.0, 1500.0), range_db: 12.0, ring: 4.0, fall: 0.25, splash: 3 },
+    ],
+    weather: sway(1.2, 20.0, 60.0),
+    space: Space { drop_send: 0.15, ..Space::hall(0.7, 5000.0, 0.0) },
     evolution: &[wander(Target::Density, 10.0, 20.0, 0.15)],
-    gain_db: -28.9,
+    gain_db: -27.3,
+    // Slate, thick tiles in slow rain, and thin metal in quick rain.
+    variants: &[Variant::SAME, Variant { drops: 0.75, ..Variant::shifted(-5) }, Variant { drops: 1.3, ..Variant::shifted(4) }],
     ..EMPTY
 };
 
@@ -243,6 +293,32 @@ const LONG_GRASS: Preset = Preset {
 };
 
 // ---------------------------------------------------------- Creative Coding
+
+/// Starts away from home: A flat, G minor, F minor, E flat, then C minor.
+const PROJECT_LATE: Harmony = Harmony::Loop {
+    chords: &[
+        &[44, 55, 60, 63, 70],
+        &[43, 58, 62, 65, 70],
+        &[41, 56, 60, 63, 67],
+        &[39, 55, 58, 62, 65],
+        &[44, 55, 60, 63, 67],
+        &[34, 56, 60, 62, 67],
+        &[36, 55, 58, 62, 67],
+        &[36, 55, 58, 63, 70],
+    ],
+    substitutes: &[
+        &[],
+        &[36, 55, 58, 63, 67],
+        &[34, 56, 60, 63, 67],
+        &[43, 55, 58, 62, 65],
+        &[41, 56, 60, 63, 70],
+        &[34, 56, 60, 63, 65],
+        &[39, 55, 58, 62, 67],
+        &[43, 58, 62, 65, 67],
+    ],
+    chance: 1.0 / 6.0,
+    hold: Hold::Bars(1),
+};
 
 const SIDE_PROJECT: Preset = Preset {
     id: "side-project",
@@ -275,11 +351,7 @@ const SIDE_PROJECT: Preset = Preset {
     score: Score::Groove {
         bpm: 74.0,
         keys: &Part {
-            timbre: Timbre::Partials {
-                partials: &[(1.0, 0.0, 2.6), (2.0, -14.0, 1.6), (3.0, -22.0, 0.9), (7.0, -34.0, 0.25)],
-                attack: 0.006,
-                cutoff_hz: 1800.0,
-            },
+            timbre: Timbre::Tine { attack: 0.004, decay: 3.2, bright: 1.3, mellow: 1.6, bell_db: -27.0, cutoff_hz: 2600.0 },
             level_db: -9.0,
             pan: 0.0,
             reverb: 0.3,
@@ -287,7 +359,7 @@ const SIDE_PROJECT: Preset = Preset {
             tremolo: true,
         },
         bass: &Part {
-            timbre: Timbre::Partials { partials: &[(1.0, 0.0, 1.6), (2.0, -16.0, 0.8)], attack: 0.012, cutoff_hz: 400.0 },
+            timbre: Timbre::Tine { attack: 0.01, decay: 1.5, bright: 0.5, mellow: 0.7, bell_db: -90.0, cutoff_hz: 450.0 },
             level_db: -5.0,
             pan: 0.0,
             reverb: 0.0,
@@ -303,7 +375,7 @@ const SIDE_PROJECT: Preset = Preset {
             tremolo: false,
         },
         brush: &Part {
-            timbre: Timbre::Hit { centre_hz: 3600.0, q: 0.8, attack: 0.002, decay: 0.16 },
+            timbre: Timbre::Hit { centre_hz: 3200.0, q: 0.7, attack: 0.018, decay: 0.24 },
             level_db: -11.0,
             pan: 0.0,
             reverb: 0.15,
@@ -313,9 +385,14 @@ const SIDE_PROJECT: Preset = Preset {
         swing: 0.58,
         humanise: 0.012,
     },
-    space: Space { tremolo_hz: 0.7, tremolo_db: 2.0, ..Space::hall(2.0, 4000.0, 0.0) },
+    space: Space { tremolo_hz: 0.7, tremolo_db: 2.5, chorus: 0.5, ..Space::hall(2.4, 4000.0, 0.0) },
     evolution: &[Lane { target: Target::Drums, shape: Move::Dips { every: 15.0, length: 2.5 }, depth: -18.0 }],
     gain_db: -9.4,
+    variants: &[
+        Variant::SAME,
+        Variant { harmony: Some(PROJECT_LATE), ..Variant::shifted(2) },
+        Variant { harmony: Some(PROJECT_LATE), ..Variant::shifted(-1) },
+    ],
     ..EMPTY
 };
 
@@ -330,7 +407,7 @@ const HOT_RELOAD: Preset = Preset {
     },
     pad: Some(Pad {
         level_db: -13.0,
-        wave: Wave::Saw { detune_cents: 10.0 },
+        wave: Wave::Saw { detune_cents: 10.0, second: 1.0 },
         skip_bass: true,
         cutoff_hz: 900.0,
         fade: 1.8,
@@ -470,19 +547,22 @@ mod tests {
     #[test]
     fn held_notes_do_not_beat_at_8_to_40_hz() {
         for p in PRESETS.iter().filter(|p| p.pad.is_some()) {
-            let fixed;
-            let (chords, more): (&[&[u8]], &[&[u8]]) = match p.harmony {
-                Harmony::Fixed(notes) | Harmony::OneVoice { start: notes, .. } => {
-                    fixed = [notes];
-                    (&fixed, &[])
-                }
-                Harmony::Walk { chords, .. } => (chords, &[]),
-                Harmony::Loop { chords, substitutes, .. } => (chords, substitutes),
-            };
-            for chord in chords.iter().chain(more) {
-                for pair in chord.windows(2) {
-                    let beat = note_hz(pair[1].into()) - note_hz(pair[0].into());
-                    assert!(beat >= 40.0, "{}: {pair:?} beat at {beat:.0} Hz", p.id);
+            for v in if p.variants.is_empty() { &[Variant::SAME] } else { p.variants } {
+                let fixed;
+                let (chords, more): (&[&[u8]], &[&[u8]]) = match v.harmony.unwrap_or(p.harmony) {
+                    Harmony::Fixed(notes) | Harmony::OneVoice { start: notes, .. } => {
+                        fixed = [notes];
+                        (&fixed, &[])
+                    }
+                    Harmony::Walk { chords, .. } => (chords, &[]),
+                    Harmony::Loop { chords, substitutes, .. } => (chords, substitutes),
+                };
+                let hz = |note: u8| note_hz(f32::from(note) + f32::from(v.shift));
+                for chord in chords.iter().chain(more) {
+                    for pair in chord.windows(2) {
+                        let beat = hz(pair[1]) - hz(pair[0]);
+                        assert!(beat >= 40.0, "{}, moved by {}: {pair:?} beat at {beat:.0} Hz", p.id, v.shift);
+                    }
                 }
             }
         }

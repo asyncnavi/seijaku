@@ -79,7 +79,7 @@ impl PadLayer {
         };
         let power = match spec.wave {
             Wave::Triangle => 1.0 / 3.0,
-            Wave::Saw { .. } => 2.0 / 3.0,
+            Wave::Saw { second, .. } => (1.0 + second * second) / 3.0,
             Wave::Sines { partials, falloff_db } => (1..=partials).map(|k| level_of(k, falloff_db).powi(2) / 2.0).sum(),
         };
         let voices = chord.notes().len().max(1) as f32;
@@ -116,7 +116,7 @@ impl PadLayer {
 
     fn play(&mut self, chord: &Chord, attack: f32, stagger: f32, rest: f32) {
         let block_rate = self.sample_rate / BLOCK as f32;
-        let detune = if let Wave::Saw { detune_cents } = self.spec.wave { detune_cents } else { 0.0 };
+        let detune = if let Wave::Saw { detune_cents, .. } = self.spec.wave { detune_cents } else { 0.0 };
         let mut order = 0.0;
         for (i, &note) in chord.notes().iter().enumerate().skip(usize::from(self.spec.skip_bass)) {
             if self.slots.iter().any(|s| s.note == note && !s.leaving) {
@@ -182,7 +182,7 @@ impl PadLayer {
                 s.gain += slope;
                 let y = match self.spec.wave {
                     Wave::Triangle => s.phases[0].triangle(),
-                    Wave::Saw { .. } => s.phases[0].saw(steps[0]) + s.phases[1].saw(steps[1]),
+                    Wave::Saw { second, .. } => s.phases[0].saw(steps[0]) + s.phases[1].saw(steps[1]) * second,
                     Wave::Sines { .. } => (1u32..).zip(&levels[..partials]).map(|(k, level)| s.phases[0].harmonic(k) * level).sum(),
                 };
                 let y = if blooms { s.filter.process(y).low } else { y } * s.gain;

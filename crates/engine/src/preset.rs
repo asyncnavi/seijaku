@@ -204,9 +204,11 @@ impl Pad {
 #[derive(Clone, Copy, Debug)]
 pub enum Wave {
     Triangle,
-    /// Two saws, detuned equally in both ears.
+    /// Two saws, detuned equally in both ears. A `second` below 1 is quieter, so
+    /// that the pair never cancels out.
     Saw {
         detune_cents: f32,
+        second: f32,
     },
     /// Harmonic sines that fall by `falloff_db` per octave.
     Sines {

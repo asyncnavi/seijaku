@@ -45,6 +45,9 @@ pub struct Sequencer {
     /// Blocks since the last free note.
     since: u32,
     sample_rate: f32,
+    /// Which rhythm the keys play, and whether single notes answer them.
+    keys: usize,
+    answers: bool,
     /// Semitones added to notes that do not come from the chord.
     shift: i8,
 }
@@ -62,7 +65,19 @@ impl Sequencer {
         };
         let clock = Clock { samples_per_step: f64::from(sample_rate) * 15.0 / f64::from(bpm), step: 0, sample: 0 };
         let patterns = if matches!(score, Score::Arp { .. }) { [ARPEGGIO; 2] } else { MOTIFS };
-        Self { score, clock, rng, now: None, patterns, melody: Melody::new(4), since: u32::MAX / 2, sample_rate, shift }
+        Self {
+            score,
+            clock,
+            rng,
+            now: None,
+            patterns,
+            melody: Melody::new(4),
+            since: u32::MAX / 2,
+            sample_rate,
+            keys: 0,
+            answers: false,
+            shift,
+        }
     }
 
     /// Advance the clock. Returns the number of a bar that starts in this block.
@@ -100,9 +115,9 @@ impl Sequencer {
         }
 
         let Some((step, wait)) = self.now else { return };
-        let mut on = |part: &'static Part, note: u8, velocity: f32, extra: u32, gain_db: f32, pan: f32| {
+        let mut on = |part: &'static Part, note: u8, velocity: f32, extra: u32, gain_db: f32, pan: f32, cents: f32| {
             if velocity > 0.002 {
-                notes.play(NoteOn { part, note, velocity, pan, wait: wait + extra, cutoff, gain_db, cents: 0.0 });
+                notes.play(NoteOn { part, note, velocity, pan, wait: wait + extra, cutoff, gain_db, cents });
             }
         };
         let tones = chord.notes();
@@ -110,7 +125,7 @@ impl Sequencer {
             Score::None | Score::Bells { .. } => {}
             Score::Pulse { part, note, .. } => {
                 if step.is_multiple_of(4) {
-                    on(part, note.saturating_add_signed(self.shift), enter(0.0, 20.0), 0, level, 0.0);
+                    on(part, note.saturating_add_signed(self.shift), enter(0.0, 20.0), 0, level, 0.0, 0.0);
                 }
             }
             Score::Groove { keys, bass, kick, brush, swing, humanise, .. } => {
@@ -118,7 +133,17 @@ impl Sequencer {
                 let late = if step % 2 == 1 { ((swing - 0.5) * 2.0 * self.clock.samples_per_step as f32) as u32 } else { 0 };
                 let human = |rng: &mut Rng| late + (rng.unit() * humanise * self.sample_rate) as u32;
                 // Chords land on the beat once per bar and between beats elsewhere.
-                const KEYS: &[(usize, f32)] = &[(0, 1.0), (6, 0.55), (11, 0.7), (16, 0.9), (22, 0.6), (27, 0.45)];
+                const KEYS: [&[(usize, f32)]; 3] = [
+                    &[(0, 0.95), (6, 0.5), (11, 0.7), (16, 0.85), (22, 0.55), (27, 0.4)],
+                    &[(0, 0.9), (3, 0.45), (10, 0.7), (16, 0.8), (19, 0.45), (26, 0.6)],
+                    &[(0, 1.0), (10, 0.55), (16, 0.85), (27, 0.5)],
+                ];
+                /// Position, chord tone and strength of the answer.
+                const ANSWER: &[(usize, usize, f32)] = &[(20, 3, 0.5), (23, 4, 0.6), (26, 2, 0.45), (30, 3, 0.35)];
+                if step % 64 == 0 && step > 0 {
+                    self.keys = self.rng.below(KEYS.len());
+                    self.answers = self.rng.chance(0.4);
+                }
                 const BASS: &[(usize, f32)] = &[(0, 1.0), (7, 0.6), (10, 0.7), (16, 0.95), (23, 0.55), (26, 0.7)];
                 const KICK: &[(usize, f32)] = &[(0, 1.0), (10, 0.65), (16, 0.9), (23, 0.5)];
                 const BRUSH: &[(usize, f32)] = &[
@@ -136,23 +161,31 @@ impl Sequencer {
                 ];
                 let hit = |pattern: &[(usize, f32)]| pattern.iter().find(|(s, _)| *s == at).map(|(_, v)| *v);
                 let first = at == 0;
-                if let Some(v) = hit(KEYS).filter(|_| first || self.rng.chance(0.88)) {
-                    let v = v * self.rng.range((0.8, 1.0)) * enter(0.0, 2.0);
+                if let Some(v) = hit(KEYS[self.keys]).filter(|_| first || self.rng.chance(0.88)) {
+                    let v = v * self.rng.range((0.75, 1.0)) * enter(0.0, 2.0);
                     // A slight roll from low to high.
                     let start = human(&mut self.rng);
                     for (i, &note) in tones.iter().skip(1).enumerate() {
                         let roll = (i as f32 * 0.008 * self.sample_rate) as u32;
-                        on(keys, note, v, start + roll, level, i as f32 * 0.2 - 0.3);
+                        // No two strikes are quite the same.
+                        let v = v * self.rng.range((0.85, 1.0));
+                        on(keys, note, v, start + roll, level, i as f32 * 0.2 - 0.3, self.rng.bipolar() * 2.5);
                     }
                 }
+                if self.answers
+                    && step % 64 >= 32
+                    && let Some((_, tone, v)) = ANSWER.iter().find(|(s, ..)| *s == at).filter(|_| self.rng.chance(0.8))
+                {
+                    on(keys, tones[*tone] + 12, *v, human(&mut self.rng), level, 0.35, self.rng.bipolar() * 2.5);
+                }
                 if let Some(v) = hit(BASS).filter(|_| first || self.rng.chance(0.8)) {
-                    on(bass, tones[0], v * enter(20.0, 40.0), human(&mut self.rng), 0.0, 0.0);
+                    on(bass, tones[0], v * enter(20.0, 40.0), human(&mut self.rng), 0.0, 0.0, 0.0);
                 }
                 if let Some(v) = hit(KICK).filter(|_| first || self.rng.chance(0.9)) {
-                    on(kick, 0, v * enter(60.0, 60.0), late, drums, 0.0);
+                    on(kick, 0, v * enter(60.0, 60.0), late, drums, 0.0, 0.0);
                 }
                 if let Some(v) = hit(BRUSH).filter(|_| self.rng.chance(0.85)) {
-                    on(brush, 0, v * enter(90.0, 90.0), human(&mut self.rng), drums, 0.15);
+                    on(brush, 0, v * enter(90.0, 90.0), human(&mut self.rng), drums, 0.15, self.rng.bipolar() * 300.0);
                 }
             }
             Score::Arp { arp, bass, kick, hat, .. } => {
@@ -171,18 +204,18 @@ impl Sequencer {
                     let tone = usize::from(self.patterns[0][index]);
                     let note = upper[tone % upper.len()] + 12 * (tone / upper.len()) as u8;
                     let v = accent * self.rng.range((0.8, 1.0)) * enter(0.0, 2.0);
-                    on(arp, note, v, 0, level, 0.0);
+                    on(arp, note, v, 0, level, 0.0, 0.0);
                 }
                 if [0, 3, 6, 8, 11, 14].contains(&at) {
                     let v = if at.is_multiple_of(8) { 1.0 } else { 0.7 };
-                    on(bass, tones[0], v * enter(15.0, 30.0), 0, 0.0, 0.0);
+                    on(bass, tones[0], v * enter(15.0, 30.0), 0, 0.0, 0.0, 0.0);
                 }
                 if at.is_multiple_of(4) {
-                    on(kick, 0, enter(45.0, 60.0), 0, drums, 0.0);
+                    on(kick, 0, enter(45.0, 60.0), 0, drums, 0.0, 0.0);
                 }
                 if at % 4 == 2 || (at % 2 == 1 && self.rng.chance(0.2)) {
                     let v = if at % 4 == 2 { 1.0 } else { 0.4 };
-                    on(hat, 0, v * enter(75.0, 60.0), 0, drums, 0.2);
+                    on(hat, 0, v * enter(75.0, 60.0), 0, drums, 0.2, 0.0);
                 }
             }
             Score::Motifs { a, b, scale, density: base, .. } => {
@@ -207,7 +240,7 @@ impl Sequencer {
                         if i == 0 || self.rng.chance(base * density) {
                             let v = if i == 0 { 1.0 } else { self.rng.range((0.5, 0.85)) } * enter(start, over);
                             let note = scale[usize::from(self.patterns[which][i]).min(scale.len() - 1)].saturating_add_signed(self.shift);
-                            on(part, note, v, 0, level, 0.0);
+                            on(part, note, v, 0, level, 0.0, 0.0);
                         }
                     }
                 }
