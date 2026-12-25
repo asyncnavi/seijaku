@@ -109,8 +109,8 @@ const TAPE_LOOM: Preset = Preset {
     id: "tape-loom",
     beds: &[Bed { level_db: -8.0, slope: -4.0, low_hz: 150.0, high_hz: 6000.0, correlation: 0.4, drift: sway(0.5, 30.0, 60.0) }],
     harmony: Harmony::Loop {
-        // F major seventh, D minor seventh, B flat major seventh, C ninth suspended.
-        chords: &[&[45, 53, 60, 64, 67], &[50, 57, 60, 65, 69], &[46, 53, 57, 62, 65], &[48, 58, 62, 65, 67]],
+        // F major seventh, D minor eleventh, B flat major seventh, C ninth suspended.
+        chords: &[&[45, 53, 60, 64, 67], &[50, 57, 60, 64, 67], &[46, 53, 57, 62, 65], &[48, 58, 62, 65, 67]],
         substitutes: &[&[], &[45, 53, 57, 60, 64], &[46, 53, 58, 62, 67], &[45, 55, 60, 64, 67]],
         chance: 0.2,
         hold: Hold::Seconds((32.0, 48.0)),

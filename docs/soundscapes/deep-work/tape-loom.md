@@ -39,7 +39,7 @@ Band-limited sawtooth, two per note, detuned by a few cents equally in both ears
 
 ## 9. Frequency ranges
 
-Pad fundamentals 110 to 440 Hz. Bed 150 Hz to 6 kHz.
+Pad fundamentals 110 to 392 Hz. Bed 150 Hz to 6 kHz.
 
 ## 10. Tempo
 
