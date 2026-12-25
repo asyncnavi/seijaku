@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f1ea, #161d1c);
+  --ink: light-dark(#1d2624, #e6e2d8);
+  --soft: light-dark(#55605c, #a3aca6);
+  --rule: light-dark(#cfcabd, #35403d);
+  --accent: light-dark(#8a4b12, #e8b86b);
+  --on-accent: light-dark(#ffffff, #1d1406);
+  --danger: light-dark(#a02a1c, #ff9c8a);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-muted: var(--soft);
+  --color-line: var(--rule);
+  --color-alert: var(--danger);
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    accent-color: var(--accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .option {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem 0.5rem;
+    margin-inline: -0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  .option:hover,
+  .option:has(:checked) {
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+  }
+  .primary,
+  .quiet {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  .primary {
+    min-width: 7rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .quiet {
+    border: 1px solid var(--soft);
+  }
+  .primary:disabled,
+  .quiet:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}

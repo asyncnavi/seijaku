@@ -1,0 +1,63 @@
+import { expect, type Page, test } from "@playwright/test";
+
+/** Record what reaches the speakers by tapping the real worklet's output. */
+async function tapOutput(page: Page) {
+  await page.addInitScript(() => {
+    const connect = AudioNode.prototype.connect as (...args: unknown[]) => unknown;
+    AudioNode.prototype.connect = function (this: AudioNode, ...args: unknown[]) {
+      if (this instanceof AudioWorkletNode) {
+        const tap = new AnalyserNode(this.context, { fftSize: 32768 });
+        connect.call(this, tap);
+        Object.assign(window, { tap, audioContext: this.context });
+      }
+      return connect.apply(this, args);
+    } as typeof AudioNode.prototype.connect;
+  });
+}
+
+const level = (page: Page) =>
+  page.evaluate(() => {
+    const { tap } = window as unknown as { tap?: AnalyserNode };
+    if (!tap) return 0;
+    const x = new Float32Array(tap.fftSize);
+    tap.getFloatTimeDomainData(x);
+    return Math.sqrt(x.reduce((sum, v) => sum + v * v, 0) / x.length);
+  });
+
+const contextState = (page: Page) => page.evaluate(() => (window as unknown as { audioContext: AudioContext }).audioContext.state);
+
+test("plays, changes volume, stops and releases the device", async ({ page }) => {
+  await tapOutput(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+  await expect.poll(() => level(page), { timeout: 10_000 }).toBeGreaterThan(0.005);
+  await page.getByLabel("Volume").fill("0");
+  await expect.poll(() => level(page), { timeout: 10_000 }).toBe(0);
+  await page.getByRole("button", { name: "Stop" }).click();
+  await expect(page.getByRole("status")).toHaveText("Midnight Kernel");
+  await expect.poll(() => contextState(page)).toBe("suspended");
+});
+
+test("silence stops playback and is remembered", async ({ page }) => {
+  await tapOutput(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+  await page.getByLabel(/^Silence/).check();
+  await expect(page.getByRole("status")).toHaveText("Silence");
+  await expect(page.getByRole("button", { name: "Play" })).toBeDisabled();
+  await page.waitForTimeout(500);
+  await page.reload();
+  await expect(page.getByLabel(/^Silence/)).toBeChecked();
+});
+
+test("a missing engine shows an error and can be retried", async ({ page }) => {
+  await page.route("**/*.wasm", (route) => route.fulfill({ status: 503 }));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.getByRole("status")).toContainText("could not be downloaded (503)");
+  await page.unroute("**/*.wasm");
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+});

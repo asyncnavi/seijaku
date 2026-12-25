@@ -9,3 +9,4 @@ time	decision	why	evidence	result
 2026-12-25	Steady State starts at 190 Hz, not the tested 125 Hz	125 Hz puts 67% of energy below 200 Hz and breaks R5	numeric prediction	spec states it is not the tested spectrum
 2026-12-25	Add Arc primitive	Specs needed session evolution but the matrix missed it	design review	architecture updated
 2026-12-25	Targets change only with a logged reason	Otherwise the check proves nothing	design review	rule
+2026-12-25	Vertical slice passes its gate	All targets met, 90-minute run stable, plays in 3 engines	renderer --check; playwright 9/9	continue to 15 more

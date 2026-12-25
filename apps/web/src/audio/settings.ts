@@ -1,0 +1,62 @@
+import type { Seed } from "@flowctl/audio-controller";
+
+export interface Settings {
+  /** Undefined means silence. */
+  readonly presetId: string | undefined;
+  readonly volume: number;
+  readonly seed: Seed;
+}
+
+const STORE = "settings";
+const KEY = "current";
+
+const isUint32 = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 0 && (x as number) <= 0xffffffff;
+
+/** Saved data may come from an older version, so check every field. */
+export function parseSettings(value: unknown, defaults: Settings, knownIds: readonly string[]): Settings {
+  if (typeof value !== "object" || value === null) return defaults;
+  const { presetId, volume, seed } = value as Record<string, unknown>;
+  return {
+    presetId: presetId === undefined || knownIds.includes(presetId as string) ? (presetId as string | undefined) : defaults.presetId,
+    volume: typeof volume === "number" && volume >= 0 && volume <= 1 ? volume : defaults.volume,
+    seed: Array.isArray(seed) && seed.length === 2 && isUint32(seed[0]) && isUint32(seed[1]) ? [seed[0], seed[1]] : defaults.seed,
+  };
+}
+
+function request<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("flowctl", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore(STORE);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const transaction = db.transaction(STORE, mode);
+      const result = run(transaction.objectStore(STORE));
+      transaction.oncomplete = () => {
+        db.close();
+        resolve(result.result);
+      };
+      transaction.onabort = () => {
+        db.close();
+        reject(transaction.error);
+      };
+    };
+  });
+}
+
+/** Private windows can block storage. The app works without it. */
+export async function loadSettings(defaults: Settings, knownIds: readonly string[]): Promise<Settings> {
+  try {
+    return parseSettings(await request("readonly", (store) => store.get(KEY)), defaults, knownIds);
+  } catch {
+    return defaults;
+  }
+}
+
+export async function saveSettings(settings: Settings): Promise<void> {
+  try {
+    await request("readwrite", (store) => store.put(settings, KEY));
+  } catch {
+    // Nothing useful to do: the next visit starts from the defaults.
+  }
+}
