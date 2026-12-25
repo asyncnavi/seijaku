@@ -8,6 +8,9 @@ export interface Settings {
   readonly seed: Seed;
 }
 
+const DATABASE = "seijaku";
+/** The name before the product was renamed. */
+const OLD_DATABASE = "flowctl";
 const STORE = "settings";
 const KEY = "current";
 
@@ -26,10 +29,13 @@ export function parseSettings(value: unknown, defaults: Settings, knownIds: read
   };
 }
 
-function request<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+function request<T>(name: string, mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open("flowctl", 1);
-    open.onupgradeneeded = () => open.result.createObjectStore(STORE);
+    const open = indexedDB.open(name, 1);
+    open.onupgradeneeded = () => {
+      if (name === OLD_DATABASE) open.transaction?.abort();
+      else open.result.createObjectStore(STORE);
+    };
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       const db = open.result;
@@ -47,10 +53,20 @@ function request<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => ID
   });
 }
 
+/** Undefined when there is nothing to move. */
+async function moveOldSettings(): Promise<unknown> {
+  const old = await request(OLD_DATABASE, "readonly", (store) => store.get(KEY)).catch(() => undefined);
+  if (old === undefined) return undefined;
+  await request(DATABASE, "readwrite", (store) => store.put(old, KEY));
+  indexedDB.deleteDatabase(OLD_DATABASE);
+  return old;
+}
+
 /** Private windows can block storage. The app works without it. */
 export async function loadSettings(defaults: Settings, knownIds: readonly string[]): Promise<Settings> {
   try {
-    return parseSettings(await request("readonly", (store) => store.get(KEY)), defaults, knownIds);
+    const saved = (await request(DATABASE, "readonly", (store) => store.get(KEY))) ?? (await moveOldSettings());
+    return parseSettings(saved, defaults, knownIds);
   } catch {
     return defaults;
   }
@@ -58,7 +74,7 @@ export async function loadSettings(defaults: Settings, knownIds: readonly string
 
 export async function saveSettings(settings: Settings): Promise<void> {
   try {
-    await request("readwrite", (store) => store.put(settings, KEY));
+    await request(DATABASE, "readwrite", (store) => store.put(settings, KEY));
   } catch {
     // Nothing useful to do: the next visit starts from the defaults.
   }

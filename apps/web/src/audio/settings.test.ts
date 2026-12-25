@@ -1,9 +1,14 @@
 import "fake-indexeddb/auto";
-import { expect, test } from "vitest";
+import { IDBFactory } from "fake-indexeddb";
+import { beforeEach, expect, test, vi } from "vitest";
 import { loadSettings, parseSettings, type Settings, saveSettings } from "./settings.ts";
 
 const defaults: Settings = { presetId: "a", silent: false, volume: 0.5, seed: [1, 2] };
 const ids = ["a", "b"];
+
+beforeEach(() => {
+  globalThis.indexedDB = new IDBFactory();
+});
 
 test("settings survive a reload", async () => {
   expect(await loadSettings(defaults, ids)).toEqual(defaults);
@@ -29,4 +34,24 @@ test.each([
   [{ presetId: "b", volume: Number.NaN, seed: [-1, 2] }, { ...defaults, presetId: "b" }],
 ])("damaged data %j falls back field by field", (value, want) => {
   expect(parseSettings(value, defaults, ids)).toEqual(want);
+});
+
+test("settings saved under the old product name move once", async () => {
+  const saved: Settings = { presetId: "b", silent: true, volume: 0.25, seed: [3, 4] };
+  await new Promise<void>((resolve) => {
+    const open = indexedDB.open("flowctl", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("settings").put(saved, "current");
+    open.onsuccess = () => {
+      open.result.close();
+      resolve();
+    };
+  });
+  expect(await loadSettings(defaults, ids)).toEqual(saved);
+  await vi.waitFor(async () => expect((await indexedDB.databases()).map((d) => d.name)).toEqual(["seijaku"]));
+  expect(await loadSettings(defaults, ids)).toEqual(saved);
+});
+
+test("a first visit leaves no trace of the old name", async () => {
+  expect(await loadSettings(defaults, ids)).toEqual(defaults);
+  expect((await indexedDB.databases()).map((d) => d.name)).toEqual(["seijaku"]);
 });
