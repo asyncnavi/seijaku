@@ -1,0 +1,1 @@
+{ "name": "@flowctl/audio-controller", "private": true, "type": "module", "exports": { ".": "./src/index.ts", "./protocol": "./src/protocol.ts", "./text-decoder": "./src/text-decoder.ts", "./wasm": "./pkg/flowctl.js", "./wasm-binary": "./pkg/flowctl_bg.wasm" } }
