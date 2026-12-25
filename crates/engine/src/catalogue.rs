@@ -1,11 +1,11 @@
-//! The soundscapes. Values come from `docs/soundscapes`.
+//! The sixteen soundscapes. Values come from `docs/soundscapes`.
 
 use crate::{
     evolution::{Lane, Shape as Move, Target},
     preset::{Bed, Drops, Harmony, Hold, Pad, Part, Preset, Score, Shape, Space, Sway, Timbre, Wave, Wind},
 };
 
-pub static PRESETS: [Preset; 12] = [
+pub static PRESETS: [Preset; 16] = [
     MIDNIGHT_KERNEL,
     UNDERTOW,
     LONG_HORIZON,
@@ -18,6 +18,10 @@ pub static PRESETS: [Preset; 12] = [
     RAIN_ON_SLATE,
     PAPER_LANTERN,
     LONG_GRASS,
+    SIDE_PROJECT,
+    HOT_RELOAD,
+    PAPER_PROTOTYPE,
+    OPEN_CANVAS,
 ];
 
 const EMPTY: Preset = Preset {
@@ -231,5 +235,196 @@ const LONG_GRASS: Preset = Preset {
     wind: Some(Wind { level_db: -1.0, centre_hz: (380.0, 620.0), q: 1.2, depth_db: 2.5, seconds: (12.0, 35.0) }),
     evolution: &[Lane { target: Target::Calm, shape: Move::Ease { over: 30.0 }, depth: 0.5 }],
     gain_db: -28.5,
+    ..EMPTY
+};
+
+// ---------------------------------------------------------- Creative Coding
+
+const SIDE_PROJECT: Preset = Preset {
+    id: "side-project",
+    beds: &[Bed { level_db: -20.0, slope: -4.0, low_hz: 200.0, high_hz: 5000.0, correlation: 0.3, drift: Sway::STILL }],
+    harmony: Harmony::Loop {
+        // E flat major. The first note of each chord belongs to the bass.
+        chords: &[
+            &[39, 55, 58, 62, 65],
+            &[36, 55, 58, 63, 70],
+            &[44, 55, 60, 63, 70],
+            &[34, 56, 60, 63, 67],
+            &[43, 58, 62, 65, 70],
+            &[36, 55, 58, 62, 67],
+            &[41, 56, 60, 63, 67],
+            &[34, 56, 60, 62, 65],
+        ],
+        substitutes: &[
+            &[],
+            &[43, 55, 58, 63, 70],
+            &[41, 56, 60, 63, 67],
+            &[34, 56, 61, 65, 68],
+            &[39, 55, 58, 62, 65],
+            &[44, 55, 60, 63, 67],
+            &[44, 56, 60, 63, 67],
+            &[40, 56, 58, 61, 67],
+        ],
+        chance: 1.0 / 6.0,
+        hold: Hold::Bars(1),
+    },
+    score: Score::Groove {
+        bpm: 74.0,
+        keys: &Part {
+            timbre: Timbre::Partials {
+                partials: &[(1.0, 0.0, 2.6), (2.0, -14.0, 1.6), (3.0, -22.0, 0.9), (7.0, -34.0, 0.25)],
+                attack: 0.006,
+                cutoff_hz: 1800.0,
+            },
+            level_db: -9.0,
+            pan: 0.0,
+            reverb: 0.3,
+            delay: 0.0,
+        },
+        bass: &Part {
+            timbre: Timbre::Partials { partials: &[(1.0, 0.0, 1.6), (2.0, -16.0, 0.8)], attack: 0.012, cutoff_hz: 400.0 },
+            level_db: -5.0,
+            pan: 0.0,
+            reverb: 0.0,
+            delay: 0.0,
+        },
+        kick: &Part { timbre: Timbre::Kick { hz: 52.0, sweep: 1.6, decay: 0.3 }, level_db: -5.0, pan: 0.0, reverb: 0.0, delay: 0.0 },
+        brush: &Part {
+            timbre: Timbre::Hit { centre_hz: 3600.0, q: 0.8, decay: 0.16 },
+            level_db: -11.0,
+            pan: 0.0,
+            reverb: 0.15,
+            delay: 0.0,
+        },
+        swing: 0.58,
+        humanise: 0.012,
+    },
+    space: Space { tremolo_hz: 0.7, tremolo_db: 2.0, ..Space::hall(2.0, 4000.0, 0.0) },
+    evolution: &[Lane { target: Target::Drums, shape: Move::Dips { every: 15.0, length: 2.5 }, depth: -18.0 }],
+    gain_db: -9.4,
+    ..EMPTY
+};
+
+const HOT_RELOAD: Preset = Preset {
+    id: "hot-reload",
+    harmony: Harmony::Loop {
+        // G mixolydian: G7, F, C, D minor. The last may turn major.
+        chords: &[&[31, 55, 59, 62, 65], &[41, 57, 60, 65, 69], &[36, 55, 60, 64, 67], &[38, 57, 60, 62, 65]],
+        substitutes: &[&[], &[33, 57, 60, 64, 67], &[40, 55, 59, 62, 64], &[38, 57, 62, 66, 69]],
+        chance: 0.25,
+        hold: Hold::Bars(4),
+    },
+    pad: Some(Pad {
+        level_db: -13.0,
+        wave: Wave::Saw { detune_cents: 10.0 },
+        skip_bass: true,
+        cutoff_hz: 900.0,
+        fade: 1.8,
+        stagger: 0.0,
+        sway: sway(1.0, 20.0, 40.0),
+        spread: 0.8,
+        ..Pad::BASE
+    }),
+    score: Score::Arp {
+        bpm: 112.0,
+        arp: &Part {
+            timbre: Timbre::Filtered { shape: Shape::Saw, attack: 0.004, decay: 0.45, cutoff_hz: 1300.0, sweep_octaves: 1.6 },
+            level_db: -9.0,
+            pan: 0.0,
+            reverb: 0.2,
+            delay: 0.45,
+        },
+        bass: &Part {
+            timbre: Timbre::Filtered { shape: Shape::Square, attack: 0.006, decay: 0.5, cutoff_hz: 320.0, sweep_octaves: 0.8 },
+            level_db: -10.0,
+            pan: 0.0,
+            reverb: 0.0,
+            delay: 0.0,
+        },
+        kick: &Part { timbre: Timbre::Kick { hz: 50.0, sweep: 2.0, decay: 0.28 }, level_db: -3.0, pan: 0.0, reverb: 0.0, delay: 0.0 },
+        hat: &Part { timbre: Timbre::Hit { centre_hz: 7500.0, q: 1.0, decay: 0.07 }, level_db: -15.0, pan: 0.0, reverb: 0.05, delay: 0.0 },
+    },
+    // Three sixteenths at 112 BPM.
+    space: Space { delay: 0.401_785_7, feedback: 0.4, ..Space::hall(2.0, 5000.0, 0.35) },
+    evolution: &[
+        wander(Target::NoteCutoff, 0.5, 1.0, 0.6),
+        wander(Target::Density, 5.0, 7.0, 0.3),
+        Lane { target: Target::Drums, shape: Move::Dips { every: 12.0, length: 2.0 }, depth: -15.0 },
+    ],
+    gain_db: -8.8,
+    ..EMPTY
+};
+
+const MALLET: Timbre =
+    Timbre::Partials { partials: &[(1.0, 0.0, 1.3), (3.9, -17.0, 0.45), (9.2, -30.0, 0.15)], attack: 0.004, cutoff_hz: 4000.0 };
+
+const PAPER_PROTOTYPE: Preset = Preset {
+    id: "paper-prototype",
+    harmony: Harmony::Loop {
+        // C, A minor, F major seventh, G.
+        chords: &[&[48, 55, 60, 64], &[48, 52, 57, 64], &[48, 53, 57, 64], &[50, 55, 59, 62]],
+        substitutes: &[&[], &[52, 55, 59, 62], &[50, 53, 57, 60], &[50, 55, 60, 62]],
+        chance: 0.2,
+        hold: Hold::Bars(8),
+    },
+    pad: Some(Pad {
+        level_db: -14.0,
+        wave: Wave::Sines { partials: 3, falloff_db: 10.0 },
+        fade: 5.0,
+        stagger: 0.5,
+        sway: sway(1.0, 20.0, 50.0),
+        ..Pad::BASE
+    }),
+    score: Score::Motifs {
+        bpm: 92.0,
+        a: &Part { timbre: MALLET, level_db: -4.0, pan: -0.45, reverb: 0.25, delay: 0.25 },
+        b: &Part { timbre: MALLET, level_db: -5.0, pan: 0.45, reverb: 0.25, delay: 0.1 },
+        // C major pentatonic.
+        scale: &[48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72, 74, 76],
+        density: 0.68,
+    },
+    // One beat at 92 BPM.
+    space: Space { delay: 0.652_173_9, feedback: 0.3, ..Space::hall(3.0, 4500.0, 0.4) },
+    evolution: &[wander(Target::Density, 10.0, 10.0, 0.25), wander(Target::NoteLevel, 0.35, 0.85, 1.0)],
+    gain_db: -12.0,
+    ..EMPTY
+};
+
+const OPEN_CANVAS: Preset = Preset {
+    id: "open-canvas",
+    beds: &[Bed { level_db: -20.0, slope: -3.0, low_hz: 300.0, high_hz: 6000.0, correlation: 0.1, drift: Sway::STILL }],
+    harmony: Harmony::Walk {
+        // D lydian: D major ninth, E over D, B minor over D.
+        chords: &[&[50, 57, 61, 64, 66], &[50, 56, 59, 64, 68], &[50, 59, 62, 66, 69]],
+        hold: (50.0, 80.0),
+    },
+    pad: Some(Pad {
+        level_db: -4.0,
+        wave: Wave::Sines { partials: 4, falloff_db: 8.0 },
+        fade: 14.0,
+        sway: sway(3.0, 25.0, 60.0),
+        spread: 0.7,
+        ..Pad::BASE
+    }),
+    score: Score::Bells {
+        part: &Part {
+            timbre: Timbre::Partials {
+                partials: &[(1.0, 0.0, 4.5), (2.0, -12.0, 3.0), (3.01, -20.0, 1.8), (5.43, -28.0, 0.9)],
+                attack: 0.03,
+                cutoff_hz: 3500.0,
+            },
+            level_db: -3.0,
+            pan: 0.0,
+            reverb: 0.6,
+            delay: 0.3,
+        },
+        scale: &[62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86],
+        per_minute: 14.0,
+        min_gap: 0.8,
+        max_gap: 12.0,
+    },
+    space: Space { delay: 0.75, feedback: 0.35, ..Space::hall(8.0, 5000.0, 0.5) },
+    evolution: &[wander(Target::Density, 10.0, 15.0, 0.42), wander(Target::Register, 10.0, 15.0, 4.0)],
+    gain_db: -19.9,
     ..EMPTY
 };

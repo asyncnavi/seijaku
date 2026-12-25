@@ -23,4 +23,8 @@ export const PRESETS: readonly PresetInfo[] = [
   { id: "rain-on-slate", name: "Rain on Slate", category: "Reading", description: "Steady rain on a roof" },
   { id: "paper-lantern", name: "Paper Lantern", category: "Reading", description: "One warm chord that swells and settles" },
   { id: "long-grass", name: "Long Grass", category: "Reading", description: "Gentle wind across a field" },
+  { id: "side-project", name: "Side Project", category: "Creative Coding", description: "Relaxed keys, bass and brushes" },
+  { id: "hot-reload", name: "Hot Reload", category: "Creative Coding", description: "A quick, bright synth pattern" },
+  { id: "paper-prototype", name: "Paper Prototype", category: "Creative Coding", description: "Two interlocking mallet patterns" },
+  { id: "open-canvas", name: "Open Canvas", category: "Creative Coding", description: "Scattered bells over slow chords" },
 ];
