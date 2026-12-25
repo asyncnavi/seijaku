@@ -1,0 +1,529 @@
+{
+ "sources": [
+  {
+   "id": "kampfe-2011",
+   "authors": "Kämpfe J, Sedlmeier P, Renkewitz F",
+   "year": 2011,
+   "title": "The impact of background music on adult listeners: A meta-analysis",
+   "venue": "Psychology of Music",
+   "doi": "10.1177/0305735610376261",
+   "url": "https://www.gwern.net/doc/music/music-distraction/2011-kampfe.pdf",
+   "design": "meta-analysis",
+   "n": "97 studies (66 comparing background music with no music, 71 comparing kinds of music)",
+   "population": "Adults",
+   "read": "full-text",
+   "finding": "Pooled over all outcomes, background music had no overall effect compared with no music. The authors judge that null to be an average of opposing specific effects: music disturbed reading in all eight reading studies and slightly impaired memory, but improved emotional reactions and sports performance. Music tempo influenced the tempo of the activity done while listening.",
+   "effect": "Text understanding: weighted r = -.11, N = 8 studies, n = 680, range -.39 to -.02. Memory tasks: weighted r = -.09, N = 8 studies, n = 274, range -.57 to .27.",
+   "direction": "mixed",
+   "limitations": "Few studies per specific outcome, very wide variation in effects, and older primary studies of uneven quality. No programming tasks.",
+   "quote": "A global analysis shows a null effect, but a detailed examination of the studies that allow the calculation of effects sizes reveals that this null effect is most probably due to averaging out specific effects.",
+   "topics": [
+    "background-music-cognition"
+   ]
+  },
+  {
+   "id": "vasilev-2018",
+   "authors": "Vasilev MR, Kirkby JA, Angele B",
+   "year": 2018,
+   "title": "Auditory Distraction During Reading: A Bayesian Meta-Analysis of a Continuing Controversy",
+   "venue": "Perspectives on Psychological Science",
+   "doi": "10.1177/1745691617747398",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6139986/fullTextXML",
+   "design": "meta-analysis",
+   "n": "65 studies",
+   "population": "Children and adults reading",
+   "read": "full-text",
+   "finding": "Background noise, speech and music each had a small detrimental effect on reading comprehension. For music, the harm was concentrated in music with lyrics, which was about as disruptive as intelligible speech; music without lyrics had an effect very close to zero and did not differ from steady acoustic noise.",
+   "effect": "Reading comprehension, Hedges's g [95% CrI]: all sounds -0.21 [-0.30, -0.13]; music -0.19 [-0.34, -0.05]; speech -0.26 [-0.36, -0.17]; noise -0.17 [-0.33, 0.002]. Lyrical music g = -0.35; intelligible speech g = -0.34. Lyrical vs nonlyrical difference g = -0.19 (95% probability).",
+   "direction": "against",
+   "limitations": "Reading only. The lyric comparison is a between-study metaregression, not a randomised contrast. The text gives the nonlyrical estimate only as very close to 0.",
+   "quote": "distraction by background music is effectively reduced to distraction from the sung lyrics, as music without lyrics was not found to be distracting",
+   "topics": [
+    "background-music-cognition"
+   ]
+  },
+  {
+   "id": "cheah-2022",
+   "authors": "Cheah Y, Wong H, Spitzer M, Coutinho E",
+   "year": 2022,
+   "title": "Background Music and Cognitive Task Performance: A Systematic Review of Task, Music, and Population Impact",
+   "venue": "Music & Science",
+   "doi": "10.1177/20592043221134392",
+   "url": "https://api.crossref.org/works/10.1177/20592043221134392",
+   "design": "systematic-review",
+   "n": "95 articles (154 experiments)",
+   "population": "Mixed; extraversion among the moderators",
+   "read": "abstract",
+   "finding": "A PRISMA review across six cognitive domains found that most comparisons showed no effect of background music. Where there was an effect it was mostly harmful: memory and language tasks, difficult tasks, and introverts. Lyrics tended to be worse than instrumental music, and only one positive effect was found, for instrumental music.",
+   "effect": null,
+   "direction": "against",
+   "limitations": "Vote counting by direction with a sign test, so it gives no effect sizes and does not weight by study size. Publisher page refused access, so only the abstract was read.",
+   "quote": "Only one positive effect (of instrumental BgM) was found; and in most cases, we did not find any effect of BgM on task performance.",
+   "topics": [
+    "background-music-cognition",
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "souza-2023",
+   "authors": "Souza AS, Leal Barbosa LC",
+   "year": 2023,
+   "title": "Should We Turn off the Music? Music with Lyrics Interferes with Cognitive Tasks",
+   "venue": "Journal of Cognition",
+   "doi": "10.5334/joc.273",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10162369/fullTextXML",
+   "design": "experiment",
+   "n": "N = 113-123 across tasks, within-subjects",
+   "population": "Portuguese psychology students, tested online",
+   "read": "full-text",
+   "finding": "Verbal recall, visual recall, sentence reading comprehension and arithmetic were tested in silence, with lo-fi hip-hop instrumentals, and with lyrical music. Lyrics credibly impaired verbal and visual recall; instrumental lo-fi neither credibly helped nor harmed objective performance on any task. For reading, Table 1 shows lyrics credibly worse than instrumental music but not credibly worse than silence, which is weaker than the abstract states. Participants rated the instrumental music as having helped their reading although accuracy did not credibly improve.",
+   "effect": "Cohen's d [95% CI]. Lyrics vs silence: verbal recall -.32 [-.51, -.13], BF10 = 20.43; visual recall -.33 [-.52, -.15], BF10 = 40.79; reading -.19 [-.37, .00], BF10 = 0.70; arithmetic -.11 [-.31, .08], BF10 = 0.21. Instrumental vs silence: verbal recall -.16 [-.34, .03], BF10 = 0.33; visual recall -.23 [-.41, -.04], BF10 = 1.85; reading .14 [-.05, .32], BF10 = 0.29; arithmetic -.05 [-.24, .14], BF10 = 0.12. Instrumental vs lyrics, reading: .31 [.12, .50], BF10 = 18.25.",
+   "direction": "mixed",
+   "limitations": "Online, self-set volume, sessions of about 30 minutes and only four instrumental tracks. Reading was single sentences, not long documents. The abstract's d of about -0.3 for reading and d = -.19 for arithmetic do not match Table 1.",
+   "quote": "Instrumental music (hip-hop lo-fi) did not credibly hinder or improve performance.",
+   "topics": [
+    "background-music-cognition",
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "threadgold-2019",
+   "authors": "Threadgold E, Marsh JE, McLatchie N, Ball LJ",
+   "year": 2019,
+   "title": "Background music stints creativity: Evidence from compound remote associate tasks",
+   "venue": "Applied Cognitive Psychology",
+   "doi": "10.1002/acp.3532",
+   "url": "https://clok.uclan.ac.uk/25989/8/25989%20Threadgold_et_al-2019-Applied_Cognitive_Psychology.pdf",
+   "design": "experiment",
+   "n": "30, 18 and 36 (three experiments)",
+   "population": "Adults recruited at the University of Central Lancashire",
+   "read": "full-text",
+   "finding": "Music with foreign lyrics, instrumental music and music with familiar lyrics each reduced the share of verbal insight problems solved compared with quiet. Library noise did not differ from quiet. Study habits with music and positive mood did not protect people.",
+   "effect": "Exp 1 F(1,29) = 9.91, p = 0.004, partial eta squared = 0.25; Exp 2 (instrumental) F(1,17) = 8.60, p = 0.009, partial eta squared = 0.34 (0.39 quiet vs 0.29 music); Exp 3 F(2,68) = 7.08, p = 0.002, partial eta squared = 0.12.",
+   "direction": "against",
+   "limitations": "Small samples, especially the instrumental experiment (n = 18). Problems were 30-second convergent word puzzles, not open-ended creative work. Participants were told to ignore the sound.",
+   "quote": "background music impaired CRAT performance regardless of whether the music induced a positive mood or whether participants typically studied in the presence of music",
+   "topics": [
+    "background-music-cognition",
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "gonzalez-2019",
+   "authors": "Gonzalez MF, Aiello JR",
+   "year": 2019,
+   "title": "More than meets the ear: Investigating how music affects cognitive task performance",
+   "venue": "Journal of Experimental Psychology: Applied",
+   "doi": "10.1037/xap0000202",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/xap0000202%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": null,
+   "population": "Laboratory participants (sample not described in the abstract)",
+   "read": "abstract",
+   "finding": "Participants did simple and complex tasks in silence or with music varying in complexity and volume. Music generally impaired the complex task, while complex music helped the simple task. Preference for external stimulation, a facet of boredom proneness, moderated both effects.",
+   "effect": null,
+   "direction": "mixed",
+   "limitations": "Single laboratory study; only the abstract was read, so sample size, stimuli and effect sizes are unverified.",
+   "quote": "music generally impaired complex task performance, (b) complex music facilitated simple task performance, and (c) preference for external stimulation moderated these effects",
+   "topics": [
+    "background-music-cognition",
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "kiss-2021",
+   "authors": "Kiss L, Linnell KJ",
+   "year": 2021,
+   "title": "The effect of preferred background music on task-focus in sustained attention",
+   "venue": "Psychological Research",
+   "doi": "10.1007/s00426-020-01400-6",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8357712/fullTextXML",
+   "design": "experiment",
+   "n": "40",
+   "population": "Students aged 19-32 who normally listen to music during demanding tasks",
+   "read": "full-text",
+   "finding": "On an easy vigilance task, self-chosen music reduced mind-wandering reports and raised task-focus reports compared with silence. It did not change external distraction reports, reaction time or reaction-time variability. Exploratory analyses found no effect of tempo, lyrics or genre.",
+   "effect": "Mind-wandering t(199) = 4.24, p < 0.001, d = 0.30; task-focus t(199) = -2.82, p = 0.005, d = 0.20; external distraction p = 0.72, d = 0.03; reaction time main effect p = 0.12.",
+   "direction": "mixed",
+   "limitations": "Habitual listeners only, a low-demand task, headphones worn only in the music condition, and no blinding of self-reports. The t-tests have 199 degrees of freedom for 40 people, so they treat blocks as independent observations.",
+   "quote": "background music did not reduce RT or variability of RT significantly compared to silence",
+   "topics": [
+    "background-music-cognition",
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "johansson-2012",
+   "authors": "Johansson R, Holmqvist K, Mossberg F, Lindgren M",
+   "year": 2012,
+   "title": "Eye movements and reading comprehension while listening to preferred and non-preferred study music",
+   "venue": "Psychology of Music",
+   "doi": "10.1177/0305735610387777",
+   "url": "https://api.crossref.org/works/10.1177/0305735610387777",
+   "design": "experiment",
+   "n": "24",
+   "population": "University students",
+   "read": "abstract",
+   "finding": "Students read texts with preferred study music, non-preferred music, cafe noise and silence. Comprehension was lower with non-preferred music than in silence, and no other comparison was significant. Eye movements did not differ, which the authors read as people not noticing or compensating for the disruption.",
+   "effect": null,
+   "direction": "mixed",
+   "limitations": "Only 24 participants, so the null for preferred music is weak evidence of safety. Abstract only. The Crossref record gives a 2011 online date.",
+   "quote": "participants scored significantly lower after they had been listening to the non-preferred music while reading, compared with reading in silence",
+   "topics": [
+    "individual-differences",
+    "background-music-cognition"
+   ]
+  },
+  {
+   "id": "lehmann-2017",
+   "authors": "Lehmann JAM, Seufert T",
+   "year": 2017,
+   "title": "The Influence of Background Music on Learning in the Light of Different Theoretical Perspectives and the Role of Working Memory Capacity",
+   "venue": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2017.01902",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.3389/fpsyg.2017.01902%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": "81",
+   "population": "College students",
+   "read": "abstract",
+   "finding": "Students learned a text in silence or with two pop songs. Music had no main effect on recall, and arousal and mood did not mediate learning. For comprehension, music interacted with working memory capacity: learners with higher capacity did better with music.",
+   "effect": null,
+   "direction": "mixed",
+   "limitations": "Between-subjects with 81 people, pop songs only, one text. The interaction has not been shown here to replicate.",
+   "quote": "the higher the learners' working memory capacity, the better they learned with background music",
+   "topics": [
+    "individual-differences",
+    "background-music-cognition"
+   ]
+  },
+  {
+   "id": "kussner-2017",
+   "authors": "Küssner MB",
+   "year": 2017,
+   "title": "Eysenck's Theory of Personality and the Role of Background Music in Cognitive Task Performance: A Mini-Review of Conflicting Findings and a New Perspective",
+   "venue": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2017.01991",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.3389/fpsyg.2017.01991%22&format=json&resultType=core",
+   "design": "review",
+   "n": null,
+   "population": "Studies testing extraversion as a moderator",
+   "read": "abstract",
+   "finding": "Reviewed studies testing whether extraverts gain and introverts lose from background music. Found as much evidence for that prediction as against it, and conflicting evidence on the arousal mechanism behind it.",
+   "effect": null,
+   "direction": "null-result",
+   "limitations": "Narrative mini-review without pooled effect sizes; abstract only.",
+   "quote": "there is as much evidence in favor as there is against Eysenck's theory of personality",
+   "topics": [
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "nigg-2024",
+   "authors": "Nigg JT, Bruton A, Kozlowski MB, Johnstone JM, Karalunas SL",
+   "year": 2024,
+   "title": "Systematic Review and Meta-Analysis: Do White Noise or Pink Noise Help With Task Performance in Youth With Attention-Deficit/Hyperactivity Disorder or With Elevated Attention Problems?",
+   "venue": "Journal of the American Academy of Child and Adolescent Psychiatry",
+   "doi": "10.1016/j.jaac.2023.12.014",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/j.jaac.2023.12.014%22&format=json&resultType=core",
+   "design": "meta-analysis",
+   "n": "k = 13, N = 335 (ADHD or elevated symptoms); k = 11, N = 335 (comparison groups)",
+   "population": "Children and college-age young adults",
+   "read": "abstract",
+   "finding": "White and pink noise gave a small benefit on laboratory attention tasks for people with ADHD or elevated symptoms. The same noise slightly harmed performance in the comparison groups without ADHD. No studies of brown noise were found.",
+   "effect": "ADHD or symptoms: g = 0.249, 95% CI [0.135, 0.363], p < .0001. Non-ADHD: g = -0.212, 95% CI [-0.355, -0.069], p = .0036.",
+   "direction": "mixed",
+   "limitations": "Short laboratory tasks in children and students, not working adults. Appropriate levels are unsettled according to the authors. Abstract only.",
+   "quote": "In non-ADHD comparison groups (k = 11, N = 335), white and pink noise had a negative effect (g = -0.212, 95% CI [-0.355, -0.069], p = .0036).",
+   "topics": [
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "lesiuk-2005",
+   "authors": "Lesiuk T",
+   "year": 2005,
+   "title": "The effect of music listening on work performance",
+   "venue": "Psychology of Music",
+   "doi": "10.1177/0305735605050650",
+   "url": "https://www.aaudxp-cms.aau.dk/media/ithhxegy/lesiukarticle2005.pdf",
+   "design": "observational",
+   "n": "56",
+   "population": "Software developers at four Canadian companies",
+   "read": "full-text",
+   "finding": "Five-week field study: usual habits, two weeks of music on demand, one week with music removed, then music again. Self-rated positive affect and work quality were lowest, and self-reported overrun on tasks was highest, in the week without music. Gains over the baseline week were weak because many developers already listened.",
+   "effect": "Work quality quadratic trend F(55,1) = 6.32, p < .05; baseline vs no-music week p = .020. Time-on-task F(55,1) = 7.77, p < .05. Positive affect F(55,1) = 3.66, p < .05.",
+   "direction": "supports",
+   "limitations": "No control group, no randomisation, no blinding, and every outcome was self-reported, including work quality. Some developers declined to join because they would have to give up music, so the result may show withdrawal of a habit; the author raises this herself.",
+   "quote": "Results indicated that state positive affect and quality-of-work were lowest with no music, while time-on-task was longest when music was removed.",
+   "topics": [
+    "music-software-development"
+   ]
+  },
+  {
+   "id": "lesiuk-2010",
+   "authors": "Lesiuk T",
+   "year": 2010,
+   "title": "The effect of preferred music on mood and performance in a high-cognitive demand occupation",
+   "venue": "Journal of Music Therapy",
+   "doi": "10.1093/jmt/47.2.137",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21141770&format=json&resultType=core",
+   "design": "observational",
+   "n": "24",
+   "population": "Professional computer information systems developers at one North American IT company",
+   "read": "abstract",
+   "finding": "Three-week music, no music, music design with self-chosen music used when and as developers wanted. Self-reported mood and self-reported cognitive performance were significantly better with music.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Small sample, one company, no control group described, and performance was self-reported. Abstract only.",
+   "quote": "Results indicate a statistically significant improvement in both state-mood and cognitive performance scores.",
+   "topics": [
+    "music-software-development"
+   ]
+  },
+  {
+   "id": "lesiuk-2011",
+   "authors": "Lesiuk T, Polak P, Stutz J, Hummer M",
+   "year": 2011,
+   "title": "The Effect of Music Listening, Personality, and Prior Knowledge on Mood and Work Performance of Systems Analysts",
+   "venue": "International Journal of Human Capital and Information Technology Professionals",
+   "doi": "10.4018/jhcitp.2011070105",
+   "url": "https://api.crossref.org/works/10.4018/jhcitp.2011070105",
+   "design": "experiment",
+   "n": "62",
+   "population": "Systems analysts",
+   "read": "abstract",
+   "finding": "Ten minutes of music listening changed several mood measures but did not appear to affect the quality of a data modeling task. Extraversion, modeling proficiency and theoretical knowledge did show significant effects.",
+   "effect": null,
+   "direction": "null-result",
+   "limitations": "The abstract describes 10 minutes of listening as the treatment and does not say whether it overlapped the task. No statistics in the abstract.",
+   "quote": "the quality of the data modeling task did not appear to be affected by the experimental treatment of 10 minutes of music listening",
+   "topics": [
+    "music-software-development"
+   ]
+  },
+  {
+   "id": "asee-programming-music-2008",
+   "authors": "Not stated in the PDF",
+   "year": 2008,
+   "title": "Programming to Music",
+   "venue": "American Society for Engineering Education (section conference paper)",
+   "doi": null,
+   "url": "https://peer.asee.org/programming-to-music.pdf",
+   "design": "observational",
+   "n": "618",
+   "population": "First-year students at the United States Military Academy taking Java labs",
+   "read": "full-text",
+   "finding": "Students could listen to their own music during three graded Java labs. Half were offered music in lab 1 and the other half in lab 2; everyone was offered it in lab 3. In the standard course, listeners averaged lower on two of three labs. In the honors course, listeners averaged higher on all three. Many who declined music said it would distract them.",
+   "effect": null,
+   "direction": "mixed",
+   "limitations": "Listening was self-selected, so ability and habit are confounded with music, and in labs 1 and 2 the no-music group mixes students who declined with students who were not offered it. No inferential statistics are reported. Authors are not named in the PDF, and the year comes from a search listing of the ASEE record, which refused direct access.",
+   "quote": "those students who chose to listen to music and were not in the honor course had a lower average 2 out of 3 times than the students that did not listen to music",
+   "topics": [
+    "music-software-development",
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "romano-2018",
+   "authors": "Romano S, Scanniello G, Fucci D, Juristo N, Turhan B",
+   "year": 2018,
+   "title": "The Effect of Noise on Software Engineers' Performance",
+   "venue": "arXiv preprint 1807.04100",
+   "doi": null,
+   "url": "https://arxiv.org/pdf/1807.04100",
+   "design": "experiment",
+   "n": "55 (requirements comprehension) and 42 (fault fixing)",
+   "population": "Final-year computer science undergraduates",
+   "read": "full-text",
+   "finding": "Loud speech noise (82 dB exposure) was compared with a quiet room (42 dB). Students fixed fewer faults in Java code under noise. Comprehension of functional requirements did not differ.",
+   "effect": "Fault fixing: p-value = 0.024, Cliff's delta 0.4014 (medium), means 0.4814 normal vs 0.3149 noise. Requirements comprehension: p = 0.7309.",
+   "direction": "against",
+   "limitations": "Tests loud office speech, not music or soft ambience. Students, small samples, and first-period data only for fault fixing because of carryover.",
+   "quote": "Fixing faults in source code seems to be more vulnerable to noise than comprehending functional requirements.",
+   "topics": [
+    "music-software-development"
+   ]
+  },
+  {
+   "id": "romano-2020",
+   "authors": "Romano S, Scanniello G, Baldassarre MT, Fucci D",
+   "year": 2020,
+   "title": "On the Effect of Noise on Software Engineers' Performance: Results from Two Replicated Experiments",
+   "venue": "2020 46th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)",
+   "doi": "10.1109/SEAA51224.2020.00062",
+   "url": "https://www.gwern.net/doc/psychology/2020-romano.pdf",
+   "design": "experiment",
+   "n": "15",
+   "population": "Final-year graduate students in computer engineering",
+   "read": "full-text",
+   "finding": "Replication with more experienced participants. Speech noise again did not affect requirements comprehension. It reduced fault fixing over the first 30 minutes, but the difference over the full 60 minutes was not significant.",
+   "effect": "Fault fixing over the first 30 minutes: p = 0.041. Mean over the full task 0.67 normal vs 0.518 noise, not significant.",
+   "direction": "mixed",
+   "limitations": "Only 15 participants, so the 60-minute null is weak evidence and may reflect low power. Loud speech, not music.",
+   "quote": "noise significantly and negatively affects fixing faults if this task lasts 30 minutes, while it does not have a significant impact if the task lasts 60 minutes",
+   "topics": [
+    "music-software-development"
+   ]
+  },
+  {
+   "id": "haake-2011",
+   "authors": "Haake AB",
+   "year": 2011,
+   "title": "Individual music listening in workplace settings: An exploratory survey of offices in the UK",
+   "venue": "Musicae Scientiae",
+   "doi": "10.1177/1029864911398065",
+   "url": "https://api.crossref.org/works/10.1177/1029864911398065",
+   "design": "observational",
+   "n": "295",
+   "population": "UK office employees",
+   "read": "abstract",
+   "finding": "Survey of self-chosen music at work. Employees listened for a third of the working week. They reported using music for inspiration, concentration, positive distraction, stress relief and managing personal space, often to seal themselves off from the office.",
+   "effect": null,
+   "direction": "background",
+   "limitations": "Self-report survey with no performance measure; people who like music at work may be over-represented. Abstract only.",
+   "quote": "they often used music to seal themselves off from the office environment",
+   "topics": [
+    "music-software-development",
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "gigliotti-2025",
+   "authors": "Gigliotti MF, Lauret D, Delevoye-Turrell YN",
+   "year": 2025,
+   "title": "The sonic energy of background music impacts cognitive performances: a behavioral and physiological investigation",
+   "venue": "Cognitive Research: Principles and Implications",
+   "doi": "10.1186/s41235-025-00676-9",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12627320/fullTextXML",
+   "design": "experiment",
+   "n": "34",
+   "population": "Healthy adults aged 18-40, about a third identifying as musicians",
+   "read": "full-text",
+   "finding": "Compared silence with unfamiliar low- and high-arousing music on an attention test and a word-generation task. The authors report better executive-control scores with high-arousing music and steadier word production late in the task with both kinds. Overall reaction time did not differ by sound condition, and the attention gain came from faster congruent trials only.",
+   "effect": "Reaction time main effect F(2,66) = .53, p = .589; Flanker x Sonic Condition F(2,66) = 6.46, p = .003, partial eta squared = .16.",
+   "direction": "mixed",
+   "limitations": "Small sample, short and simple tasks. High-arousing music also felt more effortful on the attention task.",
+   "quote": "beneficial effects of background music on executive control-related attentional abilities and word production fluidity across time",
+   "topics": [
+    "background-music-cognition"
+   ]
+  },
+  {
+   "id": "deng-2025",
+   "authors": "Deng M, Gu X, Wu F",
+   "year": 2025,
+   "title": "Effects of background music on numerical and spatial location working memory: differences between extraverts and introverts",
+   "venue": "Ergonomics",
+   "doi": "10.1080/00140139.2024.2374992",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1080/00140139.2024.2374992%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": "60 (30 extraverts, 30 introverts)",
+   "population": "Adults grouped by extraversion",
+   "read": "abstract",
+   "finding": "Background music impaired spatial-location working memory compared with silence, and more so in introverts. Numerical working memory showed no main effect and no interaction with personality.",
+   "effect": null,
+   "direction": "against",
+   "limitations": "One of two tasks showed the effect; music details and effect sizes are not in the abstract.",
+   "quote": "It revealed that a more negative effect of music in introverts as compared with extroverts.",
+   "topics": [
+    "individual-differences",
+    "background-music-cognition"
+   ]
+  },
+  {
+   "id": "soderlund-2024",
+   "authors": "Söderlund GBW, Hadjikhani N, Thorsson M, E-Said S, Claesdotter-Knutsson E, Gustafsson P, Johnels JÅ",
+   "year": 2024,
+   "title": "Sensory white noise in clinical ADHD: Who benefits from noise, and who performs worse?",
+   "venue": "Scandinavian Journal of Child and Adolescent Psychiatry and Psychology",
+   "doi": "10.2478/sjcapp-2024-0010",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.2478/sjcapp-2024-0010%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": "43",
+   "population": "Children with an ADHD diagnosis",
+   "read": "abstract",
+   "finding": "White noise had no significant effect on visuo-spatial working memory across the whole group. More inattentive children tended to benefit, while more hyperactive or impulsive children did worse.",
+   "effect": null,
+   "direction": "null-result",
+   "limitations": "Children only, one task, and the subgroup pattern comes from a small sample.",
+   "quote": "Those with relatively more inattentive traits responded positively on noise exposure whereas those with relatively more hyperactive/impulsive traits performed worse during noise exposure.",
+   "topics": [
+    "individual-differences"
+   ]
+  },
+  {
+   "id": "keeler-2025",
+   "authors": "Keeler KR, Puranik H, Wang Y, Yin J",
+   "year": 2025,
+   "title": "In sync or out of tune? The effects of workplace music misfit on employees",
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/apl0001278",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/apl0001278%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": null,
+   "population": "Employees; an online experiment plus a 3-week experience-sampling field study",
+   "read": "abstract",
+   "finding": "Tested what happens when workplace music does not match the music employees need. Misfit was linked to lower positive affect and more cognitive depletion, with knock-on effects on work behaviour. Effects were stronger in people less able to screen out stimuli.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Concerns background music imposed by an employer, mainly in services, and outcomes are psychological states and conduct rather than task output. The abstract says only that results broadly supported the theory. Abstract only.",
+   "quote": "workplace music misfit can lower employees' positive affect and increase cognitive depletion",
+   "topics": [
+    "music-software-development",
+    "individual-differences"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "slug": "background-music-cognition",
+   "summary": "Averaged over tasks, background music does not improve cognitive performance compared with silence. The largest systematic review found mostly null results, harm for memory, language and difficult tasks, and a single positive effect (cheah-2022). Two meta-analyses agree that music slightly harms reading (kampfe-2011, vasilev-2018), and vasilev-2018 locates that harm in lyrics, with instrumental music near zero. A controlled within-subject study found lo-fi hip-hop had no credible benefit or harm (souza-2023). The clearest benefits are not task scores: better emotional reactions (kampfe-2011) and fewer mind-wandering reports on an easy task, without faster responses (kiss-2021).",
+   "contradictions": "Instrumental music looks close to neutral in vasilev-2018 and souza-2023, but it impaired verbal insight problems in threadgold-2019 (n = 18). gonzalez-2019 found complex music helped a simple task while music hurt a complex one. gigliotti-2025 is positive evidence: better executive-control scores and steadier word production with music, though overall reaction time did not change. kiss-2021 found more self-reported focus with no reaction-time gain, so felt focus and measured performance can part ways.",
+   "confidence": "high",
+   "confidence_why": "Two meta-analyses, a 154-experiment review and a well-sized within-subject study agree that lyrics harm language tasks and that music gives no general performance gain; confidence that instrumental music is harmless is only moderate.",
+   "design_implications": [
+    "EVIDENCE: Use no lyrics or intelligible speech in any soundscape, above all in Reading (vasilev-2018, souza-2023, cheah-2022).",
+    "EVIDENCE: Do not claim that the audio improves performance, focus scores or creativity; most comparisons with silence are null (cheah-2022, souza-2023).",
+    "EVIDENCE: Treat music as a likely cost on difficult tasks and on reading (cheah-2022, gonzalez-2019, vasilev-2018).",
+    "INFERENCE: Make Reading, Deep Work and Debugging the least musical categories; no source tested these categories directly.",
+    "EVIDENCE: Do not assume instrumental music helps creative problem solving; it lowered insight-problem scores in one small experiment, while library noise did not (threadgold-2019).",
+    "INFERENCE: Aim for sound that does no harm and is pleasant, and judge it by comfort, mood and willingness to keep listening.",
+    "INFERENCE: Exclude voice-like timbres and chopped vocal samples as well as words; the sources tested sung lyrics and speech, not synthetic vocal textures.",
+    "INFERENCE: Reserve melodic and rhythmic interest for Creative Coding, and offer a plainer variant for its hard moments."
+   ],
+   "gaps": "No source here tested generative or endless ambient music, programming tasks, or performance across 60-120 minute sessions. Tasks were short and laboratory-based. Whether sparse instrumental sound differs from ordinary instrumental music is untested in these sources."
+  },
+  {
+   "slug": "individual-differences",
+   "summary": "Individual differences are real but poorly predicted by any single trait. White and pink noise slightly helped children and students with ADHD or elevated symptoms and slightly harmed those without (nigg-2024). That average hides variation: 43 children with ADHD showed no overall noise effect, and the more hyperactive ones did worse (soderlund-2024). On introversion, the newer systematic review found harm for introverts but not extraverts (cheah-2022), and deng-2025 agrees on one of two tasks, while an earlier narrative mini-review found as much evidence against the theory as for it (kussner-2017). Disliked music hurt reading while preferred music did not differ from silence (johansson-2012). Being used to studying with music did not protect verbal problem solving (threadgold-2019). For many people, silence remains the best or an equal choice.",
+   "contradictions": "cheah-2022 and deng-2025 point to more harm for introverts, against kussner-2017, which is older and a narrative review. soderlund-2024 found no overall noise effect in ADHD, unlike the pooled nigg-2024. lehmann-2017 found better comprehension with music at higher working memory capacity, from one between-subjects study. johansson-2012 suggests preference protects reading, but threadgold-2019 found that habit and positive mood did not protect insight problems. souza-2023 found listeners aware of harm from lyrics yet sometimes wrong in crediting lo-fi with a benefit.",
+   "confidence": "low",
+   "confidence_why": "The ADHD noise result is pooled but small and not uniform across children (soderlund-2024), and the personality, working memory and preference findings are small, conflicting or unreplicated.",
+   "design_implications": [
+    "EVIDENCE: Do not make white or pink noise a universal default; it slightly harmed people without ADHD on attention tasks (nigg-2024).",
+    "EVIDENCE: Do not claim that brown noise helps ADHD; the meta-analysis found no brown noise studies (nigg-2024).",
+    "EVIDENCE: Let users drop any soundscape they dislike at once, because non-preferred music hurt reading (johansson-2012) and mismatched workplace music was linked to depletion (keeler-2025).",
+    "INFERENCE: Offer silence as a first-class mode, with no wording that treats it as the lesser option.",
+    "INFERENCE: Do not assign soundscapes from a personality quiz; offer user controls for density and noise amount instead.",
+    "INFERENCE: Do not rely on users' sense that a soundscape helps as proof that it does (souza-2023, kiss-2021)."
+   ],
+   "gaps": "No source here tested adults with ADHD at work, or programmers grouped by trait. Musicians were not covered: two database searches returned no relevant study, so this is an open question, not a null result. Whether tolerance or preference shifts over a 60-120 minute session is unknown."
+  },
+  {
+   "slug": "music-software-development",
+   "summary": "Direct evidence on programmers and music is thin and mostly old. Lesiuk's field studies found better self-rated mood and work quality with self-chosen music (lesiuk-2005, lesiuk-2010), but had no control group and no objective performance measure. When the output of a modeling task was assessed in systems analysts, music changed mood but not quality (lesiuk-2011). lesiuk-2005 also describes an earlier experiment by the same author with 72 introductory programming students: music lowered anxiety while students located errors in code, and the groups did not differ significantly on the task, although the group with most music had the highest mean scores (original not opened). An uncontrolled classroom study of Java labs gave opposite patterns for standard and honors students (asee-programming-music-2008). The best controlled software experiments tested loud speech, not music: it impaired bug fixing but not requirements comprehension (romano-2018), with a partial replication (romano-2020). Office workers mainly report using music for mood, concentration and sealing themselves off (haake-2011).",
+   "contradictions": "lesiuk-2005 and lesiuk-2010 report better self-rated performance, while lesiuk-2011, and the 72-student experiment described in lesiuk-2005, found no significant change in task performance. In asee-programming-music-2008 the direction flips between course levels. romano-2020 found the bug-fixing harm in the first 30 minutes but not significantly over 60, with only 15 participants.",
+   "confidence": "low",
+   "confidence_why": "The positive results rest on self-report in uncontrolled designs, and the two experiments that assessed task output found no significant gain; the one group experiment on finding code errors used students and could not be opened.",
+   "design_implications": [
+    "EVIDENCE: Treat mood as the best-supported benefit for developers, and do not promise better code (lesiuk-2005, lesiuk-2010, lesiuk-2011).",
+    "EVIDENCE: Keep speech-like sound out of Debugging; loud speech noise reduced bug fixing (romano-2018, and romano-2020 for the first 30 minutes).",
+    "EVIDENCE: Let listeners pick the soundscape that fits their need; mismatched workplace music was linked to lower mood and more depletion (keeler-2025).",
+    "INFERENCE: Covering nearby office speech is a plausible real benefit, since speech is what harmed bug fixing and workers use music to seal themselves off; these sources did not test masking.",
+    "INFERENCE: Discourage loud playback in the interface; the harmful noise was loud, though level was not varied.",
+    "INFERENCE: Run our own blinded comparison with silence, using objective programming outcomes, before making any productivity claim."
+   ],
+   "gaps": "The only group experiment found on music during a debugging-like task used 72 introductory students (described in lesiuk-2005, not opened). Nothing comparable was found with professionals, or on code comprehension. No source tested generative audio with developers or tracked performance over 60-120 minutes. The romano experiments ran for 30 or 60 minutes with speech noise only."
+  }
+ ]
+}

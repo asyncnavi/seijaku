@@ -1,0 +1,644 @@
+{
+ "sources": [
+  {
+   "id": "mehta-2012",
+   "authors": "Mehta Ravi, Zhu Rui (Juliet), Cheema Amar",
+   "year": 2012,
+   "title": "Is Noise Always Bad? Exploring the Effects of Ambient Noise on Creative Cognition",
+   "venue": "Journal of Consumer Research",
+   "doi": "10.1086/665048",
+   "url": "https://ideas.repec.org/a/oup/jconrs/doi10.1086-665048.html",
+   "design": "experiment",
+   "n": "five experiments (participant numbers not in abstract)",
+   "population": "Not stated in the abstract",
+   "read": "abstract",
+   "finding": "Five experiments compared low (50 dB), moderate (70 dB) and high (85 dB) ambient noise. Moderate noise improved creative task performance relative to low noise, and high noise hurt it. The authors attribute the gain to processing difficulty that promotes abstract thinking.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Only the abstract was readable. A 2015 Western University thesis reportedly set out to replicate and extend this work and found some benefit of noise, but we could not open it. No other direct adult replication was found. The claimed mechanism (difficulty) would be a cost for analytical work.",
+   "quote": "Results from five experiments demonstrate that a moderate (70 dB) versus low (50 dB) level of ambient noise enhances performance on creative tasks",
+   "topics": [
+    "divergent-thinking"
+   ]
+  },
+  {
+   "id": "massonnie-2019",
+   "authors": "Massonnié Jessica, Rogers Cathy Jane, Mareschal Denis, Kirkham Natasha Z.",
+   "year": 2019,
+   "title": "Is Classroom Noise Always Bad for Children? The Contribution of Age and Selective Attention to Creative Performance in Noise",
+   "venue": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2019.00381",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2019.00381/pdf",
+   "design": "experiment",
+   "n": "44",
+   "population": "Elementary school children aged 5 to 11",
+   "read": "full-text",
+   "finding": "Children did two idea-generation tasks in silence and in 64 dB multi-talker classroom noise, a test of whether the adult moderate-noise benefit extends to children. Noise never improved creativity. Younger children with low selective attention gave fewer and less original ideas in noise.",
+   "effect": "Alternative Uses fluency, main effect of noise: F(1, 38) = 0.21, p = 0.651, partial eta squared = 0.005, null 12.66 times more likely; originality F(1, 38) = 0.94, p = 0.338, BF01 = 4.48",
+   "direction": "null-result",
+   "limitations": "Children, not adults, and speech babble, not steady noise, so it is a conceptual extension and not a direct replication of Mehta et al.",
+   "quote": "there were no conditions in which classroom noise promoted children's creativity whilst some negative effects of noise were observed",
+   "topics": [
+    "divergent-thinking"
+   ]
+  },
+  {
+   "id": "awada-2022",
+   "authors": "Awada Mohamad, Becerik-Gerber Burcin, Lucas Gale, Roll Shawn",
+   "year": 2022,
+   "title": "Cognitive performance, creativity and stress levels of neurotypical young adults under different white noise levels",
+   "venue": "Scientific Reports",
+   "doi": "10.1038/s41598-022-18862-w",
+   "url": "https://par.nsf.gov/servlets/purl/10405165",
+   "design": "experiment",
+   "n": "40",
+   "population": "Graduate students at one university, neurotypical, normal hearing",
+   "read": "full-text",
+   "finding": "White noise at 45 dB and 65 dB over headphones was compared with office ambient sound (average 42.3 dB). Remote associate scores were higher with 45 dB white noise than with ambient sound. The 65 dB condition did not differ from either of the others on creativity (M = 54.28%); it improved working memory but raised stress.",
+   "effect": "Remote associate test: F(2, 114) = 3.89, p = 0.02, d = 0.51, 95% CI [0.00, 0.16]; 45 dB M = 65.13% vs ambient M = 50.77%",
+   "direction": "mixed",
+   "limitations": "Small student sample, short tests, and the ambient condition was done without headphones, so headphone wearing is confounded with noise. It did not test 70 dB, and 45 dB did not differ from 65 dB, so it neither confirms nor refutes Mehta et al.",
+   "quote": "the 65 dB white noise condition led to improved working memory but higher stress levels",
+   "topics": [
+    "divergent-thinking"
+   ]
+  },
+  {
+   "id": "threadgold-2019",
+   "authors": "Threadgold Emma, Marsh John E., McLatchie Neil, Ball Linden J.",
+   "year": 2019,
+   "title": "Background music stints creativity: Evidence from compound remote associate tasks",
+   "venue": "Applied Cognitive Psychology",
+   "doi": "10.1002/acp.3532",
+   "url": "https://clok.uclan.ac.uk/25989/8/25989%20Threadgold_et_al-2019-Applied_Cognitive_Psychology.pdf",
+   "design": "experiment",
+   "n": "30, 18 and 36 (three experiments)",
+   "population": "Adults at the University of Central Lancashire",
+   "read": "full-text",
+   "finding": "Verbal insight-type problems were solved in quiet or with music. Music with foreign lyrics, instrumental music and music with familiar lyrics all lowered solution rates. Library noise did not differ from quiet. Being a habitual music-while-studying person gave no protection.",
+   "effect": "Exp 1: F(1, 29) = 9.91, p = 0.004, partial eta squared = 0.25; Exp 2 (instrumental): F(1, 17) = 8.60, p = 0.009, partial eta squared = 0.34; Exp 3: F(2, 68) = 7.08, p = 0.002, quiet vs library noise p = 0.70",
+   "direction": "against",
+   "limitations": "Small samples, one 30-second music segment in Experiments 1 and 2, and a verbal convergent task only. Says nothing about open-ended idea generation.",
+   "quote": "background music impaired CRAT performance regardless of whether the music induced a positive mood or whether participants typically studied in the presence of music",
+   "topics": [
+    "divergent-thinking"
+   ]
+  },
+  {
+   "id": "marsh-2021",
+   "authors": "Marsh John E., Threadgold Emma, Barker Melissa E., Litchfield Damien, Degno Federica, Ball Linden J.",
+   "year": 2021,
+   "title": "The susceptibility of compound remote associate problems to disruption by irrelevant sound: a Window onto the component processes underpinning creative cognition?",
+   "venue": "Journal of Cognitive Psychology",
+   "doi": "10.1080/20445911.2021.1900201",
+   "url": "https://api.openalex.org/works/W3135972826",
+   "design": "experiment",
+   "n": null,
+   "population": "Not stated in the abstract",
+   "read": "abstract",
+   "finding": "Three experiments played irrelevant sound during remote associate problems. Changing letters and changing tones impaired performance relative to quiet. A repeated letter or repeated tone caused no disruption. Meaningful speech disrupted more than meaningless speech.",
+   "effect": null,
+   "direction": "against",
+   "limitations": "Abstract only, so sample sizes and effect sizes were not available. Tone sequences are far simpler than an ambient soundscape.",
+   "quote": "In both experiments a non-changing sound (a repeated letter or a repeated tone) produced no disruption relative to quiet.",
+   "topics": [
+    "divergent-thinking"
+   ]
+  },
+  {
+   "id": "ritter-2017",
+   "authors": "Ritter Simone M., Ferguson Sam",
+   "year": 2017,
+   "title": "Happy creativity: Listening to happy music facilitates divergent thinking",
+   "venue": "PLOS ONE",
+   "doi": "10.1371/journal.pone.0182210",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5587106/fullTextXML",
+   "design": "experiment",
+   "n": "155",
+   "population": "Students at Radboud University (121 female, mean age 22.30)",
+   "read": "full-text",
+   "finding": "Four classical excerpts varying in valence and arousal were compared with silence. Positive, high-arousal music gave higher overall divergent thinking than silence in the planned comparison. Differences across all five conditions did not survive Bonferroni correction, and no music affected convergent thinking.",
+   "effect": "Happy vs silence: t(57) = 2.110, p = .039, d = .550; five-condition ANOVA on ODT p = .039, not significant at corrected alpha .0083; RAT F(4, 150) = 0.36, p = .839",
+   "direction": "mixed",
+   "limitations": "One Vivaldi excerpt stands for \"happy music\", tasks lasted 3 minutes, and the key p value is close to .05. The score sums correlated indices driven by the number of ideas. No direct replication was found.",
+   "quote": "Creativity was higher for participants who listened to 'happy music' [...] No effect of music was found for convergent creativity.",
+   "topics": [
+    "divergent-thinking"
+   ]
+  },
+  {
+   "id": "xia-2023",
+   "authors": "Xia Tiansheng, Sun Yongqing, An Yi, Li Linli",
+   "year": 2023,
+   "title": "The influence of music environment on conceptual design creativity",
+   "venue": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2023.1052257",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9946974/fullTextXML",
+   "design": "experiment",
+   "n": "57 (19 per group)",
+   "population": "Design major students",
+   "read": "full-text",
+   "finding": "Students did a product design task with no music, instrumental music or music with intelligible words. Music did not change fluency or flexibility in idea generation. Rated novelty and overall design creativity were higher in both music groups.",
+   "effect": "Fluency F(2, 54) = 0.74, p = 0.481; novelty F = 7.36, p = 0.001; overall design creativity F = 6.57, p = 0.003",
+   "direction": "mixed",
+   "limitations": "Only 19 people per group, all design students, and mood and arousal were not measured.",
+   "quote": "neither music environment had a significant influence on divergent thinking in idea generation nor convergent thinking in idea evaluation",
+   "topics": [
+    "divergent-thinking"
+   ]
+  },
+  {
+   "id": "mossbridge-2016",
+   "authors": "Mossbridge Julia A.",
+   "year": 2016,
+   "title": "The Influence of Streamlined Music on Cognition and Mood",
+   "venue": "arXiv",
+   "doi": null,
+   "url": "https://arxiv.org/pdf/1610.04255v1",
+   "design": "preprint",
+   "n": "157 completed both music sessions; 142 analysed for creative thinking",
+   "population": "Self-selected online volunteers offered free access to a focus-music service",
+   "read": "full-text",
+   "finding": "A commercial \"streamlined\" focus music was compared with participants' own plain music. Quality of alternative uses was higher and perceived focus improved with streamlined music. Visual attention, verbal memory and logical thinking did not change.",
+   "effect": "Alternative uses number: t[141]=1.78, p<0.078; quality: t[141]=3.17, p<0.002",
+   "direction": "mixed",
+   "limitations": "Not peer reviewed in this form, no silence condition, heavy dropout from 909 to 157, and the author was Science Director of the company selling the music. It also reports a \"precognition\" effect, which is a warning about its false-positive control.",
+   "quote": "this same form of streamlined music did not significantly influence measures assessing visual attention, verbal memory, logical thinking",
+   "topics": [
+    "divergent-thinking",
+    "procedural-music"
+   ]
+  },
+  {
+   "id": "gold-2019",
+   "authors": "Gold Benjamin P., Pearce Marcus T., Mas-Herrero Ernest, Dagher Alain, Zatorre Robert J.",
+   "year": 2019,
+   "title": "Predictability and Uncertainty in the Pleasure of Music: A Reward for Learning?",
+   "venue": "The Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.0428-19.2019",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1523/JNEUROSCI.0428-19.2019%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": "43 (Study 1) and 27 (Study 2)",
+   "population": "Adult listeners",
+   "read": "abstract",
+   "finding": "A computational model of expectation measured predictability and uncertainty of musical excerpts. Liking peaked at intermediate levels in both studies. Listeners preferred more predictable events when the context was more uncertain. Repeating stimuli lowered liking without removing the preference for intermediate complexity.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Attentive rating of excerpts, not background listening. Full text was blocked, so statistics are not reported here.",
+   "quote": "Repeating stimuli decreased liking ratings but did not disrupt the preference for intermediate complexity.",
+   "topics": [
+    "novelty-preference"
+   ]
+  },
+  {
+   "id": "cheung-2019",
+   "authors": "Cheung Vincent K.M., Harrison Peter M.C., Meyer Lars, Pearce Marcus T., Haynes John-Dylan, Koelsch Stefan",
+   "year": 2019,
+   "title": "Uncertainty and Surprise Jointly Predict Musical Pleasure and Amygdala, Hippocampus, and Auditory Cortex Activity",
+   "venue": "Current Biology",
+   "doi": "10.1016/j.cub.2019.09.067",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/j.cub.2019.09.067%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": null,
+   "population": "Not stated in the abstract",
+   "read": "abstract",
+   "finding": "Uncertainty and surprise were modelled for 80,000 chords from US Billboard pop songs. Chords were rated pleasant when they were surprising in a predictable context, or when they were expected in an uncertain context.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Attentive listening to pop harmony, with pleasure as the outcome. It gives no evidence about effects on concurrent work.",
+   "quote": "chords elicited high pleasure ratings when they deviated substantially from what the listener had expected (low uncertainty, high surprise) or, conversely, when they conformed to expectations in an uninformative context",
+   "topics": [
+    "novelty-preference"
+   ]
+  },
+  {
+   "id": "chmiel-2017",
+   "authors": "Chmiel Anthony, Schubert Emery",
+   "year": 2017,
+   "title": "Back to the inverted-U for music preference: A review of the literature",
+   "venue": "Psychology of Music",
+   "doi": "10.1177/0305735617697507",
+   "url": "https://api.crossref.org/works/10.1177/0305735617697507",
+   "design": "review",
+   "n": "57 studies",
+   "population": "Studies of music preference over 115 years",
+   "read": "abstract",
+   "finding": "The review sorted 57 studies by whether preference followed an inverted U over familiarity, complexity and similar variables. Fifty were judged compatible with a full or partial inverted U, five mixed and two incompatible.",
+   "effect": "50 of 57 studies (87.7%) compatible; five mixed (8.8%); two incompatible (3.5%)",
+   "direction": "supports",
+   "limitations": "\"Compatible\" includes studies showing only one segment of the curve, which is a lenient test. It is a vote count, not a pooled effect.",
+   "quote": "Fifty of the 57 studies (87.7%) were categorized as compatible with an overarching (segmented) inverted-U model",
+   "topics": [
+    "novelty-preference"
+   ]
+  },
+  {
+   "id": "madison-2017",
+   "authors": "Madison Guy, Schiölde Gunilla",
+   "year": 2017,
+   "title": "Repeated Listening Increases the Liking for Music Regardless of Its Complexity: Implications for the Appreciation and Aesthetics of Music",
+   "venue": "Frontiers in Neuroscience",
+   "doi": "10.3389/fnins.2017.00147",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5374342/fullTextXML",
+   "design": "experiment",
+   "n": "15",
+   "population": "Adults aged 28 to 70 with an interest in music",
+   "read": "full-text",
+   "finding": "Forty unfamiliar music examples at four complexity levels were heard 28 times each over about four weeks, mostly alongside everyday activity. Liking rose with repetition at every complexity level with no downturn. Complexity itself had no main effect on liking.",
+   "effect": "Presentations F(3, 42) = 12.35, p < 0.00001, omega squared = 0.197; Complexity F(3, 42) = 0.81, p = 0.494; interaction F(9, 126) = 1.33, p = 0.225",
+   "direction": "against",
+   "limitations": "Only 15 participants, a convenience sample, with music drawn from the authors' own collections. Exposure was about once a day, not many repeats within one session.",
+   "quote": "both the simplest and the most complex MEs were liked more as a function of listening time, without any indication of a U-shaped relation",
+   "topics": [
+    "novelty-preference"
+   ]
+  },
+  {
+   "id": "szpunar-2004",
+   "authors": "Szpunar Karl K., Schellenberg E. Glenn, Pliner Patricia",
+   "year": 2004,
+   "title": "Liking and Memory for Musical Stimuli as a Function of Exposure.",
+   "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+   "doi": "10.1037/0278-7393.30.2.370",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/0278-7393.30.2.370%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": null,
+   "population": "Not stated in the abstract",
+   "read": "abstract",
+   "finding": "Three experiments varied number of exposures and whether listening was focused or incidental. After incidental listening, more exposure meant more liking. After focused listening, liking for the most realistic music rose and then fell.",
+   "effect": null,
+   "direction": "mixed",
+   "limitations": "Abstract only. Exposures were counts of short stimuli in a laboratory, not hours of continuous background sound.",
+   "quote": "After incidental listening, liking ratings were higher for music heard more often in the exposure phase",
+   "topics": [
+    "novelty-preference"
+   ]
+  },
+  {
+   "id": "montoya-2017",
+   "authors": "Montoya R. Matthew, Horton Robert S., Vevea Jack L., Citkowicz Martyna, Lauber Elissa A.",
+   "year": 2017,
+   "title": "A re-examination of the mere exposure effect: The influence of repeated exposure on recognition, familiarity, and liking.",
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/bul0000085",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/bul0000085%22&format=json&resultType=core",
+   "design": "meta-analysis",
+   "n": "268 curve estimates from 81 articles",
+   "population": "Mixed experimental samples",
+   "read": "abstract",
+   "finding": "The meta-analysis fitted curves of liking against repeated exposure. Overall the curve was an inverted U, rising then falling. That shape held for visual stimuli but not for auditory stimuli.",
+   "effect": null,
+   "direction": "mixed",
+   "limitations": "The abstract does not say what shape auditory stimuli followed or how many auditory studies there were.",
+   "quote": "such curves were associated with (a) all visual, but not auditory stimuli",
+   "topics": [
+    "novelty-preference"
+   ]
+  },
+  {
+   "id": "witek-2014",
+   "authors": "Witek Maria A. G., Clarke Eric F., Wallentin Mikkel, Kringelbach Morten L., Vuust Peter",
+   "year": 2014,
+   "title": "Syncopation, Body-Movement and Pleasure in Groove Music",
+   "venue": "PLoS ONE",
+   "doi": "10.1371/journal.pone.0094446",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1371/journal.pone.0094446%22&format=json&resultType=core",
+   "design": "observational",
+   "n": null,
+   "population": "Web survey respondents",
+   "read": "abstract",
+   "finding": "Listeners rated funk drum breaks that varied in syncopation. Medium syncopation gave the most pleasure and the most desire to move. Audio entropy was a poor predictor of either.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Self-selected web sample rating short drum breaks. The urge to move is a benefit for energy but could be a distraction during coding, which was not tested.",
+   "quote": "medium degrees of syncopation elicited the most desire to move and the most pleasure, particularly for participants who enjoy dancing to music",
+   "topics": [
+    "novelty-preference"
+   ]
+  },
+  {
+   "id": "keeler-2025",
+   "authors": "Keeler Kathleen R., Puranik Harshad, Wang Yue, Yin Jingfeng",
+   "year": 2025,
+   "title": "In sync or out of tune? The effects of workplace music misfit on employees.",
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/apl0001278",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/apl0001278%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": "166 (online experiment) and 68 (three-week field study), per the university news release",
+   "population": "Full-time workers; health care, retail and dining hall staff",
+   "read": "abstract",
+   "finding": "An online experiment and a three-week experience sampling study measured the gap between the music workers needed and the music they heard. The abstract reports that results broadly supported a model where misfit lowers positive affect and raises cognitive depletion, more so for people who screen out stimuli poorly.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Abstract plus the Ohio State news release only. The outcomes are self-reported, the music was chosen by employers, and repetition as such was not tested.",
+   "quote": "workplace music misfit can lower employees' positive affect and increase cognitive depletion",
+   "topics": [
+    "novelty-preference",
+    "procedural-music"
+   ]
+  },
+  {
+   "id": "yin-2023",
+   "authors": "Yin Zongyu, Reuben Federico, Stepney Susan, Collins Tom",
+   "year": 2023,
+   "title": "Deep learning’s shallow gains: a comparative evaluation of algorithms for automatic music generation",
+   "venue": "Machine Learning",
+   "doi": "10.1007/s10994-023-06309-w",
+   "url": "https://api.crossref.org/works/10.1007/s10994-023-06309-w",
+   "design": "experiment",
+   "n": "50",
+   "population": "Listeners with relatively high musical knowledge",
+   "read": "abstract",
+   "finding": "Listeners rated 30-second excerpts from several generation systems and from human composers on six musical dimensions. The best deep learning system was equivalent to a Markov-based system. All algorithms remained clearly below human-composed music.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Classical quartets and piano improvisation in short excerpts under attentive listening. Ambient or background use was not tested.",
+   "quote": "the strongest deep learning method, a reimplemented version of Music Transformer, has equivalent performance to a non-deep learning method, MAIA Markov",
+   "topics": [
+    "procedural-music"
+   ]
+  },
+  {
+   "id": "lerch-2025",
+   "authors": "Lerch Alexander, Arthur Claire, Bryan-Kinns Nick, Ford Corey, Sun Qianyi, Vinay Ashvala",
+   "year": 2025,
+   "title": "Survey on the Evaluation of Generative Models in Music",
+   "venue": "arXiv",
+   "doi": null,
+   "url": "https://arxiv.org/pdf/2506.05104v4",
+   "design": "review",
+   "n": null,
+   "population": "Literature on generative music systems",
+   "read": "full-text",
+   "finding": "The survey reviews how generative music output and use are evaluated, by listening tests, metrics and human-computer interaction studies. It concludes that methods are so inconsistent that results from different studies cannot be compared.",
+   "effect": null,
+   "direction": "background",
+   "limitations": "A preprint, narrative in style, and centred on neural models. We read the introduction and searched the rest instead of reading it line by line.",
+   "quote": "Inter-study inconsistencies in evaluation make the comparison of research results essentially impossible.",
+   "topics": [
+    "procedural-music"
+   ]
+  },
+  {
+   "id": "plut-2019",
+   "authors": "Plut Cale, Pasquier Philippe",
+   "year": 2019,
+   "title": "Music Matters: An empirical study on the effects of adaptive music on experienced and perceived player affect",
+   "venue": "2019 IEEE Conference on Games (CoG)",
+   "doi": "10.1109/CIG.2019.8847951",
+   "url": "https://www.metacreation.net/s/MusicMatters.pdf",
+   "design": "experiment",
+   "n": "30",
+   "population": "Game players aged 17 to 54, mostly remote",
+   "read": "full-text",
+   "finding": "Players tried a game with no music, linear music and tension-adaptive music. Adaptive music raised reported tension relative to static music and was judged to add more to the experience. Tension was higher with adaptive than with static music even when the music moved opposite to the game. The pairwise tests list no significant difference between static music and none.",
+   "effect": "Soundtrack experience F(3, 87) = 11.227, p<.001, partial eta squared = .279; tension F(3, 87) = 3.662, p=.015, partial eta squared = .112",
+   "direction": "mixed",
+   "limitations": "Each scenario lasted about 90 seconds, so it says nothing about long sessions. Individual tests are borderline (p = .036 and .048) and the outcome is self-report.",
+   "quote": "The player's experienced tension is reduced with the introduction of static music, and increases with the introduction of adaptive music",
+   "topics": [
+    "procedural-music"
+   ]
+  },
+  {
+   "id": "valimaki-2012",
+   "authors": "Välimäki Vesa, Pekonen Jussi, Nam Juhan",
+   "year": 2012,
+   "title": "Perceptually informed synthesis of bandlimited classical waveforms using integrated polynomial interpolation",
+   "venue": "The Journal of the Acoustical Society of America",
+   "doi": "10.1121/1.3651227",
+   "url": "https://mac.kaist.ac.kr/pubs/ValimakiPeknenNam-jasa2012.pdf",
+   "design": "theory",
+   "n": null,
+   "population": "Not applicable (algorithm evaluated with a perceptual model)",
+   "read": "full-text",
+   "finding": "The paper derives PolyBLEP corrections that are added to samples near each waveform discontinuity to suppress aliasing. The simplest two-sample version keeps a sawtooth perceptually alias-free up to a 2135 Hz fundamental at 44.1 kHz. The four-sample B-spline version reaches 7845 Hz.",
+   "effect": "Highest perceptually aliasing-free sawtooth fundamental at 44.1 kHz: PolyBLEP N=2 2135 Hz; Lagrange N=4 5134 Hz; B-spline N=4 7845 Hz",
+   "direction": "background",
+   "limitations": "The limits come from a computed masking criterion for static sawtooth tones, not from listening tests with modulated sources.",
+   "quote": "the proposed technique yields the best tradeoff between computational cost and sound quality",
+   "topics": [
+    "dsp-techniques"
+   ]
+  },
+  {
+   "id": "whittle-1999",
+   "authors": "Whittle Robin (ed.), Kellet Paul, Bristow-Johnson Robert, Herriman Allan",
+   "year": 1999,
+   "title": "DSP Generation of Pink Noise",
+   "venue": "firstpr.com.au",
+   "doi": null,
+   "url": "https://www.firstpr.com.au/dsp/pink-noise/",
+   "design": "theory",
+   "n": null,
+   "population": "Not applicable",
+   "read": "full-text",
+   "finding": "The page collects methods for making pink noise, including filters fed with white noise and the Voss-McCartney method. Paul Kellet's refined filter is a parallel sum of first-order filters with a stated accuracy of +/-0.05 dB above 9.2 Hz at 44.1 kHz. A cheaper version is stated as +/-0.5 dB.",
+   "effect": "Refined filter +/-0.05dB above 9.2Hz (44100Hz sampling rate); economy filter +/-0.5dB",
+   "direction": "background",
+   "limitations": "A practitioner page, not peer reviewed. The coefficients are specific to 44.1 kHz and need recalculating for 48 kHz.",
+   "quote": "It is accurate to within +/-0.05dB above 9.2Hz (44100Hz sampling rate).",
+   "topics": [
+    "dsp-techniques"
+   ]
+  },
+  {
+   "id": "toy-2021",
+   "authors": "Toy Raymond (ed.), Bristow-Johnson Robert",
+   "year": 2021,
+   "title": "Audio EQ Cookbook",
+   "venue": "W3C Working Group Note",
+   "doi": null,
+   "url": "https://www.w3.org/TR/audio-eq-cookbook/",
+   "design": "standard",
+   "n": null,
+   "population": "Not applicable",
+   "read": "full-text",
+   "finding": "The note gives biquad coefficient formulas for low-pass, high-pass, band-pass, notch, peaking and shelving filters. They come from analog prototypes through the bilinear transform with frequency prewarping.",
+   "effect": null,
+   "direction": "background",
+   "limitations": "A Working Group Note, not a W3C Recommendation. It gives static designs and does not cover stability or noise when coefficients are modulated.",
+   "quote": "All filter transfer functions were derived from analog prototypes [...] and had been digitized using the Bilinear Transform (BLT).",
+   "topics": [
+    "dsp-techniques"
+   ]
+  },
+  {
+   "id": "lazzarini-2022",
+   "authors": "Lazzarini Victor, Timoney Joseph",
+   "year": 2022,
+   "title": "Improving the Chamberlin Digital State Variable Filter",
+   "venue": "Journal of the Audio Engineering Society",
+   "doi": "10.17743/jaes.2022.0001",
+   "url": "https://export.arxiv.org/abs/2111.05592",
+   "design": "theory",
+   "n": null,
+   "population": "Not applicable",
+   "read": "abstract",
+   "finding": "The paper analyses the classic Chamberlin state variable filter, which gives high-pass, band-pass and low-pass outputs together. It derives an improved set of filter equations and shows that a time-domain reorganisation gives a similar result.",
+   "effect": null,
+   "direction": "background",
+   "limitations": "Abstract only, and it does not state how the filter behaves under fast modulation.",
+   "quote": "While this has proven to be a straightforward and successful digital filter design, it suffers from some issues, which have already been identified in the literature.",
+   "topics": [
+    "dsp-techniques"
+   ]
+  },
+  {
+   "id": "smith-2010",
+   "authors": "Smith Julius O.",
+   "year": 2010,
+   "title": "Physical Audio Signal Processing: Choice of Lossless Feedback Matrix; History of FDNs for Artificial Reverberation; Modal Expansion",
+   "venue": "W3K Publishing (online edition, CCRMA Stanford)",
+   "doi": null,
+   "url": "https://ccrma.stanford.edu/~jos/pasp/Choice_Lossless_Feedback_Matrix.html",
+   "design": "book",
+   "n": null,
+   "population": "Not applicable",
+   "read": "full-text",
+   "finding": "These sections describe feedback delay network reverbs. The method is to first make a lossless network that sounds like smooth noise, using a Hadamard or Householder matrix and good delay lengths, then add damping for the decay time in each band. The book credits Gerzon, Stautner and Puckette, and Jot. It also describes modal synthesis as a parallel bank of filters, each at most second-order, driven by an excitation.",
+   "effect": null,
+   "direction": "background",
+   "limitations": "A textbook with no listening data in the sections read. Only these three sections were read.",
+   "quote": "an ``ideal'' late reverberation impulse response should resemble exponentially decaying noise",
+   "topics": [
+    "dsp-techniques"
+   ]
+  },
+  {
+   "id": "mcdermott-2011",
+   "authors": "McDermott Josh H., Simoncelli Eero P.",
+   "year": 2011,
+   "title": "Sound Texture Perception via Statistics of the Auditory Periphery: Evidence from Sound Synthesis",
+   "venue": "Neuron",
+   "doi": "10.1016/j.neuron.2011.06.032",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/j.neuron.2011.06.032%22&format=json&resultType=core",
+   "design": "experiment",
+   "n": null,
+   "population": "Human listeners (number not in abstract)",
+   "read": "abstract",
+   "finding": "Textures such as rain were resynthesised to match measured auditory statistics. Matching only the spectrum and sparsity of each frequency channel usually sounded unconvincing. Adding correlations between channels made textures natural and identifiable. The authors' example page says water is the exception, because independent bandpass events are enough for it.",
+   "effect": null,
+   "direction": "supports",
+   "limitations": "Abstract plus the authors' example page (mcdermottlab.mit.edu/texture_examples/index.html). The method is offline analysis and resynthesis, not a real-time generator, and it did not test comfort or work performance.",
+   "quote": "combining them with correlations between channels produced identifiable and natural-sounding textures",
+   "topics": [
+    "dsp-techniques"
+   ]
+  },
+  {
+   "id": "moffat-2018",
+   "authors": "Moffat David, Reiss Joshua D.",
+   "year": 2018,
+   "title": "Perceptual Evaluation of Synthesized Sound Effects",
+   "venue": "ACM Transactions on Applied Perception",
+   "doi": "10.1145/3165287",
+   "url": "https://api.crossref.org/works/10.1145/3165287",
+   "design": "experiment",
+   "n": "66 samples in eight sound classes (listener number not in abstract)",
+   "population": "Human listeners",
+   "read": "abstract",
+   "finding": "Five synthesis techniques were compared with recordings for realism. Only additive synthesis was not significantly different from recordings in every sound class. The best method depended on the class of sound.",
+   "effect": null,
+   "direction": "mixed",
+   "limitations": "Abstract only, so results for wind, rain or water individually were not available. Realism was judged, not long-term comfort.",
+   "quote": "sound synthesis can be considered as realistic as a recorded sample",
+   "topics": [
+    "dsp-techniques"
+   ]
+  },
+  {
+   "id": "giannoulis-2012",
+   "authors": "Giannoulis Dimitrios, Massberg Michael, Reiss Joshua D.",
+   "year": 2012,
+   "title": "Digital Dynamic Range Compressor Design—A Tutorial and Analysis",
+   "venue": "Journal of the Audio Engineering Society",
+   "doi": null,
+   "url": "https://api.openalex.org/works/W2104387568",
+   "design": "theory",
+   "n": null,
+   "population": "Not applicable",
+   "read": "abstract",
+   "finding": "The tutorial compares compressor designs: RMS against peak detection, feedforward against feedback, and linear against log-domain level detection. It gives metrics for judging quality and recommendations for high-performance designs. It is the reference for gain computer and smoothing choices in a limiter.",
+   "effect": null,
+   "direction": "background",
+   "limitations": "Abstract only; the publisher page refused access. It covers compressors in general, and the abstract does not mention look-ahead or true-peak limiting.",
+   "quote": "Several design techniques are analyzed and compared, including RMS and peak–based approaches, feedforward and feedback designs, and linear and log domain level detection.",
+   "topics": [
+    "dsp-techniques"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "slug": "divergent-thinking",
+   "summary": "The evidence does not show that background audio reliably makes people more creative. For verbal insight problems the more consistent result is harm: vocal and instrumental music both lowered solution rates in three experiments (threadgold-2019), and so did simple changing tones (marsh-2021). Sound that did not change was harmless, and library noise matched quiet. For open idea generation, one study found a benefit of positive, high-arousal music over silence, but the wider comparison did not survive correction (ritter-2017), and a design-task study found no change in fluency or flexibility, though rated novelty rose (xia-2023). The claim that 70 dB noise boosts creativity rests on one 2012 paper; we could not verify any direct adult replication, successful or failed. One 2015 thesis reportedly attempted it with partly positive results, but we could not open it.",
+   "contradictions": "mehta-2012 favours 70 dB over 50 dB; awada-2022 found a remote associate benefit over ambient sound only for 45 dB white noise, but 45 and 65 dB did not differ and 70 dB was not tested; massonnie-2019 found no benefit at 64 dB in children, with Bayesian support for the null on alternative uses. ritter-2017 (benefit on idea generation) and threadgold-2019 (harm on verbal insight) measure different tasks and can both be true. ritter-2017 found no effect of music on remote associates, while threadgold-2019 found harm on a similar task. mossbridge-2016 reports a creativity gain but has a commercial conflict of interest and no silence control.",
+   "confidence": "low",
+   "confidence_why": "The positive findings are single small studies without direct replication, although harm to verbal insight problems is supported by two papers from one research group.",
+   "design_implications": [
+    "EVIDENCE: Do not claim that Creative Coding soundscapes increase creativity. The strongest honest claim is that upbeat positive music may help idea generation and may hurt verbal problem solving.",
+    "EVIDENCE: Changing tones hurt verbal insight problems while repeated tones did not. Prefer steady sound over melodic change for problem solving.",
+    "EVIDENCE: Removing lyrics is not enough to make music harmless; instrumental music also impaired verbal insight problems.",
+    "EVIDENCE: A habit of working with music did not protect performance, so user preference should not be presented as proof of benefit.",
+    "INFERENCE: Make Creative Coding the only category with clear melody, pulse and bright positive mood, and suggest switching to a steadier soundscape or silence when the user hits a hard problem.",
+    "INFERENCE: Do not set a loudness target based on the 70 dB claim. A browser cannot know playback level, and the claim has no published replication that we could verify. Let users set low volume and offer silence as a first-class option."
+   ],
+   "gaps": "Nobody has tested programmers, code-based creative work or generative audio. Tasks lasted minutes, not 60-120 minutes. No creativity-specific meta-analysis was found, and no direct adult replication of the 70 dB result could be verified (one thesis could not be opened)."
+  },
+  {
+   "slug": "novelty-preference",
+   "summary": "When people listen attentively, liking usually peaks at a middle level of complexity. A review judged 50 of 57 studies compatible with this, and two model-based studies found it with measured predictability. Predictability and uncertainty interact: surprise is liked in a clear context, and confirmation is liked in an unclear one. For repetition, attention matters. Incidental listening gave rising liking with exposure, focused listening gave a rise then a fall, and four weeks of daily everyday listening gave a steady rise. All of this concerns pleasure, not work performance.",
+   "contradictions": "madison-2017 found no complexity effect and no U-shape, against chmiel-2017 and gold-2019. montoya-2017 found the inverted-U of exposure for visual but not auditory stimuli. gold-2019 found liking fell with repeated presentation, while madison-2017 found it rose with exposures spread over weeks; szpunar-2004 suggests that focused versus incidental listening explains part of the difference.",
+   "confidence": "moderate",
+   "confidence_why": "The middle-complexity preference has been found many times under attentive listening, but the review used a lenient criterion and background listening during work is barely tested.",
+   "design_implications": [
+    "EVIDENCE: Pair surprise with a stable context. If harmony is predictable an occasional unexpected chord is pleasant; if the texture is already uncertain, resolve to expected events.",
+    "EVIDENCE: For groove, use medium syncopation, not high and not none, if pleasure and energy are the goal.",
+    "EVIDENCE: Repetition in background listening does not have to breed dislike; familiarity raised liking. A stable, recognisable identity per soundscape is supported.",
+    "EVIDENCE: Mismatch between needed and heard music is linked to lower mood and more mental depletion, so users need an easy way to change or stop the sound.",
+    "INFERENCE: Do not chase endless novelty. Keep key, timbre palette and form fixed and vary details within tight bounds, with more variation only in Creative Coding.",
+    "INFERENCE: The complexity that is liked most in attentive listening is probably too much for deep work, reading or debugging, because pleasure studies did not measure task cost.",
+    "INFERENCE: Avoid short exact loops with a recognisable seam, since noticing the loop turns incidental listening into focused listening."
+   ],
+   "gaps": "No study measured liking or satiation across a continuous 60-120 minute work session, compared looped with generated background audio, or used programmers. How complexity preference shifts when attention is on code is unknown."
+  },
+  {
+   "slug": "procedural-music",
+   "summary": "Generative music has many methods but weak evidence of listener benefit. In a listening study, a Markov-based system matched the strongest deep learning system, though both stayed below human-composed music. A recent survey says evaluation is so inconsistent that studies cannot be compared. Adaptive game music was valued more than linear music, but it raised tension relative to static music, in scenarios of about 90 seconds. We found no controlled study showing that generated music reduces listener fatigue compared with loops, and no peer-reviewed evaluation of an ambient generative system for work.",
+   "contradictions": "plut-2019 shows that listeners value adaptive music, but the same music raised tension relative to static music, which conflicts with a calm-focus goal. mossbridge-2016 reports better perceived focus with engineered music but no change in attention, memory or logic. yin-2023 supports simple models against neural ones yet shows a remaining gap to human composition.",
+   "confidence": "low",
+   "confidence_why": "Only one controlled comparison supports Markov methods and it used short classical excerpts under attentive listening, not long ambient sessions.",
+   "design_implications": [
+    "EVIDENCE: In 30-second classical excerpts, the strongest neural system tested was not better than a Markov-based one.",
+    "INFERENCE: A small Markov-type model is therefore a defensible choice for this engine.",
+    "EVIDENCE: Algorithmic output was still judged clearly below human composition.",
+    "INFERENCE: Let hand-written harmony, scales and motifs carry the musical quality.",
+    "INFERENCE: Do not react to user activity by default; adaptive game music raised tension relative to static music even when it moved opposite to the game.",
+    "INFERENCE: Use hand-authored chord pools with rule-checked voice leading, weighted transitions, and bounded random timing. This keeps output predictable and testable from a seed.",
+    "INFERENCE: Make every soundscape reproducible from a seed so listening tests can compare identical renders.",
+    "INFERENCE: State clearly in the documentation that reduced fatigue from generative variation is a hypothesis of this project, not a finding."
+   ],
+   "gaps": "No comparison of generated against looped audio for fatigue, annoyance or performance over long sessions. No standard evaluation method for background generative music. Nothing with programmers. Constraint-based harmony were not covered by a source we could open and verify."
+  },
+  {
+   "slug": "dsp-techniques",
+   "summary": "The building blocks are mature and cheap. PolyBLEP gives alias-free sawtooth tones well above the range an ambient engine needs: even the two-sample form is clean to a 2135 Hz fundamental at 44.1 kHz. Pink noise can come from a small bank of first-order filters with +/-0.05 dB stated accuracy. Biquads have a public W3C formula set, and the state variable filter gives several outputs at once. Modal synthesis is a parallel bank of second-order resonators. Feedback delay networks are built by first making a smooth lossless network and then adding frequency-dependent decay. For natural textures, matching each band separately usually sounds unconvincing and correlations between bands matter. Water is the exception, since sparse independent bandpass events can carry it.",
+   "contradictions": "mcdermott-2011 found per-band statistics usually unconvincing, except for water, and other sounds made that way tended to sound watery. moffat-2018 shows synthesis can match recordings, but only one method did so in all classes, so realism depends on the sound.",
+   "confidence": "high",
+   "confidence_why": "These are established algorithms with published derivations, although several were checked only through abstracts and the perceptual claims about nature sounds are less certain.",
+   "design_implications": [
+    "EVIDENCE: Two-sample PolyBLEP is enough for sawtooth fundamentals up to 2135 Hz at 44.1 kHz; higher-order versions are only needed above that.",
+    "EVIDENCE: Pink noise coefficients on the reference page are for 44.1 kHz. Recompute them, or verify the slope, for any other engine sample rate.",
+    "EVIDENCE: Build the feedback delay network reverb lossless first and test that its impulse response is smooth noise, then add per-band decay.",
+    "EVIDENCE: Water can be built from sparse, independent bandpass events. Most other natural textures also need correlation between bands.",
+    "INFERENCE: Give wind and rain shared modulation or shared events across bands instead of independent noise per band, and check the result by ear.",
+    "INFERENCE: Use biquads for fixed tone shaping and a state variable filter wherever the cutoff moves. We could not open the main reference on modulation stability, so test this directly with fast sweeps.",
+    "INFERENCE: Prefer abstract noise textures over literal nature imitation unless a listening check shows that the imitation is convincing.",
+    "INFERENCE: Put one feedforward peak limiter with log-domain gain at the output as a safety stage, set so that it rarely acts."
+   ],
+   "gaps": "No source tests which synthesis choices cause fatigue over 60-120 minutes. No verified primary source here for granular synthesis, look-ahead limiting, or real-time rain synthesis. AudioWorklet cost of these algorithms in Rust and WebAssembly must be measured."
+  }
+ ]
+}

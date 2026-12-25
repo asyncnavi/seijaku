@@ -1,0 +1,665 @@
+{
+  "sources": [
+    {
+      "id": "pietschnig-2010",
+      "authors": "Pietschnig J, Voracek M, Formann AK",
+      "year": 2010,
+      "title": "Mozart effect–Shmozart effect: A meta-analysis",
+      "venue": "Intelligence",
+      "doi": "10.1016/j.intell.2010.03.001",
+      "url": "https://api.ies.ed.gov/eric/?search=%22Mozart%20effect%22%20meta-analysis%20Pietschnig&format=json&fields=id,title,author,description",
+      "design": "meta-analysis",
+      "n": "nearly 40 studies, over 3000 subjects",
+      "population": "Participants in studies of the Mozart effect on spatial tasks",
+      "read": "abstract",
+      "finding": "Pooled spatial-task performance after listening to Mozart KV 448, other music, or a non-musical or no stimulus. Mozart beat no-music by a small amount, other music did so to the same degree, and Mozart versus other music was negligible. There was evidence of publication bias, and Rauscher's lab reported larger effects than other labs.",
+      "effect": "Mozart vs non-musical/no stimulus d = 0.37, 95% CI [0.23, 0.52]; other music vs non-musical/no stimulus d = 0.38, 95% CI [0.13, 0.63]; Mozart vs other music d = 0.15, 95% CI [0.02, 0.28]",
+      "direction": "mixed",
+      "limitations": "Music came before the task, not during it. Outcomes were short spatial tests, and the authors say effects need downward correction for publication bias. Abstract read through the ERIC record only.",
+      "quote": "On the whole, there is little evidence left for a specific, performance-enhancing Mozart effect.",
+      "topics": [
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "thompson-2001",
+      "authors": "Thompson WF, Schellenberg EG, Husain G",
+      "year": 2001,
+      "title": "Arousal, mood, and the Mozart effect",
+      "venue": "Psychological Science",
+      "doi": "10.1111/1467-9280.00345",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1111/1467-9280.00345%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Not stated in the abstract",
+      "read": "abstract",
+      "finding": "Compared spatial ability after a pleasant, energetic Mozart sonata, a slow, sad Albinoni adagio, or silence. Performance was better than silence only after the Mozart. The advantage disappeared once enjoyment, arousal and mood were statistically controlled.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Listening came before the task, so this does not show that background music during work helps. The abstract gives no sample size or effect size.",
+      "quote": "These findings provide compelling evidence that the Mozart effect is an artifact of arousal and mood.",
+      "topics": [
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "husain-2002",
+      "authors": "Husain G, Thompson WF, Schellenberg EG",
+      "year": 2002,
+      "title": "Effects of Musical Tempo and Mode on Arousal, Mood, and Spatial Abilities",
+      "venue": "Music Perception",
+      "doi": "10.1525/mp.2002.20.2.151",
+      "url": "https://api.crossref.org/works/10.1525/mp.2002.20.2.151",
+      "design": "experiment",
+      "n": null,
+      "population": "Not stated in the abstract",
+      "read": "abstract",
+      "finding": "One Mozart sonata was edited into fast or slow and major or minor versions, then spatial ability, arousal and mood were measured. Spatial scores were higher after fast than slow music and after major than minor music. Tempo changed arousal but not mood, and mode changed mood but not arousal.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Listening came before the task. The outcome was one spatial test with one piece of music, and the abstract gives no sample size or effect size.",
+      "quote": "Tempo manipulations affected arousal but not mood, whereas mode manipulations affected mood but not arousal.",
+      "topics": [
+        "arousal-performance",
+        "tempo-rhythm"
+      ]
+    },
+    {
+      "id": "kiss-2024",
+      "authors": "Kiss L, Linnell KJ",
+      "year": 2024,
+      "title": "The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-024-60218-z",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11045806/fullTextXML",
+      "design": "experiment",
+      "n": null,
+      "population": "Adults who normally listen to background music during attention-demanding tasks, tested online at home",
+      "read": "full-text",
+      "finding": "Two within-subject vigilance experiments compared self-chosen music with relative silence, or music over office noise with office noise alone. Music reduced mind-wandering, increased task focus and gave slightly faster reactions, but also increased low-arousal external-distraction states. Mood and arousal mediated the effects. In Experiment 2 only, faster-tempo playlists were linked to more mind-wandering (p = 0.004).",
+      "effect": "RT, music vs relative silence: t(7531.235) = 1.982, p = 0.047 (b = 7.785, SE = 3.928); music over noise vs noise: t(6109.310) = 2.170, p = 0.030 (b = 8.100, SE = 3.733)",
+      "direction": "supports",
+      "limitations": "Only habitual background-music listeners took part, with music they chose, so expectancy and selection may explain part of the benefit. The task was simple and monotonous, unlike programming, and reaction-time gains were marginal. The tempo link is correlational because people picked their own playlists.",
+      "quote": "Thus, the present results can only generalise to those individuals who use background music.",
+      "topics": [
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "corbett-2015",
+      "authors": "Corbett M",
+      "year": 2015,
+      "title": "From law to folklore: work stress and the Yerkes-Dodson Law",
+      "venue": "Journal of Managerial Psychology",
+      "doi": "10.1108/jmp-03-2013-0085",
+      "url": "https://api.crossref.org/works/10.1108/jmp-03-2013-0085",
+      "design": "review",
+      "n": null,
+      "population": "Conceptual and historical analysis of the Yerkes-Dodson literature",
+      "read": "abstract",
+      "finding": "Traces how a century-old animal experiment became a cited law of human performance, and examines the evidence for it. Concludes the law has no basis in empirical fact and should not guide workplace stress management.",
+      "effect": null,
+      "direction": "against",
+      "limitations": "A critical historical review, not new data. It targets workplace stress rather than music or momentary arousal.",
+      "quote": "Analysis reveals that the YDL has no basis in empirical fact",
+      "topics": [
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "beerendonk-2025",
+      "authors": "Beerendonk L, Mejías JF, Nuiten SA, de Gee JW, Zantvoord JB, Fahrenfort JJ, van Gaal S",
+      "year": 2025,
+      "title": "Adaptive arousal regulation: Pharmacologically shifting the peak of the Yerkes-Dodson curve by catecholaminergic enhancement of arousal",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.2419733122",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1073/pnas.2419733122%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Human participants given atomoxetine or donepezil in decision-making tasks",
+      "read": "abstract",
+      "finding": "Measured human decision-making and pupil-indexed arousal under drug-enhanced arousal. Performance peaked at moderate arousal, and atomoxetine raised arousal while shifting the whole curve. The authors read this as performance adapting to relative fluctuations within a state, not to one fixed optimum.",
+      "effect": null,
+      "direction": "background",
+      "limitations": "Used drugs and perceptual decisions, not sound. It offers no target arousal level that audio could aim for.",
+      "quote": "performance adapts flexibly to arousal fluctuations, ensuring optimal performance in each and every global arousal state",
+      "topics": [
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "haruvi-2021",
+      "authors": "Haruvi A, Kopito R, Brande-Eilat N, Kalev S, Kay E, Furman D",
+      "year": 2021,
+      "title": "Measuring and Modeling the Effect of Audio on Human Focus in Everyday Environments Using Brain-Computer Interface Technology",
+      "venue": "Frontiers in Computational Neuroscience",
+      "doi": "10.3389/fncom.2021.760561",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8829886/fullTextXML",
+      "design": "experiment",
+      "n": "62",
+      "population": "Adults aged 18-65 working at home with EEG headbands, four 1-h sessions",
+      "read": "full-text",
+      "finding": "Compared silence, two streaming focus playlists and personalised Endel soundscapes on EEG-decoded focus. Soundscapes scored above silence; the Apple and Spotify playlists did not after correction. In adults aged 18-36 all audio beat silence (p = 0.001-0.009). Silence gave the highest focus for 17.6% of participants.",
+      "effect": "Audio condition F(3,150) = 4.28, p = 0.006; Endel vs silence M = 0.090, SE = 0.027, t(50) = −3.38, p = 0.008; Apple t(50) = −2.37, p = 0.11; Spotify t(50) = −1.24, p = 0.65",
+      "direction": "mixed",
+      "limitations": "Conflict of interest: the authors were employed by Arctop, which makes the decoder, and Arctop and Endel funded the study. The outcome was a proprietary focus score trained on self-report, not task performance.",
+      "quote": "This study received funding from Arctop Inc., and Endel Sound GmbH.",
+      "topics": [
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "orpella-2025",
+      "authors": "Orpella J, Bowling DL, Tomaino C, Ripollés P",
+      "year": 2025,
+      "title": "Effects of music advertised to support focus on mood and processing speed",
+      "venue": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0316047",
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0316047&type=manuscript",
+      "design": "experiment",
+      "n": "196",
+      "population": "Online adults, mean age 38.14 years",
+      "read": "full-text",
+      "finding": "Four groups heard work-flow music, deep-focus music, pop hits or office noise during a flanker task. Only work-flow music (moderately fast, clear pulse, low rhythmic complexity, simple tonality) improved mood and speeded responses over trials. Accuracy did not differ, and slower ambient deep-focus music gave no such gain.",
+      "effect": "Mood change F(3,192) = 11.22, p<0.001, partial eta2 = 0.149; accuracy F(3,192) = 1.07, p = 0.36; audio x trial number on RT chi2(3) = 16.26, p = 0.001",
+      "direction": "mixed",
+      "limitations": "Conflict of interest: the company that supplied the winning tracks funded the study and two authors advise it. There was no silence condition, listening lasted about ten minutes, and arousal was not measured.",
+      "quote": "This work was funded by a grant from the company that provided the tracks for the work flow condition to Dr. Ripollés.",
+      "topics": [
+        "arousal-performance",
+        "tempo-rhythm"
+      ]
+    },
+    {
+      "id": "kampfe-2010",
+      "authors": "Kämpfe J, Sedlmeier P, Renkewitz F",
+      "year": 2010,
+      "title": "The impact of background music on adult listeners: A meta-analysis",
+      "venue": "Psychology of Music",
+      "doi": "10.1177/0305735610376261",
+      "url": "https://gwern.net/doc/music/music-distraction/2011-kampfe.pdf",
+      "design": "meta-analysis",
+      "n": "16 studies, n = 1149 (tempo analysis)",
+      "population": "Healthy adults",
+      "read": "full-text",
+      "finding": "The global effect of background music was null, which the authors attribute to opposing specific effects: music disturbed reading and slightly harmed memory, but helped emotion and sport. Tempo had no overall effect. In the eight studies measuring speed of behaviour, faster music went with faster behaviour.",
+      "effect": "Tempo overall: weighted mean r = –.01, N = 16 studies, n = 1149; tempo of music on tempo of behavior: weighted mean r = .40 (range .13 to .67), eight studies",
+      "direction": "null-result",
+      "limitations": "Few comparable studies and uneven quality. The tempo-to-behaviour studies include shopping, eating and exercise, so they do not show better thinking.",
+      "quote": "faster tempo consistently covaried with faster behavior",
+      "topics": [
+        "arousal-performance",
+        "tempo-rhythm"
+      ]
+    },
+    {
+      "id": "thompson-2012",
+      "authors": "Thompson WF, Schellenberg EG, Letnic AK",
+      "year": 2012,
+      "title": "Fast and loud background music disrupts reading comprehension",
+      "venue": "Psychology of Music",
+      "doi": "10.1177/0305735611400173",
+      "url": "https://sites.utm.utoronto.ca/sites/sites.utm.utoronto.ca.glenn_website/files/download/ThompsonEtAl2012.pdf",
+      "design": "experiment",
+      "n": "25",
+      "population": "Participants reading passages, with a separate silent baseline group",
+      "read": "full-text",
+      "finding": "Crossed slow (110 bpm) and fast (150 bpm) instrumental music with soft (60 dB) and loud (72.4 dB) levels during reading. Only the fast and loud condition fell below the silent baseline. No condition beat silence, and loudness mattered only at the fast tempo.",
+      "effect": "Fast/loud vs baseline t(39) = 2.37, p < .05; tempo x intensity F(1, 23) = 8.14, p < .01; loudness at fast tempo F(1, 23) = 7.93, p < .01",
+      "direction": "against",
+      "limitations": "Small sample, one piece of music, four-minute passages, and a baseline from different participants.",
+      "quote": "listening to background instrumental music is most likely to disrupt reading comprehension when the music is fast and loud",
+      "topics": [
+        "tempo-rhythm",
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "lin-2023",
+      "authors": "Lin HM, Kuo SH, Mai TP",
+      "year": 2023,
+      "title": "Slower tempo makes worse performance? The effect of musical tempo on cognitive processing speed",
+      "venue": "Frontiers in Psychology",
+      "doi": "10.3389/fpsyg.2023.998460",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9998681/fullTextXML",
+      "design": "experiment",
+      "n": "18 slow, 20 fast, 13 no-music",
+      "population": "Participants tested in a classroom",
+      "read": "full-text",
+      "finding": "A Mozart andante at 66 bpm or 138 bpm, or no music, during three processing-speed tasks. Slow music slowed responses and lowered scores versus no music in all three tasks, while fast music gave no gain over no music. In the linguistic task the slow group was more accurate than the no-music group. Arousal did not mediate the tempo effect.",
+      "effect": "Linguistic RT F(2,49) = 22.3, p < 0.05, eta2 = 0.476; linguistic accuracy F(2,49) = 5.338, p < 0.05, eta2 = 0.179",
+      "direction": "against",
+      "limitations": "Very small unequal groups in a somewhat noisy classroom, one piece of music, short tasks. Loudness was not controlled as a variable.",
+      "quote": "Arousal did not mediate the relationship between musical tempo and cognitive processing speed.",
+      "topics": [
+        "tempo-rhythm",
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "witek-2014",
+      "authors": "Witek MA, Clarke EF, Wallentin M, Kringelbach ML, Vuust P",
+      "year": 2014,
+      "title": "Syncopation, body-movement and pleasure in groove music",
+      "venue": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0094446",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3989225/fullTextXML",
+      "design": "experiment",
+      "n": "66",
+      "population": "Web survey volunteers aged 17-63",
+      "read": "full-text",
+      "finding": "Rated drum-breaks of varying syncopation for pleasure and desire to move. Both peaked at medium syncopation, an inverted U. Entropy was a poor predictor.",
+      "effect": "Syncopation (quadratic) R2 = .3474 for wanting to move, F(1,48) = 25.56, p <.001; .4267 for pleasure, F(1,48) = 35.73, p <.001",
+      "direction": "background",
+      "limitations": "Measured liking and urge to move during attentive listening, not cognition. A stronger urge to move could be a distraction at a desk; that was not tested.",
+      "quote": "medium degrees of syncopation elicited the most desire to move and the most pleasure",
+      "topics": [
+        "tempo-rhythm"
+      ]
+    },
+    {
+      "id": "fukuie-2022",
+      "authors": "Fukuie T, Suwabe K, Kawase S, Shimizu T, Ochi G, Kuwamizu R, Sakairi Y, Soya H",
+      "year": 2022,
+      "title": "Groove rhythm stimulates prefrontal cortex function in groove enjoyers",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-022-11324-3",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9072545/fullTextXML",
+      "design": "experiment",
+      "n": "51",
+      "population": "Participants in a within-subject lab study",
+      "read": "full-text",
+      "finding": "Stroop performance and prefrontal activity were measured before and after 3 min of groove rhythm or a white-noise metronome. Across the whole sample there was no change in Stroop interference in either condition. A benefit appeared only in the subgroup who felt more groove and more clear-headed.",
+      "effect": "Whole-sample RT interference F(1,50) = 1.33, P = 0.25",
+      "direction": "mixed",
+      "limitations": "The benefit rests on a cluster-based subgroup analysis. Listening came before the task, not during it.",
+      "quote": "GR enhanced EF and l-DLPFC activity in participants who felt a greater groove sensation",
+      "topics": [
+        "tempo-rhythm",
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "romancaballero-2024",
+      "authors": "Román-Caballero R, Martín-Arévalo E, Martín-Sánchez PDC, Lupiáñez J, Capizzi M",
+      "year": 2024,
+      "title": "Influence of rhythmic contexts on perception: No behavioral and eye-tracker evidence for rhythmic entrainment",
+      "venue": "Consciousness and Cognition",
+      "doi": "10.1016/j.concog.2024.103789",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/j.concog.2024.103789%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Two preregistered auditory experiments; sample not stated in the abstract",
+      "read": "abstract",
+      "finding": "Tried to replicate the claim that a regular rhythm sharpens attention at predicted moments. Rhythmic sequences gave no phase-specific benefit over arrhythmic ones in duration or pitch discrimination. Pupils were larger in arrhythmic conditions, suggesting irregular sound costs more processing or raises arousal.",
+      "effect": null,
+      "direction": "null-result",
+      "limitations": "Task-relevant tone sequences, not background music under another task.",
+      "quote": "our findings join a large group of studies that have failed to replicate the foundational results of attentional entrainment",
+      "topics": [
+        "tempo-rhythm"
+      ]
+    },
+    {
+      "id": "woods-2024",
+      "authors": "Woods KJP, Sampaio G, James T, Przysinda E, Cordovez B, Hewett A, Spencer AE, Morillon B, Loui P",
+      "year": 2024,
+      "title": "Rapid modulation in music supports attention in listeners with attentional difficulties",
+      "venue": "Communications Biology",
+      "doi": "10.1038/s42003-024-07026-3",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11499863/fullTextXML",
+      "design": "experiment",
+      "n": "83 (Exp 1B); 34 (fMRI); 40 (EEG); 175 (Exp 4)",
+      "population": "Online workers and lab participants, some split by self-reported ADHD symptoms",
+      "read": "full-text",
+      "finding": "Fast amplitude-modulated music was compared with slower-modulated music and pink noise on a go/no-go attention task, then identical music was modulated at 8, 16 or 32 Hz. The first comparison favoured modulated music only when it came first. In the controlled test, 16 Hz helped more only as an interaction with ADHD symptoms and time; modulation depth had no significant effect. EEG-session hit and false-alarm rates did not differ by sound.",
+      "effect": "Exp 1 music x block F(38,38) = 2.024, p = 0.016; Exp 4 rate x block x ASRS F(1,80) = 4.03, p = 0.048, partial eta2 = 0.048; EEG-session hit/FA rates all Fs < 1",
+      "direction": "mixed",
+      "limitations": "Conflict of interest: the first author works for Brain.fm and holds equity options, and a co-author worked there. The paper first declared no competing interests; an April 2026 correction (10.1038/s42003-026-10015-3) disclosed this. Experiments 1-3 compared different commercial tracks, and Experiment 4 conditions lasted 5 minutes.",
+      "quote": "No significant main effects or interactions were observed for the modulation depth experiment.",
+      "topics": [
+        "amplitude-modulation-attention"
+      ]
+    },
+    {
+      "id": "woods-2019",
+      "authors": "Woods KJP, Hewett A, Spencer A, Morillon B, Loui P",
+      "year": 2019,
+      "title": "Modulation in background music influences sustained attention",
+      "venue": "arXiv",
+      "doi": null,
+      "url": "https://arxiv.org/pdf/1907.06909",
+      "design": "preprint",
+      "n": "677",
+      "population": "Online workers with headphones",
+      "read": "full-text",
+      "finding": "Identical music was amplitude-modulated at 8, 16 or 32 Hz or at three depths. The abstract reports benefits in two experiments, best at 16 Hz and higher depths. Between subjects, 16 Hz lowered commission errors against unmodulated music in one of four time windows, but the discussion says the within-subject version abolished the commission-error effect. 32 Hz was worse than no modulation for listeners with more ADHD symptoms. The authors suggest fatigue or annoyance with strong modulation.",
+      "effect": "16 Hz vs unmodulated, second time-bin: t(89) = 3.01, p < 0.005; third time-bin t(89) = 1.66, p = 0.10",
+      "direction": "mixed",
+      "limitations": "Preprint from the same Brain.fm-linked group as woods-2024, using the company's patented processing, so it is not independent support. No silence condition. The benefit faded within the session.",
+      "quote": "the beneficial effect unfolds several minutes after the onset of the amplitude modulation, and lasts for approximately 10 minutes",
+      "topics": [
+        "amplitude-modulation-attention"
+      ]
+    },
+    {
+      "id": "manippa-2024",
+      "authors": "Manippa V, Filardi M, Vilella D, Logroscino G, Rivolta D",
+      "year": 2024,
+      "title": "Gamma (60 Hz) auditory stimulation improves intrusions but not recall and working memory in healthy adults",
+      "venue": "Behavioural Brain Research",
+      "doi": "10.1016/j.bbr.2023.114703",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/j.bbr.2023.114703%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": "36",
+      "population": "Healthy adults (27 females)",
+      "read": "abstract",
+      "finding": "Balanced crossover of no stimulation, 40 Hz and 60 Hz sound on verbal memory and digit span. Neither rate improved recall or working memory. 60 Hz reduced recall intrusions.",
+      "effect": null,
+      "direction": "null-result",
+      "limitations": "Small sample, memory outcomes only, and one positive secondary outcome among nulls.",
+      "quote": "gamma-band auditory stimulation did not enhance memory in healthy adults",
+      "topics": [
+        "amplitude-modulation-attention"
+      ]
+    },
+    {
+      "id": "yokota-2025",
+      "authors": "Yokota Y, Tanaka K, Chang M, Koike S, Fujii S, Naruse Y, Imamura Y",
+      "year": 2025,
+      "title": "Auditory stimulation at individual gamma frequency enhances cognitive performance",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-025-22360-0",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12589466/fullTextXML",
+      "design": "experiment",
+      "n": "29",
+      "population": "Healthy adults aged 20-49",
+      "read": "full-text",
+      "finding": "Embedded each person's own dominant gamma frequency in music and compared it with spectrally matched control music. Word recall rose in the fifth recall trial and one executive-control measure improved. Other outcomes were unchanged.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Conflict of interest: all authors were employed by Vie, Inc., which funded the study, and they declare related patents and products. Small sample, several outcomes, two positive.",
+      "quote": "whereas other outcomes were unchanged",
+      "topics": [
+        "amplitude-modulation-attention"
+      ]
+    },
+    {
+      "id": "garciaargibay-2019",
+      "authors": "Garcia-Argibay M, Santed MA, Reales JM",
+      "year": 2019,
+      "title": "Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis",
+      "venue": "Psychological Research",
+      "doi": "10.1007/s00426-018-1066-8",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1007/s00426-018-1066-8%22&format=json&resultType=core",
+      "design": "meta-analysis",
+      "n": "22 studies, 35 effect sizes",
+      "population": "Participants in binaural-beat studies of memory, attention, anxiety and pain",
+      "read": "abstract",
+      "finding": "Pooled effects across memory, attention, anxiety and analgesia and found a medium positive effect. Exposure before the task, or before and during, worked better than exposure only during it. Masking with noise was not needed.",
+      "effect": "g = 0.45",
+      "direction": "supports",
+      "limitations": "Pools very different outcomes. Later larger or controlled studies (robison-2022, klichowski-2023, klichowski-2026) did not confirm the benefit.",
+      "quote": "showed an overall medium, significant, consistent effect size (g = 0.45)",
+      "topics": [
+        "binaural-beats"
+      ]
+    },
+    {
+      "id": "ingendoh-2023",
+      "authors": "Ingendoh RM, Posny ES, Heine A",
+      "year": 2023,
+      "title": "Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity, and the implications for psychological research and intervention",
+      "venue": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0286023",
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0286023&type=manuscript",
+      "design": "systematic-review",
+      "n": "14 studies",
+      "population": "Mostly small samples of young adults with EEG",
+      "read": "full-text",
+      "finding": "Reviewed whether binaural beats entrain brain oscillations. Five studies fitted the entrainment hypothesis, eight contradicted it and one was mixed. No included study found entrainment in the beta range.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Methods varied too much to pool. Entrainment is only a proposed mechanism, so this does not test performance.",
+      "quote": "with five studies reporting results in line with the brainwave entrainment hypothesis, eight studies reporting contradictory, and one mixed results",
+      "topics": [
+        "binaural-beats"
+      ]
+    },
+    {
+      "id": "melnichuk-2025",
+      "authors": "Melnichuk A, Cooper RK, Hawk LW",
+      "year": 2025,
+      "title": "A parametric investigation of binaural beats for brain entrainment and enhancing sustained attention",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-025-88517-z",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11799511/fullTextXML",
+      "design": "experiment",
+      "n": "80 randomized, 64 analysed",
+      "population": "Undergraduates, mean age 19",
+      "read": "full-text",
+      "finding": "A crossover test of binaural beats against matched pure tones in a 33-min vigilance task, varying beat rate, carrier, onset and noise. There was no overall benefit and no smaller vigilance decrement. Gains appeared only in subsets: 40 Hz beats with a 340 Hz carrier, and beats with white noise. EEG showed entrainment at 16 and 40 Hz, but noise weakened it while performance improved.",
+      "effect": "Overall treatment F(1,53) = 0.8, p = 0.385; treatment x block linear F(1,53) = 0.1, p = 0.751; beat x carrier x treatment F(1,53) = 8.5, p = 0.005; noise x treatment F(1,53) = 4.2, p = 0.047",
+      "direction": "mixed",
+      "limitations": "Sixteen between-subject cells with few people each, so the subset effects are fragile. Undergraduates on a monotonous task.",
+      "quote": "there was minimal evidence that BBs improved sustained attention",
+      "topics": [
+        "binaural-beats",
+        "amplitude-modulation-attention"
+      ]
+    },
+    {
+      "id": "robison-2022",
+      "authors": "Robison MK, Obulasetty M, Blais C, Wingert KM, Brewer GA",
+      "year": 2022,
+      "title": "The effect of binaural beat stimulation on sustained attention",
+      "venue": "Psychological Research",
+      "doi": "10.1007/s00426-021-01524-3",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1007/s00426-021-01524-3%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Three experiments; sample not stated in the abstract",
+      "read": "abstract",
+      "finding": "Tested 16 Hz binaural beats during a sustained attention task. The first two experiments gave different, modest effects that did not replicate each other, and the combined data were strong evidence against a benefit. Thought probes and pupil measures showed no effect.",
+      "effect": null,
+      "direction": "null-result",
+      "limitations": "Tested beta-rate beats only. Abstract read only.",
+      "quote": "we did not observe any consistent evidence that binaural beat stimulation can augment sustained attention or its subjective and physiological correlates",
+      "topics": [
+        "binaural-beats"
+      ]
+    },
+    {
+      "id": "klichowski-2023",
+      "authors": "Klichowski M, Wicher A, Kruszwicka A, Golebiewski R",
+      "year": 2023,
+      "title": "Reverse effect of home-use binaural beats brain stimulation",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-023-38313-4",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10329717/fullTextXML",
+      "design": "experiment",
+      "n": "1000",
+      "population": "Adults tested at home on their own devices",
+      "read": "full-text",
+      "finding": "Participants took a two-part fluid intelligence test, the second part with binaural beats, other sounds or silence. Scores fell with 5 Hz and 15 Hz beats whatever people were told about them. Silence, classical music and a pure tone had no effect.",
+      "effect": "15 Hz, Raven's test: change − 4.17 (SE 1.74), p = 0.019 when presented as neutral; change − 5.09 (SE 1.37), p = 0.00032 when presented as stimulating",
+      "direction": "against",
+      "limitations": "Tested at home with little control over sound. The same group's larger 2026 follow-up did not statistically confirm the 15 Hz impairment.",
+      "quote": "listening to binaural beats was not neutral, as it dramatically deteriorated the score irrespective of the condition",
+      "topics": [
+        "binaural-beats"
+      ]
+    },
+    {
+      "id": "klichowski-2026",
+      "authors": "Klichowski M, Wicher A, Szoszkiewicz L, Rosciszewska A, Klichowska A, Gorecki T, Naskrecki B, Jończyk R, Behnke M",
+      "year": 2026,
+      "title": "Revisiting the effects of beta-range binaural beats on matrix reasoning at home",
+      "venue": "PsyArXiv",
+      "doi": "10.31234/osf.io/jgwpy_v2",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.31234/osf.io/jgwpy_v2%22&format=json&resultType=core",
+      "design": "preprint",
+      "n": "1,709",
+      "population": "Adults tested at home, randomised, single-blind",
+      "read": "abstract",
+      "finding": "Matrix reasoning was measured in silence and then with 15 Hz beats, 20 Hz beats or a pure tone. There was no meaningful benefit. The earlier 15 Hz impairment was not statistically confirmed, and 20 Hz lowered scores only slightly.",
+      "effect": null,
+      "direction": "null-result",
+      "limitations": "Preprint, abstract read only, one reasoning task, same group as klichowski-2023.",
+      "quote": "These findings do not support claims that beta-range binaural beats improve matrix reasoning at home.",
+      "topics": [
+        "binaural-beats"
+      ]
+    },
+    {
+      "id": "orozcoperez-2020",
+      "authors": "Orozco Perez HD, Dumas G, Lehmann A",
+      "year": 2020,
+      "title": "Binaural Beats through the Auditory Pathway: From Brainstem to Connectivity Patterns",
+      "venue": "eNeuro",
+      "doi": "10.1523/eneuro.0232-19.2020",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7082494/fullTextXML",
+      "design": "experiment",
+      "n": "16",
+      "population": "Adults, mean age 27.4",
+      "read": "full-text",
+      "finding": "Compared binaural with monaural beats at 7 and 40 Hz using EEG and self-reports. Both produced a cortical response at the beat rate, but monaural beats, which are real amplitude modulation, did so more strongly. Neither changed mood.",
+      "effect": null,
+      "direction": "null-result",
+      "limitations": "Sixteen people listening passively, with no cognitive performance measure.",
+      "quote": "binaural beats did entrain the brain, but the control condition did so more strongly, with none of them showing an effect on mood",
+      "topics": [
+        "binaural-beats",
+        "amplitude-modulation-attention"
+      ]
+    },
+    {
+      "id": "kiss-2021",
+      "authors": "Kiss L, Linnell KJ",
+      "year": 2021,
+      "title": "The effect of preferred background music on task-focus in sustained attention",
+      "venue": "Psychological Research",
+      "doi": "10.1007/s00426-020-01400-6",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1007/s00426-020-01400-6%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": "Forty",
+      "population": "Students",
+      "read": "abstract",
+      "finding": "Compared silence with self-chosen music during a psychomotor vigilance task. Music raised reported task focus by cutting mind-wandering. It did not significantly improve reaction time or its variability.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Low-demand task, student sample, self-chosen music. Feeling more focused did not translate into measured performance.",
+      "quote": "background music did not reduce RT or variability of RT significantly compared to silence",
+      "topics": [
+        "arousal-performance"
+      ]
+    },
+    {
+      "id": "zhao-2025",
+      "authors": "Zhao Y, Van Hedger SC",
+      "year": 2025,
+      "title": "The effects of binaural beats on attention, reading comprehension, and mood",
+      "venue": "PsyArXiv",
+      "doi": "10.31234/osf.io/jk27g_v1",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.31234/osf.io/jk27g_v1%22&format=json&resultType=core",
+      "design": "preprint",
+      "n": "48",
+      "population": "Participants in a within-subjects experiment",
+      "read": "abstract",
+      "finding": "Compared 7 Hz and 40 Hz binaural beats with a 0 Hz control during reading comprehension and an attention task. 40 Hz beats improved comprehension accuracy and narrowed attention. 7 Hz beats had no significant effect, and no beat changed mood.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Preprint, abstract read only, one small sample, no independent replication found in this search.",
+      "quote": "40 Hz binaural beats significantly enhanced reading comprehension accuracy",
+      "topics": [
+        "binaural-beats"
+      ]
+    },
+    {
+      "id": "fujikawa-2025",
+      "authors": "Fujikawa I, Fujikawa J, Fujiwara M, Takagi Y, Morigaki R",
+      "year": 2025,
+      "title": "Effect of inaudible 40 Hz binaural beats on attention",
+      "venue": "Experimental Brain Research",
+      "doi": "10.1007/s00221-025-07097-6",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1007/s00221-025-07097-6%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Not stated in the abstract",
+      "read": "abstract",
+      "finding": "Tested 40 Hz binaural beats built on an inaudible base frequency with an attention network test and EEG. Reaction times were faster with beats. Correct response rates did not differ.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Abstract read only and no sample size given there. An inaudible carrier differs from any audible soundscape.",
+      "quote": "was significantly lower in the BB sessions than in the non-BB sessions",
+      "topics": [
+        "binaural-beats"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "slug": "arousal-performance",
+      "summary": "Pleasant, energetic music heard before a short test can lift scores slightly, and the lift tracks arousal and mood rather than any special property of the music. During work the picture is weaker: the main meta-analysis finds a null overall effect, with harm to reading and memory. In habitual listeners, self-chosen music reduced mind-wandering on a monotonous vigilance task, with marginal reaction-time gains in one paper and none in an earlier one. The classic Yerkes-Dodson law rests on poor evidence as a general rule, although recent work still finds that perceptual decisions peak at moderate arousal, with a peak that shifts. No source gives an optimal arousal level that sound could target.",
+      "contradictions": "kiss-2024 found slightly faster reactions with music, but kiss-2021 found more reported focus with no significant reaction-time gain. kiss-2024 found arousal and mood mediated music's effect, but lin-2023 found arousal did not mediate the tempo effect. corbett-2015 says the Yerkes-Dodson law has no empirical basis, while beerendonk-2025 reports a moderate-arousal peak in human decisions. pietschnig-2010 and thompson-2001 find a benefit of listening before a task; kampfe-2010 finds no overall effect of background music. orpella-2025 and haruvi-2021 report benefits for specific focus audio, but both were funded by companies that supplied the audio.",
+      "confidence": "moderate",
+      "confidence_why": "Meta-analyses and experiments agree that any benefit is small, non-specific and tied to arousal and mood, but almost none tested complex work.",
+      "design_implications": [
+        "EVIDENCE: Make music optional and easy to turn off. The average effect of background music is null, and it harmed reading and memory (kampfe-2010).",
+        "EVIDENCE: Let listeners choose. The clearest focus benefit came from self-chosen music in people who already work with music (kiss-2024, kiss-2021).",
+        "EVIDENCE: Do not claim that a genre or composer boosts cognition; Mozart did no better than other music by any meaningful margin (pietschnig-2010).",
+        "INFERENCE: Offer an energising piece as a short warm-up before work, separate from the background layer, since the arousal benefit was shown for listening before the task.",
+        "INFERENCE: Give users an energy control instead of a fixed 'optimal arousal' preset, because no source identifies a target level.",
+        "INFERENCE: Reserve arousing soundscapes for monotonous or creative work and keep debugging and reading calmer."
+      ],
+      "gaps": "None of the sources reviewed here tested programmers, code comprehension or debugging; no targeted search for such studies was run under these topics. Most sessions last minutes; haruvi-2021 used 1-hour sessions but measured a proprietary focus score, not output. People who dislike background music are rarely studied."
+    },
+    {
+      "slug": "tempo-rhythm",
+      "summary": "Tempo reliably changes arousal and the speed of overt behaviour, but it has no reliable overall effect on cognitive performance. Fast music harmed reading only when it was also loud, and no music condition beat silence. One study tied faster self-chosen playlists to more mind-wandering, though only by correlation. Slow music slowed simple processing in one small study, yet improved accuracy on its linguistic task. Medium syncopation maximises pleasure and the urge to move, which matters for enjoyment, not proven focus. Claims that a steady beat entrains attention have failed replication in preregistered tests.",
+      "contradictions": "lin-2023 found slow music hurt speed while fast music did nothing; husain-2002 found fast music helped a later spatial test; kampfe-2010 found no overall tempo effect. thompson-2012 found harm from fast music only when loud. orpella-2025 favoured moderately fast, clear-pulse music over slower ambient music, but it had no silence condition and company funding. fukuie-2022 found a groove benefit only in a subgroup, with no whole-sample effect. kiss-2024 linked faster playlists to more mind-wandering in Experiment 2, but found no tempo relationship in Experiment 1. romancaballero-2024 did not replicate rhythmic attentional entrainment.",
+      "confidence": "low",
+      "confidence_why": "The null overall tempo effect is meta-analytic, but tempo studies on demanding cognition are few, small and inconsistent.",
+      "design_implications": [
+        "EVIDENCE: For reading, never combine fast and loud. 150 bpm at 72.4 dB fell below silence, while 110 bpm and the 60 dB versions did not (thompson-2012).",
+        "EVIDENCE: Use tempo as an energy control, not a performance control: it changed arousal but not mood (husain-2002) and had no overall effect on outcomes (kampfe-2010).",
+        "EVIDENCE: For enjoyment in creative coding, prefer medium syncopation over very simple or very complex rhythm (witek-2014).",
+        "INFERENCE: Leave out groove and strong syncopation in reading and debugging, because an urge to move competes with stillness and focus.",
+        "INFERENCE: Where there is a pulse, keep it regular and low in complexity. Irregular sequences were linked to larger pupils (romancaballero-2024), and the best-performing focus tracks had a clear pulse (orpella-2025).",
+        "INFERENCE: Limit output level or cut event density as tempo rises, since the harm came from the combination."
+      ],
+      "gaps": "None of the sources reviewed here varied tempo or rhythmic complexity during programming or over 60-120 minutes. None tested syncopated background music during complex work, or compared beatless ambient sound, pulsed music and silence in one design."
+    },
+    {
+      "slug": "amplitude-modulation-attention",
+      "summary": "Amplitude-modulated sound clearly drives brain responses at the modulation rate, but evidence that this improves work is thin. The main positive results come from one Brain.fm-linked group. There, 16 Hz modulation helped in an interaction with ADHD symptoms and time, with no significant effect of depth. An earlier preprint from the same group saw a commission-error gain lasting about 10 minutes that its within-subject version abolished, and 32 Hz made listeners with more ADHD symptoms worse. Gamma-rate sound did not improve memory in healthy adults, and the positive individual-gamma study comes from a company with related products. This search found no independent replication of the 16 Hz music effect.",
+      "contradictions": "woods-2024 and woods-2019 disagree internally: woods-2019 claims benefits in two experiments, yet says its within-subject version abolished the commission-error effect, and the effect of high depth for listeners with more ADHD symptoms reversed between its two designs. manippa-2024 found no memory or working-memory gain at 40 or 60 Hz, while yokota-2025 reported gains on two of several outcomes at individual gamma rates. melnichuk-2025 found noise weakened EEG entrainment while performance improved, and orozcoperez-2020 found entrainment without a mood change, so entrainment does not imply benefit.",
+      "confidence": "very-low",
+      "confidence_why": "The positive evidence is commercially linked, rests on marginal interactions, and lacks independent replication or long sessions.",
+      "design_implications": [
+        "EVIDENCE: Do not claim that modulation improves focus. The controlled result was a single interaction at p = 0.048, in a study led by a Brain.fm employee (woods-2024).",
+        "EVIDENCE: Avoid 32 Hz modulation; it worsened performance in listeners with more ADHD symptoms (woods-2019).",
+        "INFERENCE: If modulation ships at all, make it an optional experiment, off by default, at 16 Hz, the only rate that showed any benefit in music (woods-2024, woods-2019).",
+        "EVIDENCE: Do not add 40 Hz modulation as a memory aid; it did not help healthy adults (manippa-2024).",
+        "INFERENCE: Keep any modulation shallow and time-limited. Depth showed no reliable benefit, the reported gain lasted about 10 minutes, and the authors raise fatigue and annoyance.",
+        "INFERENCE: Do not build the engine around neural entrainment. Slow, irregular amplitude movement for texture is a separate aesthetic choice."
+      ],
+      "gaps": "None of the sources reviewed here is an independent, preregistered comparison of modulated music, unmodulated music and silence. None measured fatigue or annoyance over 60-120 minutes, on programmers, or on complex reasoning instead of go/no-go tasks."
+    },
+    {
+      "slug": "binaural-beats",
+      "summary": "Binaural beats at beta rates (15-20 Hz) show no reliable cognitive benefit. At 40 Hz there are small, unreplicated positive results for reading comprehension, reaction time and one vigilance subset. An early meta-analysis reported a medium pooled effect, but later controlled studies of attention and large home studies of reasoning did not find a dependable gain. One home study found clear impairment; its larger follow-up did not statistically confirm that at 15 Hz but still found no benefit. EEG entrainment is inconsistent across studies. Monaural beats, plain amplitude modulation, drove a stronger cortical response than binaural beats and still did not change mood.",
+      "contradictions": "garciaargibay-2019 reports g = 0.45 across cognition, anxiety and pain, against robison-2022, melnichuk-2025 (no overall effect), klichowski-2023 and klichowski-2026. klichowski-2023 found impairment, which klichowski-2026 did not statistically confirm at 15 Hz. ingendoh-2023 found no beta entrainment in any included study, but melnichuk-2025 did find it at 16 Hz. The positive results cluster at 40 Hz: zhao-2025 (better reading comprehension), fujikawa-2025 (faster reactions, same accuracy) and the 340 Hz carrier subset of melnichuk-2025. The null and harm results are mostly at 5-20 Hz.",
+      "confidence": "moderate",
+      "confidence_why": "Several controlled studies, including samples of 1,000 and 1,709, agree there is no dependable benefit at beta rates; confidence is low for 40 Hz, where small positive studies are unreplicated.",
+      "design_implications": [
+        "EVIDENCE: Do not use beta-rate binaural beats. Large home studies at 15-20 Hz found no benefit and one found impairment (klichowski-2026, klichowski-2023).",
+        "INFERENCE: Leave 40 Hz beats out as well for now. The positive reading result (zhao-2025) is one small preprint, so treat it as a later user test, not a default.",
+        "EVIDENCE: Do not make brainwave-entrainment claims in the product; most reviewed EEG studies did not support entrainment (ingendoh-2023).",
+        "INFERENCE: Use stereo only for width and comfort, and avoid steady detuned sine pairs split between the ears, which would create binaural beats by accident.",
+        "INFERENCE: This removes the need for a dedicated binaural oscillator, and the engine need not require headphones."
+      ],
+      "gaps": "None of the sources reviewed here tested programmers, code tasks or 60-120 minute exposure; the vigilance task in melnichuk-2025 ran about 33 minutes. The 40 Hz reading and attention gains need independent replication."
+    }
+  ]
+}

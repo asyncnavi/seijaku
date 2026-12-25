@@ -1,0 +1,462 @@
+{
+ "aksoy-2023": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "alikadic-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "asee-programming-music-2008": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "awada-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "banbury-1997": {
+  "note": "",
+  "status": "ok"
+ },
+ "beerendonk-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "bell-2012": {
+  "note": "",
+  "status": "ok"
+ },
+ "bell-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "bell-2021": {
+  "note": "",
+  "status": "ok"
+ },
+ "bell-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "brungart-2001": {
+  "note": "",
+  "status": "ok"
+ },
+ "cheah-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "cheung-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "chmiel-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "corbett-2015": {
+  "note": "",
+  "status": "ok"
+ },
+ "defrancesco-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "deng-2025": {
+  "note": "notice: ['correction']",
+  "status": "ok"
+ },
+ "ebu-r128-2023": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "eerola-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "ellermeier-2014": {
+  "note": "",
+  "status": "ok"
+ },
+ "erfanian-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "faerovik-2025": {
+  "note": "notice: ['retraction', 'retraction']",
+  "status": "ok"
+ },
+ "fastl-2005": {
+  "note": "",
+  "status": "ok"
+ },
+ "fujikawa-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "fukuie-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "garciaargibay-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "giannoulis-2012": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "gigliotti-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "gold-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "gonzalez-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "haake-2011": {
+  "note": "",
+  "status": "ok"
+ },
+ "haapakangas-2011": {
+  "note": "",
+  "status": "ok"
+ },
+ "haapakangas-2020": {
+  "note": "",
+  "status": "ok"
+ },
+ "halin-2014": {
+  "note": "",
+  "status": "ok"
+ },
+ "haruvi-2021": {
+  "note": "",
+  "status": "ok"
+ },
+ "hellbruck-1996": {
+  "note": "",
+  "status": "ok"
+ },
+ "hongisto-2015": {
+  "note": "",
+  "status": "ok"
+ },
+ "hongisto-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "hongisto-2018": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "hughes-2013": {
+  "note": "",
+  "status": "ok"
+ },
+ "husain-2002": {
+  "note": "",
+  "status": "ok"
+ },
+ "ingendoh-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "jahncke-2016": {
+  "note": "",
+  "status": "ok"
+ },
+ "johansson-2012": {
+  "note": "",
+  "status": "ok"
+ },
+ "kampfe-2011": {
+  "note": "",
+  "status": "ok"
+ },
+ "kattner-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "keeler-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "keusvandepoll-2015": {
+  "note": "",
+  "status": "ok"
+ },
+ "kiss-2021": {
+  "note": "",
+  "status": "ok"
+ },
+ "kiss-2024": {
+  "note": "notice: ['correction']",
+  "status": "ok"
+ },
+ "klichowski-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "klichowski-2026": {
+  "note": "",
+  "status": "ok"
+ },
+ "kussner-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "lazzarini-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "lehmann-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "lenne-2020": {
+  "note": "",
+  "status": "ok"
+ },
+ "lerch-2025": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "lesiuk-2005": {
+  "note": "",
+  "status": "ok"
+ },
+ "lesiuk-2010": {
+  "note": "",
+  "status": "ok"
+ },
+ "lesiuk-2011": {
+  "note": "",
+  "status": "ok"
+ },
+ "liang-2024": {
+  "note": "",
+  "status": "ok"
+ },
+ "lin-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "lu-2020": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "madison-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "manippa-2024": {
+  "note": "",
+  "status": "ok"
+ },
+ "marsh-2021": {
+  "note": "",
+  "status": "ok"
+ },
+ "massonnie-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "mcdermott-2011": {
+  "note": "",
+  "status": "ok"
+ },
+ "mehta-2012": {
+  "note": "",
+  "status": "ok"
+ },
+ "melnichuk-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "moffat-2018": {
+  "note": "",
+  "status": "ok"
+ },
+ "montoya-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "mossbridge-2016": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "nigg-2024": {
+  "note": "",
+  "status": "ok"
+ },
+ "orozcoperez-2020": {
+  "note": "",
+  "status": "ok"
+ },
+ "orpella-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "pietschnig-2010": {
+  "note": "",
+  "status": "ok"
+ },
+ "plut-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "proverbio-2018": {
+  "note": "",
+  "status": "ok"
+ },
+ "que-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "ritter-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "robison-2022": {
+  "note": "",
+  "status": "ok"
+ },
+ "roer-2014a": {
+  "note": "",
+  "status": "ok"
+ },
+ "roer-2014b": {
+  "note": "",
+  "status": "ok"
+ },
+ "romancaballero-2024": {
+  "note": "",
+  "status": "ok"
+ },
+ "romano-2018": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "romano-2020": {
+  "note": "",
+  "status": "ok"
+ },
+ "schaffer-2018": {
+  "note": "",
+  "status": "ok"
+ },
+ "schlittmeier-2008a": {
+  "note": "",
+  "status": "ok"
+ },
+ "schlittmeier-2008b": {
+  "note": "",
+  "status": "ok"
+ },
+ "schweppe-2020": {
+  "note": "",
+  "status": "ok"
+ },
+ "smith-2010": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "soderlund-2024": {
+  "note": "",
+  "status": "ok"
+ },
+ "souza-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "suzuki-2004": {
+  "note": "",
+  "status": "ok"
+ },
+ "szpunar-2004": {
+  "note": "",
+  "status": "ok"
+ },
+ "thompson-2001": {
+  "note": "",
+  "status": "ok"
+ },
+ "thompson-2011": {
+  "note": "",
+  "status": "ok"
+ },
+ "threadgold-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "toy-2021": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "valimaki-2012": {
+  "note": "",
+  "status": "ok"
+ },
+ "vasilev-2018": {
+  "note": "",
+  "status": "ok"
+ },
+ "vasilev-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "vassie-2017": {
+  "note": "",
+  "status": "ok"
+ },
+ "virjonen-2019": {
+  "note": "",
+  "status": "ok"
+ },
+ "whitmer-2012": {
+  "note": "",
+  "status": "ok"
+ },
+ "whittle-1999": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "who-itu-2019": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "witek-2014": {
+  "note": "notice: ['correction']",
+  "status": "ok"
+ },
+ "woods-2019": {
+  "note": "",
+  "status": "no-doi"
+ },
+ "woods-2024": {
+  "note": "notice: ['correction', 'correction']",
+  "status": "ok"
+ },
+ "xia-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "yin-2023": {
+  "note": "",
+  "status": "ok"
+ },
+ "yokota-2025": {
+  "note": "",
+  "status": "ok"
+ },
+ "zhao-2025": {
+  "note": "",
+  "status": "ok"
+ }
+}

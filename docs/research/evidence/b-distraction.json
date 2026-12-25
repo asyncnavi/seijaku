@@ -1,0 +1,596 @@
+{
+  "sources": [
+    {
+      "id": "vasilev-2018",
+      "authors": "Vasilev MR, Kirkby JA, Angele B",
+      "year": 2018,
+      "title": "Auditory Distraction During Reading: A Bayesian Meta-Analysis of a Continuing Controversy",
+      "venue": "Perspectives on Psychological Science",
+      "doi": "10.1177/1745691617747398",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6139986/fullTextXML",
+      "design": "meta-analysis",
+      "n": "65 studies",
+      "population": "Children and adults in studies comparing reading or proofreading in silence with background noise, speech or music",
+      "read": "full-text",
+      "finding": "Pooled studies comparing reading in silence with reading under background sound. Noise, speech and music each had a small negative effect on comprehension; intelligible speech and lyrical music were the worst and about equally distracting. For non-lyrical music and for acoustical noise, the simple effects were very close to 0 and did not reliably differ from each other. Effects on reading speed and proofreading were smaller, with credible intervals including 0.",
+      "effect": "Reading comprehension, Hedges's g [95% CrI]: all sounds -0.21 [-0.30, -0.13]; noise -0.17 [-0.33, 0.002]; speech -0.26 [-0.36, -0.17]; music (lyrical and non-lyrical pooled) -0.19 [-0.34, -0.05]. Lyrical music -0.35; intelligible speech -0.34. Lyrical versus non-lyrical mean difference -0.19 (95% probability). Reading speed, all sounds -0.06 [-0.15, 0.02]; proofreading, speech and noise -0.14 [-0.42, 0.04].",
+      "direction": "supports",
+      "limitations": "Silence was the baseline, so benefits from masking a noisy room were not tested. Many included studies were small, and the pooled music estimate mixes lyrical and non-lyrical music.",
+      "quote": "there was no reliable difference between nonlyrical music and acoustical noise",
+      "topics": [
+        "reading-verbal-processing",
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "souza-2023",
+      "authors": "Souza AS, Leal Barbosa LC",
+      "year": 2023,
+      "title": "Should We Turn off the Music? Music with Lyrics Interferes with Cognitive Tasks",
+      "venue": "Journal of Cognition",
+      "doi": "10.5334/joc.273",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10162369/fullTextXML",
+      "design": "experiment",
+      "n": "N = 113-123 across tasks, within-subjects",
+      "population": "Portuguese psychology students, tested online",
+      "read": "full-text",
+      "finding": "Verbal recall, visual recall, sentence reading comprehension and arithmetic were tested in silence, with lo-fi hip-hop instrumentals, and with lyrical music. Lyrics credibly impaired verbal and visual recall; instrumental lo-fi neither credibly helped nor harmed objective performance on any task. For reading, Table 1 shows lyrics credibly worse than instrumental music but not credibly worse than silence, which is weaker than the abstract states. Participants rated the instrumental music as having helped their reading although accuracy did not credibly improve.",
+      "effect": "Cohen's d [95% CI]. Lyrics vs silence: verbal recall -.32 [-.51, -.13], BF10 = 20.43; visual recall -.33 [-.52, -.15], BF10 = 40.79; reading -.19 [-.37, .00], BF10 = 0.70; arithmetic -.11 [-.31, .08], BF10 = 0.21. Instrumental vs silence: verbal recall -.16 [-.34, .03], BF10 = 0.33; visual recall -.23 [-.41, -.04], BF10 = 1.85; reading .14 [-.05, .32], BF10 = 0.29; arithmetic -.05 [-.24, .14], BF10 = 0.12. Instrumental vs lyrics, reading: .31 [.12, .50], BF10 = 18.25.",
+      "direction": "mixed",
+      "limitations": "Online, self-set volume, sessions of about 30 minutes and only four instrumental tracks. Reading was single sentences, not long documents. The abstract's d of about -0.3 for reading and d = -.19 for arithmetic do not match Table 1.",
+      "quote": "Instrumental music (hip-hop lo-fi) did not credibly hinder or improve performance.",
+      "topics": [
+        "reading-verbal-processing"
+      ]
+    },
+    {
+      "id": "cheah-2022",
+      "authors": "Cheah Y, Wong HK, Spitzer M, Coutinho E",
+      "year": 2022,
+      "title": "Background Music and Cognitive Task Performance: A Systematic Review of Task, Music, and Population Impact",
+      "venue": "Music & Science",
+      "doi": "10.1177/20592043221134392",
+      "url": "https://api.openalex.org/works/doi:10.1177/20592043221134392",
+      "design": "systematic-review",
+      "n": "95 articles (154 experiments)",
+      "population": "Participants in published background-music experiments across six cognitive domains",
+      "read": "abstract",
+      "finding": "PRISMA review using vote counting by direction of effect and sign tests. Background music was generally detrimental to memory and language tasks, lyrics tended to be worse than instrumental music, and most comparisons showed no effect. Harm appeared for difficult but not easy tasks, and for introverts but not extraverts. Only one positive effect, of instrumental music, was found.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Vote counting ignores effect size and study precision. The publisher page refused access, so only the abstract was read.",
+      "quote": "Only one positive effect (of instrumental BgM) was found; and in most cases, we did not find any effect of BgM on task performance.",
+      "topics": [
+        "reading-verbal-processing",
+        "auditory-distraction-working-memory"
+      ]
+    },
+    {
+      "id": "aksoy-2023",
+      "authors": "Hasırcı Aksoy S",
+      "year": 2023,
+      "title": "THE EFFECT OF MUSIC ON READING SKILL: A META-ANALYSIS STUDY",
+      "venue": "International Online Journal of Education and Teaching",
+      "doi": null,
+      "url": "https://api.openalex.org/works/W7217032231",
+      "design": "meta-analysis",
+      "n": "31 experimental/quasi-experimental studies",
+      "population": "Students in education studies published 2010-2021",
+      "read": "abstract",
+      "finding": "Pooled education studies of music and reading skills against a quiet learning environment, and found a small positive effect. The outcome covers reading aloud, phonemic awareness, vocabulary and grammar as well as comprehension, and the review covers several functions of music, not only background listening.",
+      "effect": "Hedges' g = 0.269, 95% CI = 0.058-0.481",
+      "direction": "against",
+      "limitations": "Mixes teaching interventions that use music with background listening, and includes quasi-experiments. The PDF could not be converted to text, so only the abstract was read.",
+      "quote": "It was concluded that music had a small effect size",
+      "topics": [
+        "reading-verbal-processing"
+      ]
+    },
+    {
+      "id": "thompson-2011",
+      "authors": "Thompson WF, Schellenberg EG, Letnic AK",
+      "year": 2011,
+      "title": "Fast and loud background music disrupts reading comprehension",
+      "venue": "Psychology of Music",
+      "doi": "10.1177/0305735611400173",
+      "url": "https://api.openalex.org/works/doi:10.1177/0305735611400173",
+      "design": "experiment",
+      "n": "25",
+      "population": "Participants reading short passages, with a separate silent-reading control group",
+      "read": "abstract",
+      "finding": "Tempo (slow, fast) and intensity (low, high) of instrumental background music were crossed within participants. The two interacted: comprehension fell significantly below the silent baseline only in the fast and loud condition.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Small sample, four minutes of reading per condition, and a baseline taken from a separate pilot group.",
+      "quote": "listening to background instrumental music is most likely to disrupt reading comprehension when the music is fast and loud",
+      "topics": [
+        "reading-verbal-processing"
+      ]
+    },
+    {
+      "id": "que-2023",
+      "authors": "Que Y, Zheng Y, Hsiao JH, Hu X",
+      "year": 2023,
+      "title": "Studying the effect of self-selected background music on reading task with eye movements",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-023-28426-1",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9886987/fullTextXML",
+      "design": "experiment",
+      "n": "100 (50 per group)",
+      "population": "Non-native English speakers reading English passages",
+      "read": "abstract",
+      "finding": "Participants read English passages in silence or with their own usual study music. Passage comprehension did not differ significantly, but the music group took significantly longer to read. Eye movements indicated heavier load on post-lexical processing; frequent music users and more proficient readers showed less load.",
+      "effect": "Comprehension: t(98) = 1.523, p = .131, d = .305, BF01 = 1.700. Reading time (longer with music): t(98) = 2.082, p = .040, d = .416, BF10 = 1.416.",
+      "direction": "mixed",
+      "limitations": "Low observed power and only weak Bayes factors either way. Self-chosen music was acoustically uncontrolled. The 100-120 minutes reported is the whole experiment, not listening time. Only the abstract and selected method and results passages were read.",
+      "quote": "Results showed no salient differences on passage comprehension accuracy or metacognition between the two groups.",
+      "topics": [
+        "reading-verbal-processing"
+      ]
+    },
+    {
+      "id": "ellermeier-2014",
+      "authors": "Ellermeier W, Zimmer K",
+      "year": 2014,
+      "title": "The psychoacoustics of the irrelevant sound effect",
+      "venue": "Acoustical Science and Technology",
+      "doi": "10.1250/ast.35.10",
+      "url": "https://www.jstage.jst.go.jp/article/ast/35/1/35_E141002/_pdf",
+      "design": "review",
+      "n": null,
+      "population": "Mostly adult serial-recall participants across the irrelevant-sound literature",
+      "read": "full-text",
+      "finding": "Reviews which physical features of ignored sound disrupt serial recall. Pitch or spectral change over time is necessary; level change or amplitude modulation alone does not produce the effect, and stationary noise does not differ from quiet. Speech is worst, music is intermediate, and tones or frequency-modulated sounds are smaller. In a re-analysed frequency-modulation dataset, errors peaked near 4 Hz for continuous FM and lower for interrupted FM.",
+      "effect": "Relative increase in error rate: speech about 50% on average; instrumental music 13.1% to 62.7% across tabulated studies; amplitude-modulated noise or level change -5.7% to 11.9%; most harmful FM sound 22.5%; continuous FM near 4 Hz about 11%.",
+      "direction": "supports",
+      "limitations": "Narrative review by authors active in the field. The FM-rate data come from an unpublished diploma thesis (24 participants) and the vocoder data from a 20-person conference paper. The authors note effects are greatly attenuated in non-serial tasks such as text comprehension.",
+      "quote": "noticeable spectral change over time is a necessary condition to observe an ISE, while level change by itself is not",
+      "topics": [
+        "irrelevant-sound-effect",
+        "habituation"
+      ]
+    },
+    {
+      "id": "schweppe-2020",
+      "authors": "Schweppe J, Knigge J",
+      "year": 2020,
+      "title": "Irrelevant music: How suprasegmental changes of a melody's tempo and mode affect the disruptive potential of music on serial recall",
+      "venue": "Memory & Cognition",
+      "doi": "10.3758/s13421-020-01037-1",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7381464/fullTextXML",
+      "design": "experiment",
+      "n": "30 non-music students plus 30 music students (three excluded)",
+      "population": "German university students",
+      "read": "full-text",
+      "finding": "A two-bar piano melody was repeated four times per trial either identically or with changes of tempo, mode or both. Music overall lowered serial recall relative to silence. Tempo changes added a small further cost, while mode changes added none, in both non-musicians and music students.",
+      "effect": "Exp 1a: silence vs all sound 53% vs 48%, F(1,29) = 14.62, p < .001, partial eta squared = .335; silence vs unchanged melody 53% vs 50%, F(1,29) = 3.80, p = .06. Combined samples: tempo change 49% vs 52%, F(1,55) = 9.58, p = .003, partial eta squared = .148; mode change F(1,55) = 0.37, p = .547, BF01 = 16.949.",
+      "direction": "supports",
+      "limitations": "One very familiar nursery melody and trials lasting seconds. Tempo jumps were abrupt (60, 80, 122 and 160 bpm segments), so gradual drift is untested.",
+      "quote": "only the tempo variation caused an additional harmful effect",
+      "topics": [
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "schlittmeier-2008a",
+      "authors": "Schlittmeier SJ, Hellbrück J, Klatte M",
+      "year": 2008,
+      "title": "Does irrelevant music cause an irrelevant sound effect for auditory items?",
+      "venue": "European Journal of Cognitive Psychology",
+      "doi": "10.1080/09541440701427838",
+      "url": "https://api.openalex.org/works/doi:10.1080/09541440701427838",
+      "design": "experiment",
+      "n": "90 (Exp 1); 60 (Exp 1b)",
+      "population": "Not described in the abstract",
+      "read": "abstract",
+      "finding": "Serial recall of heard items was tested during instrumental staccato music, legato music and silence. Staccato music reduced recall relative to both legato music and silence. Experiment 1b replicated the usual effect of changing-state speech against steady-state speech, pink noise and silence.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Closed access, so only the abstract was read and no effect size was available. The task was auditory digit-style recall, not knowledge work.",
+      "quote": "instrumental staccato-music reduces auditory serial recall compared to legato-music and silence",
+      "topics": [
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "schlittmeier-2008b",
+      "authors": "Schlittmeier SJ, Hellbrück J",
+      "year": 2008,
+      "title": "Background music as noise abatement in open-plan offices: A laboratory study on performance effects and subjective preferences",
+      "venue": "Applied Cognitive Psychology",
+      "doi": "10.1002/acp.1498",
+      "url": "https://api.openalex.org/works/doi:10.1002/acp.1498",
+      "design": "experiment",
+      "n": "30 (Exp 1); 20 (Exp 2)",
+      "population": "Not described in the abstract",
+      "read": "abstract",
+      "finding": "Staccato music, legato music or continuous noise was superimposed on office noise during verbal serial recall. Only continuous noise significantly reduced the harm caused by office noise. Legato music alone did not lower performance, yet it did not offset office noise either. Most participants would still prefer legato music to continuous noise.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Small samples, serial recall only, and abstract-only access. Appeared online in 2008 and in the 2009 print volume.",
+      "quote": "only continuous noise reduced the detrimental impact of office noise significantly",
+      "topics": [
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "kattner-2022",
+      "authors": "Kattner F, Hanl S, Paul L, Ellermeier W",
+      "year": 2022,
+      "title": "Task-specific auditory distraction in serial recall and mental arithmetic",
+      "venue": "Memory & Cognition",
+      "doi": "10.3758/s13421-022-01363-6",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9569014/fullTextXML",
+      "design": "experiment",
+      "n": "31 (Exp 1); 101 (Exp 2); three experiments in total",
+      "population": "Adults, one laboratory and two online experiments",
+      "read": "abstract",
+      "finding": "Changing-state speech disrupted serial recall in all three experiments but did not generally impair mental arithmetic. A deviant voice did not reliably disrupt serial recall or simple arithmetic, but did disrupt a more demanding equation-checking task when embedded in changing-state sound.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Two experiments ran online, and the failure to find the usual deviation effect may reflect procedure. Distractors were speech, not music. The abstract, general discussion and selected results were read, not the whole paper.",
+      "quote": "changing-state sound was found to disrupt serial recall, but it did not lead to a general decrement in performance in different mental arithmetic tasks",
+      "topics": [
+        "irrelevant-sound-effect",
+        "auditory-distraction-working-memory"
+      ]
+    },
+    {
+      "id": "hughes-2013",
+      "authors": "Hughes RW, Hurlstone MJ, Marsh JE, Vachon F, Jones DM",
+      "year": 2013,
+      "title": "Cognitive control of auditory distraction: Impact of task difficulty, foreknowledge, and working memory capacity supports duplex-mechanism account.",
+      "venue": "Journal of Experimental Psychology: Human Perception and Performance",
+      "doi": "10.1037/a0029064",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/a0029064%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Not described in the abstract",
+      "read": "abstract",
+      "finding": "Tested whether engagement shields serial recall from distraction. The effect of a deviant sound disappeared when the to-be-remembered items were harder to perceive or when the deviant was announced. The effect of continuously changing sound was unaffected by either, and only the deviation effect was related to working memory capacity.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Abstract only. Difficulty was perceptual (degraded items), which is not the same as conceptual difficulty in programming.",
+      "quote": "was abolished when focal-task engagement was promoted",
+      "topics": [
+        "auditory-distraction-working-memory"
+      ]
+    },
+    {
+      "id": "bell-2021",
+      "authors": "Bell R, Mieth L, Buchner A, Röer JP",
+      "year": 2021,
+      "title": "Monetary incentives have only limited effects on auditory distraction: evidence for the automaticity of cross-modal attention capture",
+      "venue": "Psychological Research",
+      "doi": "10.1007/s00426-020-01455-5",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8476381/fullTextXML",
+      "design": "experiment",
+      "n": "113 (Exp 1); 173 (Exp 2)",
+      "population": "University participants, Düsseldorf",
+      "read": "abstract",
+      "finding": "Paid incentives clearly improved serial recall, showing higher engagement, but did not shrink the auditory deviant effect or the changing-state effect. Distraction by spoken sentences fell only slightly relative to quiet and stayed strong under high engagement.",
+      "effect": "Exp 1: incentive main effect F(1,112) = 72.51, p < 0.001, partial eta squared = 0.39; incentive by distractor F(2,111) = 2.36, p = 0.10, partial eta squared = 0.04; auditory-deviant effect by incentive F(1,112) < 0.01, p = 0.98.",
+      "direction": "against",
+      "limitations": "Short serial-recall trials with speech distractors. Incentives raise motivation but may not equal the absorption of difficult work. The abstract and selected method and results passages were read, not the whole paper.",
+      "quote": "strong effects of auditory distraction on performance persisted in conditions of high task engagement in both experiments",
+      "topics": [
+        "auditory-distraction-working-memory"
+      ]
+    },
+    {
+      "id": "bell-2019",
+      "authors": "Bell R, Mieth L, Röer JP, Troche SJ, Buchner A",
+      "year": 2019,
+      "title": "Preregistered Replication of the Auditory Deviant Effect: A Robust Benchmark Finding",
+      "venue": "Journal of Cognition",
+      "doi": "10.5334/joc.64",
+      "url": "https://journalofcognition.org/articles/10.5334/joc.64",
+      "design": "experiment",
+      "n": "273",
+      "population": "University participants, mean age 22, tested in two sessions",
+      "read": "full-text",
+      "finding": "A large preregistered replication confirmed that one deviant in a repeated sequence disrupts serial recall, and that continuously changing sequences disrupt it more than a single deviant. Neither effect changed reliably across trials or between two sessions about a week apart, so there was no evidence of habituation.",
+      "effect": "Changing-state effect F(1,272) = 147.80, p < .01, partial eta squared = .35; auditory deviant effect F(1,272) = 30.02, p < .01, partial eta squared = .10; distractor condition by session F(2,271) = 0.35, p = .70, partial eta squared < .01; distractor condition by trial F(14,259) = 1.44, p = .13, partial eta squared = .07.",
+      "direction": "supports",
+      "limitations": "Only eight trials per condition per session, chosen deliberately to limit habituation, so it is a weak test of long exposure. Distractors were spoken words.",
+      "quote": "The auditory deviant effect was successfully replicated.",
+      "topics": [
+        "auditory-distraction-working-memory",
+        "irrelevant-sound-effect",
+        "habituation"
+      ]
+    },
+    {
+      "id": "roer-2014a",
+      "authors": "Röer JP, Bell R, Buchner A",
+      "year": 2014,
+      "title": "What Determines Auditory Distraction? On the Roles of Local Auditory Changes and Expectation Violations",
+      "venue": "PLoS ONE",
+      "doi": "10.1371/journal.pone.0084166",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3882218/fullTextXML",
+      "design": "experiment",
+      "n": "98, 59, 69 and 67 (Exps 1-4)",
+      "population": "University students, Düsseldorf",
+      "read": "abstract",
+      "finding": "Listeners became familiar with piano melodies or sentences that then either continued as expected or unexpectedly froze on a repeated tone or word. The unexpected steady ending disrupted serial recall more than the expected changing ending, although it contained fewer acoustic changes. The extra disruption needed prior learning of the specific sequence and shrank markedly with repetition.",
+      "effect": "Exp 1 (piano melodies): distractor condition F(2,96) = 38.80, p < .001, partial eta squared = .45; unexpected ending versus quiet, interaction with ordinal trial position F(7,91) = 7.30, p < .001, partial eta squared = .24.",
+      "direction": "supports",
+      "limitations": "Short trials at about 65 dB(A), and the violation tested was an abrupt switch to a repeated note, not subtle generative variation. The abstract and selected method and results passages were read, not the whole paper.",
+      "quote": "greater disruption by auditory sequences ending in unexpected steady state distractor repetitions compared to auditory sequences with expected changing state endings",
+      "topics": [
+        "auditory-distraction-working-memory",
+        "habituation",
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "vasilev-2019",
+      "authors": "Vasilev MR, Parmentier FBR, Angele B, Kirkby JA",
+      "year": 2019,
+      "title": "Distraction by deviant sounds during reading: An eye-movement study",
+      "venue": "Quarterly Journal of Experimental Psychology",
+      "doi": "10.1177/1747021818820816",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6613176/fullTextXML",
+      "design": "experiment",
+      "n": "48",
+      "population": "University students, native speakers of British English",
+      "read": "abstract",
+      "finding": "A 50 ms tone sounded when readers fixated target words, and was occasionally replaced by a white-noise burst. The deviant lengthened the current fixation from about 180 ms after onset and made regressions more likely. Repeated standard tones did not differ from silence, and comprehension accuracy was the same in all conditions.",
+      "effect": "Deviant vs standard: first fixation duration d = 0.20; single fixation duration d = 0.29; gaze duration d = 0.21; total viewing time d = 0.18; regression probability d = 0.25. Comprehension 95.1% silence, 94.7% standard, 95.2% deviant (all |z| < 0.49).",
+      "direction": "mixed",
+      "limitations": "Isolated easy sentences with near-ceiling comprehension, so costs to deep understanding could not show. The abstract and selected method and results passages were read, not the whole paper.",
+      "quote": "The deviant sound resulted in significantly longer fixation durations on the target words relative to the standard sound.",
+      "topics": [
+        "auditory-distraction-working-memory",
+        "reading-verbal-processing"
+      ]
+    },
+    {
+      "id": "halin-2014",
+      "authors": "Halin N, Marsh JE, Haga A, Holmgren M, Sörqvist P",
+      "year": 2014,
+      "title": "Effects of speech on proofreading: Can task-engagement manipulations shield against distraction?",
+      "venue": "Journal of Experimental Psychology: Applied",
+      "doi": "10.1037/xap0000002",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/xap0000002%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Not described in the abstract",
+      "read": "abstract",
+      "finding": "Participants proofread normal or hard-to-read text in silence or with background speech. Speech impaired detection of semantic or contextual errors only when the text was easy to read. A difficult font or visual noise removed the effect.",
+      "effect": null,
+      "direction": "mixed",
+      "limitations": "Abstract only. The shield was perceptual difficulty of the text, not difficulty of ideas, and the distractor was speech.",
+      "quote": "increased task demands, which lead to greater focal-task engagement, may shield against the distracting effects of background speech on proofreading",
+      "topics": [
+        "reading-verbal-processing",
+        "auditory-distraction-working-memory"
+      ]
+    },
+    {
+      "id": "banbury-1997",
+      "authors": "Banbury S, Berry DC",
+      "year": 1997,
+      "title": "Habituation and dishabituation to speech and office noise.",
+      "venue": "Journal of Experimental Psychology: Applied",
+      "doi": "10.1037/1076-898X.3.3.181",
+      "url": "https://centaur.reading.ac.uk/4668/",
+      "design": "experiment",
+      "n": null,
+      "population": "Not described in the abstract",
+      "read": "abstract",
+      "finding": "Three laboratory experiments used memory for prose. Disruption by background speech habituated after 20 minutes of exposure, whatever its meaning or repetition, and office noise without speech also habituated. A 5-minute quiet period partly restored the disruption, whereas a change of voice did not.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Abstract only, with no sample size or effect size. Speech and office noise were tested, not music.",
+      "quote": "a 5-min period of quiet, but not a change in voice, was sufficient to partially restore the disruptive effects of the background noise previously habituated to",
+      "topics": [
+        "habituation",
+        "reading-verbal-processing"
+      ]
+    },
+    {
+      "id": "bell-2012",
+      "authors": "Bell R, Röer JP, Dentale S, Buchner A",
+      "year": 2012,
+      "title": "Habituation of the irrelevant sound effect: Evidence for an attentional theory of short-term memory disruption.",
+      "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+      "doi": "10.1037/a0028459",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1037/a0028459%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Not described in the abstract",
+      "read": "abstract",
+      "finding": "Tested whether passive pre-listening reduces later disruption of serial recall by speech. The effect was abolished after 20 minutes of passive listening and significantly reduced after 45 seconds. The benefit appeared only when the later distractor was the same material as in pre-exposure.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Abstract only, speech distractors, and passive listening before the task instead of exposure during work.",
+      "quote": "an attenuation of interference occurs only when the distractor material matches the material played in the preexposure phase",
+      "topics": [
+        "habituation",
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "roer-2014b",
+      "authors": "Röer JP, Bell R, Buchner A",
+      "year": 2014,
+      "title": "Evidence for habituation of the irrelevant-sound effect on serial recall",
+      "venue": "Memory & Cognition",
+      "doi": "10.3758/s13421-013-0381-y",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.3758/s13421-013-0381-y%22&format=json&resultType=core",
+      "design": "experiment",
+      "n": null,
+      "population": "Not described in the abstract",
+      "read": "abstract",
+      "finding": "Across four experiments, ignored speech and music were repeated from trial to trial during serial recall. Their disruptive effect relative to quiet was markedly reduced after eight repetitions, in blocked and random orders and for forward and backward playback.",
+      "effect": null,
+      "direction": "supports",
+      "limitations": "Abstract only. The same distractors were repeated exactly, so it does not show habituation to continuously new material.",
+      "quote": "the disruptive effects of to-be-ignored speech and music relative to a quiet control condition were markedly reduced after eight repetitions",
+      "topics": [
+        "habituation",
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "hellbruck-1996",
+      "authors": "Hellbrück J, Kuwano S, Namba S",
+      "year": 1996,
+      "title": "Irrelevant background speech and human performance: Is there long-term habituation?",
+      "venue": "Journal of the Acoustical Society of Japan (E)",
+      "doi": "10.1250/ast.17.239",
+      "url": "https://api.openalex.org/works/doi:10.1250/ast.17.239",
+      "design": "experiment",
+      "n": "12",
+      "population": "Volunteers in Germany and Japan",
+      "read": "abstract",
+      "finding": "Serial recall with background speech or speech-simulating noise was tested in three sessions about a week apart. Speech impaired recall by the same amount in every session, although overall performance improved. Speech-simulating noise had no effect.",
+      "effect": null,
+      "direction": "against",
+      "limitations": "Only 12 participants and abstract-only access. It tests habituation across weeks, not within one long session.",
+      "quote": "there is clearly no effect of habituation to the background speech",
+      "topics": [
+        "habituation",
+        "irrelevant-sound-effect"
+      ]
+    },
+    {
+      "id": "alikadic-2022",
+      "authors": "Alikadic L, Röer JP",
+      "year": 2022,
+      "title": "Loud Auditory Distractors Are More Difficult to Ignore After All.",
+      "venue": "Experimental Psychology",
+      "doi": "10.1027/1618-3169/a000554",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9609681/fullTextXML",
+      "design": "experiment",
+      "n": "130",
+      "population": "Participants with mean age 22.9",
+      "read": "abstract",
+      "finding": "A preregistered study compared steady-state, deviant and changing-state speech at two levels. The changing-state effect was the same size at both levels, but overall recall was worse at the higher level. Exploratory tests found no reliable reduction of the changing-state effect over trials.",
+      "effect": "Main effect of intensity F(1,129) = 7.08, p = .009, partial eta squared = .05; changing-state effect F(1,129) = 235.53, p < .001, partial eta squared = .65; changing state by intensity F(1,129) = .20, p = .654; auditory condition by trial position F(11,119) = 1.8, p = .059, partial eta squared = .14.",
+      "direction": "mixed",
+      "limitations": "The intensity main effect was unexpected and small. Only two levels and short trials were used. The abstract and selected method and results passages were read.",
+      "quote": "Steady-state and changing-state sequences presented at 75 dB(A) were more disruptive than presented at 45 dB(A)",
+      "topics": [
+        "irrelevant-sound-effect",
+        "habituation"
+      ]
+    },
+    {
+      "id": "romano-2020",
+      "authors": "Romano S, Scanniello G, Baldassarre MT, Fucci D",
+      "year": 2020,
+      "title": "On the Effect of Noise on Software Engineers' Performance: Results from Two Replicated Experiments",
+      "venue": "2020 46th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)",
+      "doi": "10.1109/SEAA51224.2020.00062",
+      "url": "https://gwern.net/doc/psychology/2020-romano.pdf",
+      "design": "experiment",
+      "n": "15 (replications); 55 and 42 (baseline experiments summarised in the paper)",
+      "population": "Computer engineering graduate students (replications) and computer science undergraduates (baseline)",
+      "read": "full-text",
+      "finding": "Students comprehended requirements or fixed Java faults with speech noise at 82 dB or in quiet at about 42 dB. Requirements comprehension was unaffected in both the baseline and the replication. Fault fixing was worse with noise in the baseline; in the replication it was significantly worse over the first 30 minutes but not over the full 60 minutes.",
+      "effect": "Fault fixing, condition effect: baseline p = 0.024 (first 30 minutes p = 0.028); replication 60 minutes p = 0.163, first 30 minutes p = 0.041. Requirements comprehension: all p > 0.3. Mean fault-fixing F-measure, normal vs noise: replication 0.67 vs 0.518; baseline 0.481 vs 0.315.",
+      "direction": "mixed",
+      "limitations": "Loud speech, not music or ambience, and only 15 students in the replication, so the 60-minute null is underpowered. The baseline fault-fixing test used only the first period because of a carryover effect.",
+      "quote": "noise significantly and negatively affects fixing faults if this task lasts 30 minutes, while it does not have a significant impact if the task lasts 60 minutes",
+      "topics": [
+        "auditory-distraction-working-memory",
+        "reading-verbal-processing"
+      ]
+    },
+    {
+      "id": "bell-2023",
+      "authors": "Bell R, Komar GF, Mieth L, Buchner A",
+      "year": 2023,
+      "title": "Evidence of a metacognitive illusion in judgments about the effects of music on cognitive performance",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-023-46169-x",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10618565/fullTextXML",
+      "design": "experiment",
+      "n": "122 (Exp 1); 101 (Exp 2)",
+      "population": "Mostly university students",
+      "read": "abstract",
+      "finding": "Piano melodies and Mozart excerpts were played forward or backward during serial recall. Both directions impaired recall equally relative to quiet, but listeners predicted that only the backward, less fluent music would distract them. The illusion shrank after experience but did not disappear.",
+      "effect": "Exp 1, disruption relative to quiet: forward t(121) = -5.59, p < 0.001, partial eta squared = 0.21; backward t(121) = -6.51, p < 0.001, partial eta squared = 0.26; forward vs backward F(1,120) = 0.46, p = 0.498, partial eta squared < 0.01.",
+      "direction": "supports",
+      "limitations": "Serial recall with short excerpts only. It does not show that pleasant music harms every task. The abstract and selected method and results passages were read, not the whole paper.",
+      "quote": "participants incorrectly predicted only backward music but not forward music to be distracting",
+      "topics": [
+        "irrelevant-sound-effect",
+        "auditory-distraction-working-memory"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "slug": "irrelevant-sound-effect",
+      "summary": "Main claim: ignored sound that changes acoustically from event to event disrupts verbal serial recall more than steady sound. The effect is strong and replicated in a preregistered sample of 273 (bell-2019). It extends to instrumental music: staccato is worse than legato, and tempo changes add a cost while mode changes do not. Pitch or spectral change appears necessary, whereas amplitude modulation alone generally does not produce the effect. The effect is largely tied to tasks that hold items in order; it did not carry over to mental arithmetic, and it only partly predicts reading results. Legato music was close to harmless in isolation, but it did not reduce the harm from office noise, whereas continuous noise did.",
+      "contradictions": "ellermeier-2014 says stationary or repeated sound is harmless and level does not matter; alikadic-2022 found that louder sequences lowered recall overall. kattner-2022 found no general changing-state cost in arithmetic, and vasilev-2018 found no reliable difference between non-lyrical music and acoustical noise in reading, contrary to a simple changing-state prediction. roer-2014a found that an unexpected steady ending disrupted more than an expected changing one, so the amount of change is not the only factor. Participants in schlittmeier-2008b preferred legato music although only continuous noise helped, and bell-2023 shows listeners misjudge which music distracts them.",
+      "confidence": "high",
+      "confidence_why": "The basic effect is large and well replicated for serial recall, although transfer to programming is untested and should be treated as low confidence.",
+      "design_implications": [
+        "EVIDENCE: Prefer connected (legato) tones over short detached (staccato) notes where performance matters; staccato impaired serial recall relative to legato and silence (schlittmeier-2008a).",
+        "EVIDENCE: Do not change tempo abruptly within a piece; tempo changes added a cost to serial recall (schweppe-2020).",
+        "EVIDENCE: Changing mode in an otherwise identical melody added no measurable cost, so modal colour is a safer source of variety than tempo (schweppe-2020).",
+        "EVIDENCE: Use continuous noise, not music alone, when the aim is to offset office noise (schlittmeier-2008b).",
+        "INFERENCE: Put movement into slow level changes before pitch or spectral changes, because level change alone did not produce the effect in serial recall (ellermeier-2014).",
+        "INFERENCE: Avoid pitch or filter modulation at fluctuation rates near 4 Hz and avoid slow interrupted pitch glides; errors peaked there, but the data are from one unpublished thesis with 24 participants (ellermeier-2014).",
+        "INFERENCE: Avoid formant-like filtering and vocal timbres, since speech and speech analogues disrupt most (ellermeier-2014).",
+        "INFERENCE: Keep the default playback level modest, since louder sequences lowered recall overall in one preregistered study (alikadic-2022).",
+        "INFERENCE: Treat user liking as a comfort measure, not proof of better performance (bell-2023, schlittmeier-2008b)."
+      ],
+      "gaps": "Nobody located here tested changing-state sound with programmers or with real coding. Trials last seconds, not 60-120 minutes. Gradual tempo drift, slow filter sweeps, evolving pads and granular textures have not been isolated, and no study found here compared generative with looped music."
+    },
+    {
+      "slug": "auditory-distraction-working-memory",
+      "summary": "Main claim: an unexpected sound captures attention and briefly disrupts the task in hand, separately from the cost of continuous change. The deviant effect replicates in a preregistered study but is smaller than the changing-state effect. What matters is violation of a learned expectation: an unexpected freeze to a repeated note disrupted more than expected melodic change. During reading, a deviant lengthens the current fixation and prompts regressions without lowering simple comprehension. Whether concentration protects against this is disputed. In the only programmer experiments found, loud speech noise hurt fault fixing in some analyses and never affected requirements comprehension.",
+      "contradictions": "hughes-2013 and halin-2014 report that harder or more engaging tasks remove distraction, while bell-2021 found that paid incentives raised performance without shrinking the deviant or changing-state effects. cheah-2022 points the other way from shielding, with music harming difficult but not easy tasks. kattner-2022 failed to find the deviant effect in serial recall, against bell-2019. romano-2020 found harm to fault fixing over 30 minutes but not reliably over 60.",
+      "confidence": "moderate",
+      "confidence_why": "Capture by deviants is replicated, but the two-mechanism account and the idea that hard work shields people are contested.",
+      "design_implications": [
+        "EVIDENCE: Avoid rare isolated events, such as a sudden noise burst in a regular background; they lengthen fixations during reading (vasilev-2019) and disrupt recall (bell-2019).",
+        "EVIDENCE: Sudden stops or freezes count as events too; an unexpected switch to repetition disrupted more than expected change (roer-2014a).",
+        "EVIDENCE: Do not claim that motivated or focused users are immune; incentives left distraction effects in place (bell-2021).",
+        "INFERENCE: Bound randomness so each new event stays within the range of pitch, level, timbre and density already established, and introduce new layers by slow fades.",
+        "INFERENCE: Give debugging soundscapes the strictest limits on novelty, because fault fixing was the more noise-sensitive programming task (romano-2020), although that study used loud speech.",
+        "INFERENCE: Reserve deliberate surprises, if any, for creative coding, and let the user turn them off.",
+        "INFERENCE: Avoid sounds resembling notifications, voices or alarms."
+      ],
+      "gaps": "No study found here tested music or generative ambience on debugging or code comprehension. The programmer evidence is students under 82 dB speech noise. Capture by gradual changes, by musical events inside a dense texture, and over 60-120 minutes is untested. Conceptual difficulty, as opposed to degraded text, has not been tested as a shield."
+    },
+    {
+      "slug": "reading-verbal-processing",
+      "summary": "Main claim: background sound generally gives a small cost to reading comprehension relative to silence, and language in the sound is the main driver. The best meta-analysis (65 studies) found small negative effects of speech, noise and music, with lyrical music and intelligible speech worst. Non-lyrical music was close to zero, which means harmless on average, not helpful. A large within-subject study found lo-fi instrumentals neither helped nor harmed, although listeners felt helped. Fast and loud instrumental music did lower comprehension. Self-chosen study music left comprehension statistically unchanged but lengthened reading time.",
+      "contradictions": "aksoy-2023 reports a small positive effect of music on reading skills, against the negative effects in vasilev-2018 and the mostly null or negative results in cheah-2022; its outcomes include phonemic awareness and reading aloud, so it does not directly test background listening while reading. souza-2023 states in its abstract that lyrics hurt reading, but its table shows no credible difference from silence, only from instrumental music. thompson-2011 found harm only when music was both fast and loud. halin-2014 found speech harmed proofreading only for easy-to-read text. que-2023 found no significant comprehension difference but longer reading time.",
+      "confidence": "moderate",
+      "confidence_why": "The harm from language is consistent across meta-analysis and experiments, but effects are small, many studies are underpowered and texts are short.",
+      "design_implications": [
+        "EVIDENCE: Use no lyrics or intelligible speech in any reading soundscape; both gave the largest comprehension costs (vasilev-2018).",
+        "EVIDENCE: Do not combine fast tempo with high level for reading (thompson-2011).",
+        "EVIDENCE: Do not claim that instrumental sound improves reading; the supported claim is that it is close to neutral on average (vasilev-2018, souza-2023).",
+        "EVIDENCE: Offer silence as a first-class option for reading, since the meta-analytic baseline of silence was not beaten by noise, speech or music (vasilev-2018).",
+        "INFERENCE: Present reading soundscapes as a replacement for worse sound, such as nearby conversation, and not as an improvement on a quiet room.",
+        "INFERENCE: Avoid wordless vocals and chopped voice samples as well, since resemblance to language is the risk, although this was not tested directly.",
+        "INFERENCE: Evaluate reading speed and rereading as well as comprehension, because costs can appear in time and not accuracy (que-2023, vasilev-2019)."
+      ],
+      "gaps": "No study found here tested source code or long technical documents with music. Most tasks last minutes and use short passages or sentences. Whether instrumental sound helps readers when it masks real office speech, compared with leaving the speech audible, is not answered by these reading studies."
+    },
+    {
+      "slug": "habituation",
+      "summary": "Main claim: disruption by a repeated or continuing background sound weakens with exposure. Supporting studies show the effect abolished after 20 minutes of passive listening, reduced after 45 seconds, and markedly reduced after eight repetitions. Memory for prose also stopped being disrupted by speech and office noise after 20 minutes. Other work finds no such change, including across weekly sessions and in larger preregistered experiments with few trials. Habituation is partly lost after five minutes of quiet. The evidence disagrees on whether the material must be the same, which is the key question for a generative engine.",
+      "contradictions": "For habituation: banbury-1997, bell-2012, roer-2014b, and roer-2014a for expectation violations. Against: hellbruck-1996 found stable disruption over three weekly sessions, ellermeier-2014 lists non-habituation as a robust finding, and bell-2019 and alikadic-2022 found no reliable change over trials. On repetition, bell-2012 found benefit only when the material matched the pre-exposure, whereas banbury-1997 found that repetition had no effect and a change of voice did not restore disruption.",
+      "confidence": "low",
+      "confidence_why": "Credible studies point in opposite directions, most used speech with short tasks, and several could be read only as abstracts.",
+      "design_implications": [
+        "EVIDENCE: Do not rely on users getting used to a disruptive sound; several studies found stable disruption (hellbruck-1996, bell-2019).",
+        "EVIDENCE: Avoid inserting quiet gaps of several minutes in a session; five minutes of quiet partly restored disruption by background noise (banbury-1997).",
+        "INFERENCE: Reuse a small, fixed set of timbres, pitches and motifs within a session so the material stays familiar, since habituation was specific to matching material in one study (bell-2012).",
+        "INFERENCE: Prefer continuous variation inside one stable sound world over a sequence of distinct sections or tracks.",
+        "INFERENCE: Use a short, gentle opening with little change and add movement later, because disruption was greatest early in the studies that found habituation.",
+        "INFERENCE: Fade back in slowly after a pause, treating it as a new start."
+      ],
+      "gaps": "No experiment found here measured habituation to instrumental or generative sound during 60-120 minutes of real work, and none used programmers. No study compared an exact loop with bounded generative variation. It is unknown whether gradual long-term evolution prevents habituation, restores distraction or simply reduces boredom."
+    }
+  ]
+}
