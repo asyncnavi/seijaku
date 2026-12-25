@@ -8,7 +8,7 @@ follows from the 16 specifications, which follow from the
 
 | Block | Covers these primitives | Used by |
 |---|---|---|
-| **Bed**: tilted noise, high-pass, low-pass, optional moving band, drift | tilt noise, biquad, svf, drift | 13 |
+| **Bed**: tilted noise, high-pass, low-pass, drift. A separate wind layer has a moving band | tilt noise, biquad, svf, drift | 13 |
 | **Pad**: up to five notes, in ten slots so that old and new chords can overlap | sine, triangle, saw and additive oscillators, envelope, drift, chord walk, voice-leading walk, chord loop | 10 |
 | **Notes**: a fixed pool of decaying voices | modal, electric piano, sine, saw, square, kick, noise hit | 5 |
 | **Drops**: a dense cloud of tiny resonators | drop cloud | 1 |
@@ -23,19 +23,21 @@ There are no plugins, no dynamic graph and no trait objects.
 
 ```text
 Preset (const data)
- ├─ beds: [Option<BedSpec>; 3]
- ├─ pad: Option<PadSpec>      harmony: Fixed | Walk | OneVoice | Loop
- ├─ drops: Option<DropSpec>
- ├─ hum: levels of three fixed sines
+ ├─ beds: up to 3 Bed         wind: Option<Wind>     drops: Option<Drops>
+ ├─ hum: up to 3 steady tones, as frequency and level
+ ├─ harmony: Harmony          Fixed | Walk | OneVoice | Loop
+ ├─ pad: Option<Pad>          plays the current chord
  ├─ score: Score              None | Pulse | Groove | Arp | Motifs | Bells
- ├─ space: SpaceSpec
- ├─ arcs: [Option<Lane>; 3]   parameter, shape, period, depth
+ ├─ space: Space              reverb, delay, tremolo
+ ├─ evolution: up to 3 Lane   target, shape, depth
  └─ gain_db                   calibrated so that all presets match in loudness
 ```
 
+The types are in `preset.rs` and the 16 values are in `catalogue.rs`.
+
 `Score` is an enum, so a soundscape cannot have two conflicting schedulers.
 
-An arc lane moves one parameter over minutes. It is driven by a whole-sample
+An evolution lane (`Arc` in the matrix) moves one parameter over minutes. It is driven by a whole-sample
 counter. There are four shapes:
 
 | Shape | Behaviour | After 90 minutes |
@@ -52,7 +54,7 @@ No soundscape ends or restarts by itself.
 ```text
 AudioEngine                owns everything, no Rc, no locks, no globals
  ├─ scenes: [Scene; 2]     both allocated once in new()
- │   └─ Scene              owns its beds, pad, notes, drops, reverb, delay, Rng
+ │   └─ Scene              owns its beds, pad, notes, drops, score, reverb and delay
  ├─ crossfade              which scene is audible
  ├─ volume                 smoothed
  └─ limiter                shared by the mix
