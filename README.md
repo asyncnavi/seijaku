@@ -1,7 +1,10 @@
-# Flowctl
+# Seijaku 静寂
 
-Flowctl generates sound to work beside, for programmers. A Rust engine, compiled
-to WebAssembly, makes every sample in your browser while you listen. There are no
+Sound for the code you haven't written yet.
+
+Seijaku (静寂) is a Japanese word meaning silence and stillness. The project
+explores how sound, silence and concentration relate. A Rust engine, compiled to
+WebAssembly, makes every sample in your browser while you listen. There are no
 recordings, no accounts and no server.
 
 It has 16 soundscapes: four each for deep work, debugging, reading and creative
@@ -96,6 +99,8 @@ The site is static files. Build it, then upload the folder to Cloudflare Pages:
 pnpm build
 pnpm dlx wrangler pages deploy apps/web/dist
 ```
+
+The site will live at <https://seijaku.space>. It is not deployed yet.
 
 The page must be served over HTTPS, because browsers allow an AudioWorklet only
 there or on localhost.

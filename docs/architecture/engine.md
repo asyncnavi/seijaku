@@ -119,7 +119,7 @@ React ── AudioController (TypeScript) ── MessagePort ── Worklet ─�
 
 | Crate | Depends on | Holds |
 |---|---|---|
-| `dsp` | nothing | Oscillators, noise, filters, envelopes, drift, effects, mixing |
-| `engine` | `dsp` | Presets, composition, sequencing, scenes |
-| `wasm` | `engine`, `wasm-bindgen` | Bindings only |
-| `renderer` | `engine` | Command line WAV output and statistics |
+| `seijaku-dsp` | nothing | Oscillators, noise, filters, envelopes, drift, effects, mixing |
+| `seijaku-engine` | `seijaku-dsp` | Presets, composition, sequencing, scenes |
+| `seijaku-wasm` | `seijaku-engine`, `wasm-bindgen` | Bindings only |
+| `renderer` | `seijaku-engine` | Command line WAV output and statistics |

@@ -7,7 +7,7 @@ choose to keep on for 60 to 120 minutes?
 produce better work. Averaged over tasks, instrumental background sound is close
 to neutral and silence is hard to beat. The supported reasons to use sound are
 that it can hide intelligible speech, that chosen music can improve mood, and
-that it can reduce mind-wandering on easy tasks. Flowctl should therefore aim
+that it can reduce mind-wandering on easy tasks. Seijaku should therefore aim
 to be pleasant and to do no harm. It should not promise focus.
 
 ## How this review was done
@@ -218,5 +218,5 @@ The soundscape specifications cite these by number.
 
 No source studied programmers with generated audio, sessions of 60 to 120
 minutes, code reading, or gradual change such as slow filter movement. These gaps
-cover almost everything Flowctl does. Our designs are informed guesses that still
+cover almost everything Seijaku does. Our designs are informed guesses that still
 need listening tests, ideally blinded and compared with silence.
