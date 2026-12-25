@@ -1,4 +1,4 @@
-use crate::flush;
+use crate::{flush, oscillator::Phase};
 
 const LINES: usize = 8;
 /// Mutually prime lengths near 30 to 60 ms at 48 kHz, so echoes do not line up.
@@ -107,6 +107,61 @@ impl Reverb {
         }
         out.map(|x| x * self.level * 0.5)
     }
+}
+
+/// Slow stereo chorus. Each side adds a copy whose delay moves the other way.
+///
+/// The copies move by about two cents, so the ears never get a steady
+/// difference in pitch.
+#[derive(Clone, Debug)]
+pub struct Chorus {
+    buffer: Vec<f32>,
+    at: usize,
+    lfo: Phase,
+    step: u32,
+    sample_rate: f32,
+}
+
+impl Chorus {
+    const CENTRE: f32 = 0.007;
+    const DEPTH: f32 = 0.0008;
+    const HZ: f32 = 0.23;
+
+    pub fn new(sample_rate: f32) -> Self {
+        let size = ((Self::CENTRE + Self::DEPTH) * sample_rate) as usize + 3;
+        Self { buffer: vec![0.0; size], at: 0, lfo: Phase::default(), step: Phase::step(Self::HZ, sample_rate), sample_rate }
+    }
+
+    pub fn clear(&mut self) {
+        self.buffer.fill(0.0);
+        self.lfo = Phase::default();
+    }
+
+    /// `mix` is the level of the copies, from 0 to 1. Total power stays equal.
+    #[inline]
+    pub fn process(&mut self, input: [f32; 2], mix: f32) -> [f32; 2] {
+        self.buffer[self.at] = (input[0] + input[1]) * 0.5;
+        let sway = self.lfo.sine();
+        self.lfo.advance(self.step);
+        let size = self.buffer.len();
+        let read = |sway: f32| {
+            let delay = (Self::CENTRE + Self::DEPTH * sway) * self.sample_rate;
+            let (whole, part) = (delay as usize, delay.fract());
+            let tap = |back: usize| self.buffer[(self.at + size - back) % size];
+            tap(whole) + (tap(whole + 1) - tap(whole)) * part
+        };
+        let wet = [read(sway), read(-sway)];
+        self.at = (self.at + 1) % size;
+        let level = 1.0 / (1.0 + mix * mix).sqrt();
+        [(input[0] + wet[0] * mix) * level, (input[1] + wet[1] * mix) * level]
+    }
+}
+
+/// Soft saturation. Quiet sounds pass unchanged and loud ones round off.
+#[inline]
+pub fn saturate(x: f32) -> f32 {
+    let x = x.clamp(-3.0, 3.0);
+    x * (27.0 + x * x) / (27.0 + 9.0 * x * x)
 }
 
 /// Stereo echo. Repeats alternate sides and get darker.
@@ -288,5 +343,30 @@ mod tests {
         r.configure(f32::NAN, f32::NAN);
         d.configure(f32::INFINITY, f32::NAN);
         assert!(r.process([1.0; 2])[0].is_finite() && d.process(1.0)[0].is_finite());
+    }
+
+    #[test]
+    fn chorus_widens_and_keeps_the_level() {
+        let mut c = Chorus::new(48_000.0);
+        let mut noise = crate::rng::Rng::new(3);
+        let (mut before, mut after, mut side) = (0.0, 0.0, 0.0);
+        for _ in 0..480_000 {
+            let x = noise.bipolar();
+            let y = c.process([x, x], 0.7);
+            before += 2.0 * x * x;
+            after += y[0] * y[0] + y[1] * y[1];
+            side += (y[0] - y[1]).powi(2);
+        }
+        let change = 10.0 * (after / before).log10();
+        // Reading between samples dulls the top of white noise a little.
+        assert!(change.abs() < 0.6, "{change} dB");
+        assert!(side / after > 0.05);
+    }
+
+    #[test]
+    fn saturation_is_smooth_and_bounded() {
+        assert!((saturate(0.05) - 0.05).abs() < 1e-4);
+        let x: Vec<f32> = (-500..=500).map(|i| saturate(i as f32 / 100.0)).collect();
+        assert!(x.windows(2).all(|w| w[1] >= w[0] - 1e-6) && x[1000] < 1.0001);
     }
 }

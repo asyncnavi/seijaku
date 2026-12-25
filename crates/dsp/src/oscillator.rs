@@ -1,6 +1,7 @@
 use core::f32::consts::TAU;
 
 const TURN: f32 = 4_294_967_296.0;
+const TURNS_PER_RADIAN: f64 = 4_294_967_296.0 / core::f64::consts::TAU;
 
 /// Position in a cycle. All of `u32` is one turn, so wrapping is exact, never
 /// drifts, and harmonic `k` is a wrapping multiplication by `k`.
@@ -32,6 +33,12 @@ impl Phase {
         let x = t * TAU;
         let q = x * x;
         x * (1.0 - q / 6.0 * (1.0 - q / 20.0 * (1.0 - q / 42.0 * (1.0 - q / 72.0))))
+    }
+
+    /// Sine of this phase moved by `radians`, for phase modulation.
+    #[inline]
+    pub fn sine_plus(self, radians: f32) -> f32 {
+        Phase(self.0.wrapping_add((f64::from(radians) * TURNS_PER_RADIAN) as i64 as u32)).sine()
     }
 
     #[inline]
@@ -133,6 +140,17 @@ mod tests {
     fn invalid_frequencies_are_silent() {
         for hz in [0.0, -5.0, f32::NAN, f32::INFINITY, SR] {
             assert_eq!(Phase::step(hz, SR), 0);
+        }
+    }
+
+    #[test]
+    fn phase_modulation_matches_the_formula() {
+        let mut p = Phase::default();
+        for i in 0..2_000 {
+            let x = i as f64 * core::f64::consts::TAU / 97.3;
+            let y = p.sine_plus(1.4 * p.sine());
+            assert!((f64::from(y) - (x + 1.4 * x.sin()).sin()).abs() < 1e-3, "{i}");
+            p.advance(Phase::step(1.0, 97.3));
         }
     }
 }
