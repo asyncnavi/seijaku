@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import { initSync, Player } from "@flowctl/audio-controller/wasm";
+import { initSync, Player } from "@seijaku/audio-controller/wasm";
 import { expect, test } from "vitest";
 import { CATEGORIES, PRESETS } from "./index.ts";
 
 test("the catalogue and the engine list the same soundscapes", () => {
-  initSync({ module: readFileSync(new URL("../../audio-controller/pkg/flowctl_bg.wasm", import.meta.url)) });
+  initSync({ module: readFileSync(new URL("../../audio-controller/pkg/seijaku_bg.wasm", import.meta.url)) });
   const engine = Array.from({ length: Player.preset_count() }, (_, i) => Player.preset_id(i));
   expect(PRESETS.map((p) => p.id).sort()).toEqual(engine.sort());
 });

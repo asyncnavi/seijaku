@@ -1,4 +1,4 @@
-import { CATEGORIES, PRESETS, SILENCE } from "@flowctl/presets";
+import { CATEGORIES, PRESETS, SILENCE } from "@seijaku/presets";
 import { type ReactNode, useId, useState } from "react";
 import { Illustration, type Mode } from "../illustrations/Illustration.tsx";
 

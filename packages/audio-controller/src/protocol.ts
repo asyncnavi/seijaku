@@ -19,4 +19,4 @@ export type Notice =
   | { readonly type: "ready"; readonly presetIds: readonly string[] }
   | { readonly type: "failed"; readonly message: string };
 
-export const PROCESSOR_NAME = "flowctl";
+export const PROCESSOR_NAME = "seijaku";

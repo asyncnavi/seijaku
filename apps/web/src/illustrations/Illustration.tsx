@@ -1,4 +1,4 @@
-import type { Category, SILENCE } from "@flowctl/presets";
+import type { Category, SILENCE } from "@seijaku/presets";
 import { type ReactNode, useId } from "react";
 
 export type Mode = Category | typeof SILENCE.category;

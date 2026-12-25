@@ -1,8 +1,8 @@
-import { AudioController, newSeed } from "@flowctl/audio-controller";
-import wasmUrl from "@flowctl/audio-controller/wasm-binary?url";
+import { AudioController, newSeed } from "@seijaku/audio-controller";
+import wasmUrl from "@seijaku/audio-controller/wasm-binary?url";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type Settings, saveSettings } from "../audio/settings.ts";
-import workletUrl from "../worklets/flowctl.worklet.ts?worker&url";
+import workletUrl from "../worklets/seijaku.worklet.ts?worker&url";
 
 export function usePlayer(initial: Settings) {
   const [settings, setSettings] = useState(initial);

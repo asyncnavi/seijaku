@@ -7,13 +7,13 @@ import { cpus, tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
-import { initSync, Player } from "../packages/audio-controller/pkg/flowctl.js";
+import { initSync, Player } from "../packages/audio-controller/pkg/seijaku.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RATE = 48_000;
 const BLOCK = 128;
 const BUDGET_US = (BLOCK / RATE) * 1e6;
-const bytes = readFileSync(join(root, "packages/audio-controller/pkg/flowctl_bg.wasm"));
+const bytes = readFileSync(join(root, "packages/audio-controller/pkg/seijaku_bg.wasm"));
 const compileStart = performance.now();
 const module = new WebAssembly.Module(bytes);
 const compiled = performance.now();
@@ -82,7 +82,7 @@ function readWav(path) {
 
 function compare() {
   const SECONDS = 40;
-  const folder = mkdtempSync(join(tmpdir(), "flowctl-"));
+  const folder = mkdtempSync(join(tmpdir(), "seijaku-"));
   let failed = false;
   try {
     ids.forEach((id, p) => {

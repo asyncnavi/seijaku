@@ -1,5 +1,5 @@
-import type { State } from "@flowctl/audio-controller";
-import { PRESETS, SILENCE } from "@flowctl/presets";
+import type { State } from "@seijaku/audio-controller";
+import { PRESETS, SILENCE } from "@seijaku/presets";
 import { Illustration } from "../illustrations/Illustration.tsx";
 
 interface Props {

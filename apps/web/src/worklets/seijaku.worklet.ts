@@ -1,6 +1,6 @@
-import "@flowctl/audio-controller/text-decoder";
-import { type Command, type Notice, PROCESSOR_NAME, type ProcessorOptions } from "@flowctl/audio-controller/protocol";
-import { initSync, Player } from "@flowctl/audio-controller/wasm";
+import "@seijaku/audio-controller/text-decoder";
+import { type Command, type Notice, PROCESSOR_NAME, type ProcessorOptions } from "@seijaku/audio-controller/protocol";
+import { initSync, Player } from "@seijaku/audio-controller/wasm";
 
 // TypeScript has no built-in types for the worklet scope.
 declare const sampleRate: number;
@@ -9,7 +9,7 @@ declare abstract class AudioWorkletProcessor {
 }
 declare function registerProcessor(name: string, processor: new (options: { processorOptions: ProcessorOptions }) => AudioWorkletProcessor): void;
 
-class FlowctlProcessor extends AudioWorkletProcessor {
+class SeijakuProcessor extends AudioWorkletProcessor {
   #player: Player | undefined;
   #memory: WebAssembly.Memory | undefined;
   #left = new Float32Array(0);
@@ -87,4 +87,4 @@ function apply(player: Player, command: Command): void {
   }
 }
 
-registerProcessor(PROCESSOR_NAME, FlowctlProcessor);
+registerProcessor(PROCESSOR_NAME, SeijakuProcessor);

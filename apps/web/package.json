@@ -8,8 +8,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@flowctl/audio-controller": "workspace:*",
-    "@flowctl/presets": "workspace:*",
+    "@seijaku/audio-controller": "workspace:*",
+    "@seijaku/presets": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

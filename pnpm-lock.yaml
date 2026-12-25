@@ -221,10 +221,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@flowctl/audio-controller':
+      '@seijaku/audio-controller':
         specifier: workspace:*
         version: link:../../packages/audio-controller
-      '@flowctl/presets':
+      '@seijaku/presets':
         specifier: workspace:*
         version: link:../../packages/presets
       react:
@@ -238,7 +238,7 @@ importers:
 
   packages/presets:
     devDependencies:
-      '@flowctl/audio-controller':
+      '@seijaku/audio-controller':
         specifier: workspace:*
         version: link:../audio-controller
 

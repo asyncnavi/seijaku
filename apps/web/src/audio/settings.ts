@@ -1,4 +1,4 @@
-import type { Seed } from "@flowctl/audio-controller";
+import type { Seed } from "@seijaku/audio-controller";
 
 export interface Settings {
   /** Kept during silence, so that the same session can continue. */

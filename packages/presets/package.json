@@ -1,9 +1,9 @@
 {
-  "name": "@flowctl/presets",
+  "name": "@seijaku/presets",
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",
   "devDependencies": {
-    "@flowctl/audio-controller": "workspace:*"
+    "@seijaku/audio-controller": "workspace:*"
   }
 }

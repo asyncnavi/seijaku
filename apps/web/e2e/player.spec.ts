@@ -1,4 +1,4 @@
-import { CATEGORIES, PRESETS } from "@flowctl/presets";
+import { CATEGORIES, PRESETS } from "@seijaku/presets";
 import { expect, type Page, test } from "@playwright/test";
 
 /** Record what reaches the speakers by tapping the real worklet's output. */

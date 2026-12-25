@@ -1,5 +1,5 @@
-import { newSeed } from "@flowctl/audio-controller";
-import { PRESETS } from "@flowctl/presets";
+import { newSeed } from "@seijaku/audio-controller";
+import { PRESETS } from "@seijaku/presets";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { loadSettings } from "./audio/settings.ts";
