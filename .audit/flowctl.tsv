@@ -10,3 +10,6 @@ time	decision	why	evidence	result
 2026-12-25	Add Arc primitive	Specs needed session evolution but the matrix missed it	design review	architecture updated
 2026-12-25	Targets change only with a logged reason	Otherwise the check proves nothing	design review	rule
 2026-12-25	Vertical slice passes its gate	All targets met, 90-minute run stable, plays in 3 engines	renderer --check; playwright 9/9	continue to 15 more
+2026-12-25	Onsets measured per octave band, bounded by the variation of noise	The broadband measure missed notes under other ringing notes and slow attacks. No target was changed	unit tests with known note rates; renderer --check	all 16 within target
+2026-12-25	Idle Loop pulse raised 4 dB	The pulse was hidden by its bed: 0.8 onsets found per minute instead of 50	renderer --check	49.9 per minute
+2026-12-25	Midnight Kernel drone raised 4 dB, Undertow widened	The pair measured 2.6 apart, below the 3.0 gate	renderer --check	5.4 apart
