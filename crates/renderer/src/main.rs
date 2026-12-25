@@ -141,7 +141,7 @@ fn misses(r: &Report, target: &serde_json::Value) -> Vec<String> {
 fn distance(a: &Report, b: &Report) -> f64 {
     let bands = a.bands.iter().zip(b.bands).map(|(x, y)| (x - y).clamp(-20.0, 20.0).powi(2)).sum::<f64>() / a.bands.len() as f64;
     let onsets = ((a.onsets_per_minute + 1.0) / (b.onsets_per_minute + 1.0)).log2().abs();
-    bands.sqrt() + onsets + (a.correlation - b.correlation).abs() * 4.0 + (a.swing - b.swing).abs()
+    bands.sqrt() + onsets + (a.correlation - b.correlation).abs() * 4.0 + (a.swing - b.swing).abs() + (a.tonal - b.tonal).abs() * 6.0
 }
 
 fn check(o: &Options) -> Result<bool, String> {
@@ -164,7 +164,7 @@ fn check(o: &Options) -> Result<bool, String> {
     );
     for (p, r) in &reports {
         println!(
-            "{:17} {:6.1} {:6.1} {:4.0}% {:6.0} {:5.2} {:6.1} {:5.2} {:6.2}",
+            "{:17} {:6.1} {:6.1} {:4.0}% {:6.0} {:5.2} {:6.1} {:5.2} {:6.2} {:5.2}",
             p.id,
             r.lufs,
             r.true_peak_db,
@@ -173,7 +173,8 @@ fn check(o: &Options) -> Result<bool, String> {
             r.correlation,
             r.onsets_per_minute,
             r.swing,
-            r.creep
+            r.creep,
+            r.tonal
         );
         let missed = misses(r, &targets[p.id]);
         ok &= missed.is_empty();
