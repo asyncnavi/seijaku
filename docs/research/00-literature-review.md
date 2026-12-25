@@ -14,7 +14,7 @@ to be pleasant and to do no harm. It should not promise focus.
 
 - 115 sources across 19 topics, collected on 25 December 2026 through web
   search, Crossref and Europe PMC.
-- Every source was opened. About half were available only as abstracts, and the
+- Every source was opened. 51 were read in full and 64 only as abstracts, and the
   [matrix](05-evidence-matrix.md) marks which.
 - Each topic included a search for null, contradictory and failed-replication
   results.
@@ -137,7 +137,7 @@ at 40 Hz have not been replicated.
 Confidence: moderate that arousal matters, low on any target.
 
 Tempo changes arousal [husain-2002] and the speed of overt behaviour, but had no
-overall effect on performance [kampfe-2010]. Reading suffered only when music was
+overall effect on performance [kampfe-2011]. Reading suffered only when music was
 both fast (150 bpm) and loud (72.4 dB) [thompson-2012]. The Yerkes-Dodson "law"
 has weak foundations [corbett-2015]. No source gives an optimal BPM.
 
@@ -205,7 +205,7 @@ The soundscape specifications cite these by number.
 | **R2** Tones connect and swell. No sharp attacks outside Creative Coding | Evidence from serial recall [schlittmeier-2008a] |
 | **R3** No abrupt tempo change, stop, or new layer. Layers fade | Evidence [schweppe-2020], [roer-2014a]. Fade lengths are taste |
 | **R4** Noise level drifts slowly and shallowly, well below 1 Hz | Evidence [virjonen-2019], [schaffer-2018] |
-| **R5** Energy below 200 Hz stays under half of the total, unweighted | Evidence that dominance is a problem [liang-2024]. Our limit is taste |
+| **R5** Energy below 200 Hz stays under half of the total, unweighted. Creative Coding is exempt, because bass and kick are part of the music | Evidence that dominance is a problem [liang-2024]. Our limit is taste |
 | **R6** Noise is pink or darker, never white | Weak evidence on comfort [lu-2020] |
 | **R7** No binaural beats, and no 8 to 40 Hz modulation | Evidence of no dependable benefit [klichowski-2026], [virjonen-2019] |
 | **R8** One fixed palette per soundscape, varied inside set limits | Inference from [bell-2012], [szpunar-2004] |

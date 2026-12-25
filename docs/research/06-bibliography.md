@@ -877,13 +877,13 @@ Thompson WF, Schellenberg EG, Husain G (2001). *Arousal, mood, and the Mozart ef
 - Finding: Compared spatial ability after a pleasant, energetic Mozart sonata, a slow, sad Albinoni adagio, or silence. Performance was better than silence only after the Mozart. The advantage disappeared once enjoyment, arousal and mood were statistically controlled.
 - Quote: "These findings provide compelling evidence that the Mozart effect is an artifact of arousal and mood."
 
-### thompson-2011
+### thompson-2012
 
-Thompson WF, Schellenberg EG, Letnic AK (2011). *Fast and loud background music disrupts reading comprehension*. Psychology of Music. https://doi.org/10.1177/0305735611400173
+Thompson WF, Schellenberg EG, Letnic AK (2012). *Fast and loud background music disrupts reading comprehension*. Psychology of Music. https://doi.org/10.1177/0305735611400173
 
-- Opened: https://api.openalex.org/works/doi:10.1177/0305735611400173
-- experiment, read as abstract, record checked
-- Finding: Tempo (slow, fast) and intensity (low, high) of instrumental background music were crossed within participants. The two interacted: comprehension fell significantly below the silent baseline only in the fast and loud condition.
+- Opened: https://sites.utm.utoronto.ca/sites/sites.utm.utoronto.ca.glenn_website/files/download/ThompsonEtAl2012.pdf
+- experiment, read as full-text, record checked
+- Finding: Crossed slow (110 bpm) and fast (150 bpm) instrumental music with soft (60 dB) and loud (72.4 dB) levels during reading. Only the fast and loud condition fell below the silent baseline. No condition beat silence, and loudness mattered only at the fast tempo.
 - Quote: "listening to background instrumental music is most likely to disrupt reading comprehension when the music is fast and loud"
 
 ### threadgold-2019
