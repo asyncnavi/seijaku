@@ -10,6 +10,6 @@ const PATH = [process.env.PATH, join(homedir(), ".cargo", "bin")].join(delimiter
 const args = ["build", "crates/wasm", "--release", "--target", "web", "--no-pack", "--out-dir", "../../packages/audio-controller/pkg", "--out-name", "flowctl"];
 const { error, status } = spawnSync("wasm-pack", args, { cwd: root, stdio: "inherit", env: { ...process.env, PATH } });
 if (error) {
-  console.error("wasm-pack was not found. See "Run it" in README.md.");
+  console.error('wasm-pack was not found. See "Run it" in README.md.');
 }
 process.exit(error ? 1 : (status ?? 1));
