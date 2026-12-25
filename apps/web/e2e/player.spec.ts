@@ -27,6 +27,12 @@ const level = (page: Page) =>
 
 const contextState = (page: Page) => page.evaluate(() => (window as unknown as { audioContext: AudioContext }).audioContext.state);
 
+test("the page carries the product name", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Seijaku — Generative Soundscapes for Programmers");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seijaku 静寂");
+});
+
 test("plays, changes volume, pauses and releases the device", async ({ page }) => {
   await tapOutput(page);
   await page.goto("/");

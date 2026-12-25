@@ -17,6 +17,7 @@
 
 @theme inline {
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, Georgia, serif;
+  --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
   --color-muted: var(--soft);
   --color-alert: var(--danger);
 }
