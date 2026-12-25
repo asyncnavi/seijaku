@@ -1,4 +1,5 @@
 import type { Seed } from "@seijaku/audio-controller";
+import { OPEN, type Plan, parsePlan } from "./timer.ts";
 
 export interface Settings {
   /** Kept during silence, so that the same session can continue. */
@@ -6,10 +7,11 @@ export interface Settings {
   readonly silent: boolean;
   readonly volume: number;
   readonly seed: Seed;
+  readonly timer: Plan;
 }
 
 /** The seed is random on a first visit. */
-export const DEFAULTS = { presetId: "midnight-kernel", silent: false, volume: 0.6 } as const;
+export const DEFAULTS = { presetId: "midnight-kernel", silent: false, volume: 0.6, timer: OPEN } as const;
 
 const DATABASE = "seijaku";
 /** The name before the product was renamed. */
@@ -22,13 +24,14 @@ const isUint32 = (x: unknown): x is number => Number.isInteger(x) && (x as numbe
 /** Saved data may come from an older version, so check every field. */
 export function parseSettings(value: unknown, defaults: Settings, knownIds: readonly string[]): Settings {
   if (typeof value !== "object" || value === null) return defaults;
-  const { presetId, silent, volume, seed } = value as Record<string, unknown>;
+  const { presetId, silent, volume, seed, timer } = value as Record<string, unknown>;
   return {
     presetId: knownIds.includes(presetId as string) ? (presetId as string) : defaults.presetId,
     // The first version stored silence as a missing preset.
     silent: typeof silent === "boolean" ? silent : presetId === undefined,
     volume: typeof volume === "number" && volume >= 0 && volume <= 1 ? volume : defaults.volume,
     seed: Array.isArray(seed) && seed.length === 2 && isUint32(seed[0]) && isUint32(seed[1]) ? [seed[0], seed[1]] : defaults.seed,
+    timer: parsePlan(timer),
   };
 }
 
