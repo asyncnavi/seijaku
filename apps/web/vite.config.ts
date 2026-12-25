@@ -46,6 +46,8 @@ function prerender(): Plugin {
         configFile: false,
         root: fileURLToPath(new URL(".", import.meta.url)),
         plugins: [react()],
+        // The default cache belongs to the dev server, which breaks if it changes.
+        cacheDir: "node_modules/.vite-prerender",
         server: { middlewareMode: true, hmr: false, ws: false, watch: null },
         appType: "custom",
         logLevel: "error",
