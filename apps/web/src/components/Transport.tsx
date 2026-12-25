@@ -11,7 +11,7 @@ interface Props {
   readonly onNewVariation: () => void;
 }
 
-const LABELS = { stopped: "Play", loading: "Stop", playing: "Stop", failed: "Try again" } as const;
+const LABELS = { stopped: "Play", loading: "Pause", playing: "Pause", failed: "Try again" } as const;
 
 export function Transport({ state, presetId, volume, onToggle, onVolume, onNewVariation }: Props) {
   const preset = PRESETS.find((p) => p.id === presetId);

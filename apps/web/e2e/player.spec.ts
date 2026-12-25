@@ -27,7 +27,7 @@ const level = (page: Page) =>
 
 const contextState = (page: Page) => page.evaluate(() => (window as unknown as { audioContext: AudioContext }).audioContext.state);
 
-test("plays, changes volume, stops and releases the device", async ({ page }) => {
+test("plays, changes volume, pauses and releases the device", async ({ page }) => {
   await tapOutput(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Play" }).click();
@@ -35,7 +35,7 @@ test("plays, changes volume, stops and releases the device", async ({ page }) =>
   await expect.poll(() => level(page), { timeout: 10_000 }).toBeGreaterThan(0.005);
   await page.getByLabel("Volume").fill("0");
   await expect.poll(() => level(page), { timeout: 10_000 }).toBe(0);
-  await page.getByRole("button", { name: "Stop" }).click();
+  await page.getByRole("button", { name: "Pause" }).click();
   await expect(page.getByRole("status")).toHaveText("Midnight Kernel");
   await expect.poll(() => contextState(page)).toBe("suspended");
 });
