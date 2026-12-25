@@ -108,9 +108,9 @@ impl Progression {
             let mut next = self.chord;
             next.notes[i] = note;
             let notes = next.notes();
-            // Voices keep their order and stay at least a tone apart. The outer
-            // pair avoids thirds, so that no chord asks to resolve.
-            let spaced = notes.windows(2).all(|w| w[1] >= w[0] + 2);
+            // Close notes beat roughly, and more so when low. The outer pair
+            // avoids thirds, so that no chord asks to resolve.
+            let spaced = notes.windows(2).all(|w| w[1] >= w[0] + if w[0] < 57 { 5 } else { 3 });
             let outer = (notes[notes.len() - 1] - notes[0]) % 12;
             let nearer = outside(note.into()) == 0 || outside(note.into()) < outside(self.chord.notes[i].into());
             if spaced && !matches!(outer, 3 | 4) && nearer {
@@ -148,13 +148,15 @@ impl Melody {
         let size = [1, 1, 1, 2, 2, 3][rng.below(6)];
         let up = if self.leap == 0 { rng.chance(0.5) } else { self.leap < 0 };
         let step = if up { size } else { -size };
-        self.leap = if size > 1 { step } else { 0 };
         let last = len as i32 - 1;
         let mut to = self.at as i32 + step;
         if to < 0 || to > last {
             to = self.at as i32 - step;
         }
-        self.at = to.clamp(0, last) as usize;
+        let to = to.clamp(0, last);
+        let moved = to - self.at as i32;
+        self.leap = if moved.abs() > 1 { moved } else { 0 };
+        self.at = to as usize;
         self.recent = [self.recent[1], self.recent[2], self.at];
         self.at
     }
@@ -215,7 +217,8 @@ mod tests {
                 assert_eq!(moved, 1);
             }
             let notes = p.chord().notes();
-            assert!(notes.windows(2).all(|w| w[1] >= w[0] + 2));
+            assert!(notes.windows(2).all(|w| w[1] >= w[0] + 3), "{notes:?}");
+            assert!(notes[0] >= 57 || notes[1] >= notes[0] + 5, "{notes:?}");
             if i > 12_000 {
                 assert!(notes[0] >= 59 && notes[3] <= 77, "{notes:?}");
             }

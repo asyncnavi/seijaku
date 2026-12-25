@@ -79,7 +79,7 @@ Curve targets and times.
 
 ## 19. Evolution over a 90-minute session
 
-The calm between movements lengthens over the first 30 minutes, then holds.
+Movements become up to half as slow again over the first 30 minutes, then hold that pace.
 
 ## 20. Features explicitly avoided
 

@@ -159,8 +159,8 @@ fn check(o: &Options) -> Result<bool, String> {
     }
     let mut ok = true;
     println!(
-        "{:17} {:>6} {:>6} {:>5} {:>6} {:>5} {:>6} {:>5} {:>6}",
-        "soundscape", "LUFS", "peak", "low", "centre", "corr", "ons/m", "swing", "creep"
+        "{:17} {:>6} {:>6} {:>5} {:>6} {:>5} {:>6} {:>5} {:>6} {:>5}",
+        "soundscape", "LUFS", "peak", "low", "centre", "corr", "ons/m", "swing", "creep", "tonal"
     );
     for (p, r) in &reports {
         println!(

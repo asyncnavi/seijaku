@@ -124,6 +124,9 @@ pub struct Pad {
     /// Seconds between one voice starting to change and the next.
     pub stagger: f32,
     pub sway: Sway,
+    /// Seconds that a new note waits for the old one to fade, so that
+    /// neighbouring pitches do not beat.
+    pub rest: f32,
     /// All notes swell together instead of one by one.
     pub together: bool,
     /// Slow pitch movement, the same in both ears.
@@ -146,6 +149,7 @@ impl Pad {
         enter: 5.0,
         fade: 12.0,
         stagger: 3.0,
+        rest: 0.0,
         sway: Sway::STILL,
         together: false,
         wow_cents: 0.0,
@@ -178,6 +182,8 @@ pub struct Part {
     /// Send levels, from 0 to 1.
     pub reverb: f32,
     pub delay: f32,
+    /// Follow the tremolo of the preset.
+    pub tremolo: bool,
 }
 
 /// Every `decay` is the time in seconds to fall by 60 dB.
@@ -256,7 +262,7 @@ pub struct Space {
     /// Echo time in seconds. 0 turns the echo off.
     pub delay: f32,
     pub feedback: f32,
-    /// Slow left-right movement of notes.
+    /// Slow left-right movement of the parts that ask for it.
     pub tremolo_hz: f32,
     pub tremolo_db: f32,
 }

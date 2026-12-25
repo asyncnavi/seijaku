@@ -31,7 +31,7 @@ Some people should not use noise. This option is almost all tone, with the slowe
 
 ## 7. Oscillator types
 
-Sine partials, six per voice, falling 9 dB per octave.
+Sine partials, six per voice, falling 11 dB per octave.
 
 ## 8. Noise characteristics
 
@@ -55,7 +55,7 @@ None.
 
 ## 13. Modulation parameters
 
-Each voice breathes by up to 2.5 dB over 30 to 80 s.
+Each voice breathes by up to 1 dB over 30 to 80 s.
 
 ## 14. Filter requirements
 
@@ -71,7 +71,7 @@ Wide pad through reverb. Dry partials near the centre.
 
 ## 17. Composition rules
 
-Move one voice at a time, every 60 to 120 s, by a step or a common tone.
+Move one voice at a time, every 60 to 120 s, by a step or a common tone. Notes stay at least a minor third apart, or a fourth when the lower one is below A3.
 
 ## 18. Randomization boundaries
 

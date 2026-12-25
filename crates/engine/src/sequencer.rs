@@ -169,7 +169,7 @@ impl Sequencer {
                     let tone = usize::from(self.patterns[0][index]);
                     let note = upper[tone % upper.len()] + 12 * (tone / upper.len()) as u8;
                     let v = accent * self.rng.range((0.8, 1.0)) * enter(0.0, 8.0);
-                    on(arp, note.min(79), v, 0, level, 0.0);
+                    on(arp, note, v, 0, level, 0.0);
                 }
                 if [0, 3, 6, 8, 11, 14].contains(&at) {
                     let v = if at.is_multiple_of(8) { 1.0 } else { 0.7 };
@@ -189,7 +189,7 @@ impl Sequencer {
                     // The first motifs return about every 20 minutes.
                     if bar.is_multiple_of(460) {
                         self.patterns = MOTIFS;
-                    } else if bar.is_multiple_of(8) || (bar % 8 == 4 && self.rng.chance(0.3)) {
+                    } else if bar.is_multiple_of(8) {
                         let (which, limit) = if self.rng.chance(0.5) { (0, 5) } else { (1, MOTIF) };
                         let i = self.rng.below(limit);
                         let change = [1, 2, -1, -2][self.rng.below(4)];

@@ -13,3 +13,6 @@ time	decision	why	evidence	result
 2026-12-25	Onsets measured per octave band, bounded by the variation of noise	The broadband measure missed notes under other ringing notes and slow attacks. No target was changed	unit tests with known note rates; renderer --check	all 16 within target
 2026-12-25	Idle Loop pulse raised 4 dB	The pulse was hidden by its bed: 0.8 onsets found per minute instead of 50	renderer --check	49.9 per minute
 2026-12-25	Midnight Kernel drone raised 4 dB, Undertow widened	The pair measured 2.6 apart, below the 3.0 gate	renderer --check	5.4 apart
+2026-12-25	Minimum rise for an onset is 5 dB, was 3	Tempered fifths beat slowly in their overtones and were counted as notes	known rates unchanged: Idle Loop 49.8, Paper Prototype 165.6	Long Horizon 0 to 3.4 per minute over 90 minutes, four seeds
+2026-12-25	Held notes stay at least 40 Hz apart	R7 forbids 8 to 40 Hz modulation, and close notes beat at that rate. Found by independent review in Watchpoint, then in four more	unit test over every chord	chords respaced
+2026-12-25	Six specifications follow the code	Review found small mismatches, and the built version was simpler and as good	review	specs.py updated; Cold Aisle, tremolo and motif rate fixed in code instead

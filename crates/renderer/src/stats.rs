@@ -234,7 +234,7 @@ impl Stats {
             // for 20 ms has this much variation in dB, which bounds the limit.
             let freedom = 2.0 * 0.707 * 125.0 * f64::powi(2.0, i as i32) * 0.02;
             let noise = 4.34 * (2.0 / freedom).sqrt() * (1.0 / before as f64 + 1.0 / after as f64).sqrt();
-            let limit = measured.min((5.0 * noise).max(3.0)).max(2.0);
+            let limit = measured.min((5.0 * noise).max(5.0)).max(2.0);
             // Two held notes that beat rise quickly out of each quiet moment, but
             // only a new note takes the band above its usual level.
             let mut usual = level.clone();

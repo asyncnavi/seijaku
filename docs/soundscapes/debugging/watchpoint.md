@@ -39,7 +39,7 @@ Sine partials, four per voice.
 
 ## 9. Frequency ranges
 
-Fundamentals 131 to 392 Hz. Bed 120 Hz to 3 kHz.
+Fundamentals 131 to 440 Hz. Bed 120 Hz to 3 kHz.
 
 ## 10. Tempo
 
@@ -47,7 +47,7 @@ Free of tempo. There is no pulse.
 
 ## 11. Harmonic structure
 
-One open chord: C, G, D, G, held for the whole session, with an added A [T].
+One open chord, C, G, D, G and a high A, held for the whole session [T].
 
 ## 12. Rhythmic complexity
 

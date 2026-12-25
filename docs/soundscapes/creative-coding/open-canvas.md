@@ -80,7 +80,7 @@ Timing, pitch, position, velocity, echoes of earlier phrases.
 
 ## 19. Evolution over a 90-minute session
 
-Bell rate moves between 8 and 20 per minute over 10 to 15 minutes. Register follows it.
+Bell rate moves between 8 and 20 per minute over 10 to 15 minutes. Register wanders separately by up to two scale steps.
 
 ## 20. Features explicitly avoided
 

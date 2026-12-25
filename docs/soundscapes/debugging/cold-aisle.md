@@ -36,7 +36,7 @@ Sine.
 
 ## 8. Noise characteristics
 
-Air at -3.5 dB per octave. Vent is the same source through a wide band-pass.
+Air at -3.5 dB per octave. Vent is a second pink layer through a wide band-pass.
 
 ## 9. Frequency ranges
 

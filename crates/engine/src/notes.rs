@@ -14,9 +14,10 @@ use dsp::{
 const VOICES: usize = 32;
 const PARTIALS: usize = 4;
 
-/// Where notes are mixed: dry, and the two effect inputs.
+/// Where notes are mixed: dry, dry with tremolo, and the two effect inputs.
 pub struct Buses {
     pub dry: [Stereo; BLOCK],
+    pub swaying: [Stereo; BLOCK],
     pub reverb: [Stereo; BLOCK],
     pub delay: [f32; BLOCK],
 }
@@ -140,6 +141,7 @@ impl Notes {
                 // The filter closes with the note, by up to `sweep_octaves`.
                 v.filter.set(v.cutoff * ((v.levels[0] - 1.0) * sweep_octaves).exp2(), 0.9, self.sample_rate);
             }
+            let dry = if v.part.tremolo { &mut out.swaying } else { &mut out.dry };
             for i in from..BLOCK {
                 let mut y = 0.0;
                 match v.part.timbre {
@@ -175,7 +177,7 @@ impl Notes {
                 v.age += 1;
                 let stereo = v.gains.map(|g| g * y);
                 for side in 0..2 {
-                    out.dry[i][side] += stereo[side];
+                    dry[i][side] += stereo[side];
                     out.reverb[i][side] += stereo[side] * v.part.reverb;
                 }
                 out.delay[i] += (stereo[0] + stereo[1]) * 0.5 * v.part.delay;

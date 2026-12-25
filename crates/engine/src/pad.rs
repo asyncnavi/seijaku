@@ -94,7 +94,7 @@ impl PadLayer {
             rng,
             sample_rate,
         };
-        layer.play(chord, spec.enter, 0.0);
+        layer.play(chord, spec.enter, 0.0, 0.0);
         layer
     }
 
@@ -107,10 +107,10 @@ impl PadLayer {
                 order += 1.0;
             }
         }
-        self.play(chord, self.spec.fade, self.spec.stagger);
+        self.play(chord, self.spec.fade, self.spec.stagger, self.spec.rest);
     }
 
-    fn play(&mut self, chord: &Chord, attack: f32, stagger: f32) {
+    fn play(&mut self, chord: &Chord, attack: f32, stagger: f32, rest: f32) {
         let block_rate = self.sample_rate / BLOCK as f32;
         let detune = if let Wave::Saw { detune_cents } = self.spec.wave { detune_cents } else { 0.0 };
         let mut order = 0.0;
@@ -120,12 +120,12 @@ impl PadLayer {
             }
             let Some(slot) = self.slots.iter_mut().find(|s| s.is_free()) else { return };
             let place = if chord.notes().len() > 1 { i as f32 / (chord.notes().len() - 1) as f32 * 2.0 - 1.0 } else { 0.0 };
-            // Low notes stay near the centre and higher notes alternate sides.
+            // Neighbours take opposite sides.
             let side = if i % 2 == 0 { place } else { -place };
             let adsr = AdsrSpec { attack, decay: 0.0, sustain: 1.0, release: self.spec.fade };
             *slot = Slot {
                 note,
-                wait: order * stagger,
+                wait: rest + order * stagger,
                 leaving: false,
                 envelope: Adsr::start(&adsr, block_rate),
                 phases: [(); 2].map(|()| Phase((self.rng.unit() * 4_294_967_040.0) as u32)),

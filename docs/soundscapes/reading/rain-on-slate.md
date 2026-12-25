@@ -56,7 +56,7 @@ A random (Poisson) stream, too dense to hear as rhythm.
 
 ## 13. Modulation parameters
 
-Density and wash drift together by up to 12 percent over 40 to 90 s [I].
+Density drifts by up to 12 percent and the wash by up to 0.5 dB, separately, over 40 to 90 s [I].
 
 ## 14. Filter requirements
 

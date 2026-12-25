@@ -91,16 +91,17 @@ const LONG_HORIZON: Preset = Preset {
         hold: (60.0, 120.0),
     },
     pad: Some(Pad {
-        wave: Wave::Sines { partials: 6, falloff_db: 9.0 },
+        wave: Wave::Sines { partials: 6, falloff_db: 11.0 },
         cutoff_hz: 2500.0,
         fade: 15.0,
-        sway: sway(2.5, 30.0, 80.0),
+        rest: 5.0,
+        sway: sway(1.0, 30.0, 80.0),
         spread: 0.3,
         ..Pad::BASE
     }),
-    space: Space::hall(9.0, 3000.0, 0.7),
+    space: Space::hall(9.0, 3000.0, 0.45),
     evolution: &[Lane { target: Target::Register, shape: Move::Hill { start: 20.0, peak: 40.0, end: 75.0 }, depth: 5.0 }],
-    gain_db: -25.3,
+    gain_db: -24.6,
     ..EMPTY
 };
 
@@ -108,8 +109,8 @@ const TAPE_LOOM: Preset = Preset {
     id: "tape-loom",
     beds: &[Bed { level_db: -8.0, slope: -4.0, low_hz: 150.0, high_hz: 6000.0, correlation: 0.4, drift: sway(0.5, 30.0, 60.0) }],
     harmony: Harmony::Loop {
-        // F major seventh, D minor ninth, B flat major seventh, C ninth suspended.
-        chords: &[&[45, 53, 60, 64, 67], &[50, 53, 57, 60, 64], &[46, 53, 57, 62, 65], &[48, 55, 58, 62, 65]],
+        // F major seventh, D minor seventh, B flat major seventh, C ninth suspended.
+        chords: &[&[45, 53, 60, 64, 67], &[50, 57, 60, 65, 69], &[46, 53, 57, 62, 65], &[48, 58, 62, 65, 67]],
         substitutes: &[&[], &[45, 53, 57, 60, 64], &[46, 53, 58, 62, 67], &[45, 55, 60, 64, 67]],
         chance: 0.2,
         hold: Hold::Seconds((32.0, 48.0)),
@@ -155,6 +156,7 @@ const IDLE_LOOP: Preset = Preset {
             pan: 0.0,
             reverb: 0.25,
             delay: 0.0,
+            tremolo: false,
         },
     },
     space: Space::hall(2.5, 2500.0, 0.0),
@@ -167,7 +169,7 @@ const COLD_AISLE: Preset = Preset {
     id: "cold-aisle",
     beds: &[
         Bed { level_db: 0.0, slope: -3.5, low_hz: 120.0, high_hz: 7000.0, correlation: 0.05, drift: sway(0.8, 40.0, 90.0) },
-        Bed { level_db: -4.0, slope: 0.0, low_hz: 650.0, high_hz: 1100.0, correlation: 0.2, drift: sway(0.8, 40.0, 90.0) },
+        Bed { level_db: -4.0, slope: -3.0, low_hz: 650.0, high_hz: 1100.0, correlation: 0.2, drift: sway(0.8, 40.0, 90.0) },
     ],
     hum: &[(55.0, -15.0), (110.0, -13.0), (165.0, -20.0)],
     evolution: &[wander(Target::SecondBed, 15.0, 15.0, 1.5)],
@@ -178,7 +180,7 @@ const COLD_AISLE: Preset = Preset {
 const WATCHPOINT: Preset = Preset {
     id: "watchpoint",
     beds: &[Bed { level_db: -10.0, slope: -4.0, low_hz: 120.0, high_hz: 3000.0, correlation: 0.4, drift: Sway::STILL }],
-    harmony: Harmony::Fixed(&[48, 55, 57, 62, 67]),
+    harmony: Harmony::Fixed(&[48, 55, 62, 67, 69]),
     pad: Some(Pad {
         wave: Wave::Sines { partials: 4, falloff_db: 9.0 },
         cutoff_hz: 1800.0,
@@ -187,7 +189,7 @@ const WATCHPOINT: Preset = Preset {
         ..Pad::BASE
     }),
     space: Space::hall(5.0, 3000.0, 0.4),
-    gain_db: -25.1,
+    gain_db: -23.5,
     ..EMPTY
 };
 
@@ -280,6 +282,7 @@ const SIDE_PROJECT: Preset = Preset {
             pan: 0.0,
             reverb: 0.3,
             delay: 0.0,
+            tremolo: true,
         },
         bass: &Part {
             timbre: Timbre::Partials { partials: &[(1.0, 0.0, 1.6), (2.0, -16.0, 0.8)], attack: 0.012, cutoff_hz: 400.0 },
@@ -287,14 +290,23 @@ const SIDE_PROJECT: Preset = Preset {
             pan: 0.0,
             reverb: 0.0,
             delay: 0.0,
+            tremolo: false,
         },
-        kick: &Part { timbre: Timbre::Kick { hz: 52.0, sweep: 1.6, decay: 0.3 }, level_db: -5.0, pan: 0.0, reverb: 0.0, delay: 0.0 },
+        kick: &Part {
+            timbre: Timbre::Kick { hz: 52.0, sweep: 1.6, decay: 0.3 },
+            level_db: -5.0,
+            pan: 0.0,
+            reverb: 0.0,
+            delay: 0.0,
+            tremolo: false,
+        },
         brush: &Part {
             timbre: Timbre::Hit { centre_hz: 3600.0, q: 0.8, decay: 0.16 },
             level_db: -11.0,
             pan: 0.0,
             reverb: 0.15,
             delay: 0.0,
+            tremolo: false,
         },
         swing: 0.58,
         humanise: 0.012,
@@ -309,8 +321,8 @@ const HOT_RELOAD: Preset = Preset {
     id: "hot-reload",
     harmony: Harmony::Loop {
         // G mixolydian: G7, F, C, D minor. The last may turn major.
-        chords: &[&[31, 55, 59, 62, 65], &[41, 57, 60, 65, 69], &[36, 55, 60, 64, 67], &[38, 57, 60, 62, 65]],
-        substitutes: &[&[], &[33, 57, 60, 64, 67], &[40, 55, 59, 62, 64], &[38, 57, 62, 66, 69]],
+        chords: &[&[31, 55, 59, 62, 65], &[41, 57, 60, 65, 69], &[36, 55, 60, 64, 67], &[38, 57, 62, 65, 69]],
+        substitutes: &[&[], &[33, 57, 60, 64, 67], &[40, 55, 59, 64, 67], &[38, 57, 62, 66, 69]],
         chance: 0.25,
         hold: Hold::Bars(4),
     },
@@ -333,6 +345,7 @@ const HOT_RELOAD: Preset = Preset {
             pan: 0.0,
             reverb: 0.2,
             delay: 0.45,
+            tremolo: false,
         },
         bass: &Part {
             timbre: Timbre::Filtered { shape: Shape::Square, attack: 0.006, decay: 0.5, cutoff_hz: 320.0, sweep_octaves: 0.8 },
@@ -340,9 +353,24 @@ const HOT_RELOAD: Preset = Preset {
             pan: 0.0,
             reverb: 0.0,
             delay: 0.0,
+            tremolo: false,
         },
-        kick: &Part { timbre: Timbre::Kick { hz: 50.0, sweep: 2.0, decay: 0.28 }, level_db: -3.0, pan: 0.0, reverb: 0.0, delay: 0.0 },
-        hat: &Part { timbre: Timbre::Hit { centre_hz: 7500.0, q: 1.0, decay: 0.07 }, level_db: -15.0, pan: 0.0, reverb: 0.05, delay: 0.0 },
+        kick: &Part {
+            timbre: Timbre::Kick { hz: 50.0, sweep: 2.0, decay: 0.28 },
+            level_db: -3.0,
+            pan: 0.0,
+            reverb: 0.0,
+            delay: 0.0,
+            tremolo: false,
+        },
+        hat: &Part {
+            timbre: Timbre::Hit { centre_hz: 7500.0, q: 1.0, decay: 0.07 },
+            level_db: -15.0,
+            pan: 0.0,
+            reverb: 0.05,
+            delay: 0.0,
+            tremolo: false,
+        },
     },
     // Three sixteenths at 112 BPM.
     space: Space { delay: 0.401_785_7, feedback: 0.4, ..Space::hall(2.0, 5000.0, 0.35) },
@@ -362,8 +390,8 @@ const PAPER_PROTOTYPE: Preset = Preset {
     id: "paper-prototype",
     harmony: Harmony::Loop {
         // C, A minor, F major seventh, G.
-        chords: &[&[48, 55, 60, 64], &[48, 52, 57, 64], &[48, 53, 57, 64], &[50, 55, 59, 62]],
-        substitutes: &[&[], &[52, 55, 59, 62], &[50, 53, 57, 60], &[50, 55, 60, 62]],
+        chords: &[&[48, 55, 60, 64], &[45, 57, 60, 64], &[48, 53, 57, 64], &[50, 55, 59, 62]],
+        substitutes: &[&[], &[52, 59, 62, 67], &[50, 57, 60, 65], &[50, 55, 60, 67]],
         chance: 0.2,
         hold: Hold::Bars(8),
     },
@@ -377,8 +405,8 @@ const PAPER_PROTOTYPE: Preset = Preset {
     }),
     score: Score::Motifs {
         bpm: 92.0,
-        a: &Part { timbre: MALLET, level_db: -4.0, pan: -0.45, reverb: 0.25, delay: 0.25 },
-        b: &Part { timbre: MALLET, level_db: -5.0, pan: 0.45, reverb: 0.25, delay: 0.1 },
+        a: &Part { timbre: MALLET, level_db: -4.0, pan: -0.45, reverb: 0.25, delay: 0.25, tremolo: false },
+        b: &Part { timbre: MALLET, level_db: -5.0, pan: 0.45, reverb: 0.25, delay: 0.1, tremolo: false },
         // C major pentatonic.
         scale: &[48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72, 74, 76],
         density: 0.68,
@@ -395,7 +423,7 @@ const OPEN_CANVAS: Preset = Preset {
     beds: &[Bed { level_db: -20.0, slope: -3.0, low_hz: 300.0, high_hz: 6000.0, correlation: 0.1, drift: Sway::STILL }],
     harmony: Harmony::Walk {
         // D lydian: D major ninth, E over D, B minor over D.
-        chords: &[&[50, 57, 61, 64, 66], &[50, 56, 59, 64, 68], &[50, 59, 62, 66, 69]],
+        chords: &[&[50, 57, 61, 64, 66], &[50, 59, 64, 68, 71], &[50, 59, 62, 66, 69]],
         hold: (50.0, 80.0),
     },
     pad: Some(Pad {
@@ -417,6 +445,7 @@ const OPEN_CANVAS: Preset = Preset {
             pan: 0.0,
             reverb: 0.6,
             delay: 0.3,
+            tremolo: false,
         },
         scale: &[62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86],
         per_minute: 14.0,
@@ -428,3 +457,32 @@ const OPEN_CANVAS: Preset = Preset {
     gain_db: -19.9,
     ..EMPTY
 };
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use dsp::mixer::note_hz;
+
+    /// R7 forbids modulation from 8 to 40 Hz, and two held notes that are this
+    /// close produce it by beating.
+    #[test]
+    fn held_notes_do_not_beat_at_8_to_40_hz() {
+        for p in PRESETS.iter().filter(|p| p.pad.is_some()) {
+            let fixed;
+            let (chords, more): (&[&[u8]], &[&[u8]]) = match p.harmony {
+                Harmony::Fixed(notes) | Harmony::OneVoice { start: notes, .. } => {
+                    fixed = [notes];
+                    (&fixed, &[])
+                }
+                Harmony::Walk { chords, .. } => (chords, &[]),
+                Harmony::Loop { chords, substitutes, .. } => (chords, substitutes),
+            };
+            for chord in chords.iter().chain(more) {
+                for pair in chord.windows(2) {
+                    let beat = note_hz(pair[1].into()) - note_hz(pair[0].into());
+                    assert!(beat >= 40.0, "{}: {pair:?} beat at {beat:.0} Hz", p.id);
+                }
+            }
+        }
+    }
+}

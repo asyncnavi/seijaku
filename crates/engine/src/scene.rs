@@ -117,7 +117,7 @@ impl Scene {
             pad.render(&mut pad_out, dt, &moves);
         }
 
-        let mut notes = Buses { dry: [[0.0; 2]; BLOCK], reverb: [[0.0; 2]; BLOCK], delay: [0.0; BLOCK] };
+        let mut notes = Buses { dry: [[0.0; 2]; BLOCK], swaying: [[0.0; 2]; BLOCK], reverb: [[0.0; 2]; BLOCK], delay: [0.0; BLOCK] };
         self.sequencer.play(self.progression.chord(), &mut self.notes, &self.evolution, seconds);
         self.notes.render(&mut notes);
         self.mix(preset, out, &pad_out, &notes);
@@ -153,7 +153,7 @@ impl Scene {
             let send = [0, 1].map(|s| pad[i][s] * space.pad_send + notes.reverb[i][s] + echo[s] * 0.25);
             let wet = if space.reverb > 0.0 { self.reverb.process(send) } else { [0.0; 2] };
             for side in 0..2 {
-                let dry = notes.dry[i][side] * (1.0 + if side == 0 { sway } else { -sway });
+                let dry = notes.dry[i][side] + notes.swaying[i][side] * (1.0 + if side == 0 { sway } else { -sway });
                 frame[side] = (frame[side] + pad[i][side] + dry + echo[side] + wet[side]) * gain;
             }
         }
