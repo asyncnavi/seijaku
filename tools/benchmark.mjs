@@ -18,11 +18,14 @@ const compileStart = performance.now();
 const module = new WebAssembly.Module(bytes);
 const compiled = performance.now();
 const { memory } = initSync({ module });
-const ids = Array.from({ length: Player.preset_count() }, (_, i) => Player.preset_id(i));
+/** Every variation of every soundscape, numbered from 1 as in the renderer. */
+const versions = Array.from({ length: Player.preset_count() }, (_, index) =>
+  Array.from({ length: Player.variation_count(index) }, (_, n) => ({ index, n, id: Player.preset_id(index), name: `${Player.preset_id(index)} ${n + 1}` })),
+).flat();
 
-function start(index) {
+function start({ index, n }) {
   const player = new Player(RATE, 0, 1);
-  player.load_preset(index);
+  player.load_preset(index, n);
   player.set_playing(true);
   return player;
 }
@@ -32,16 +35,16 @@ const at = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.l
 
 function time() {
   const created = performance.now();
-  start(0).free();
+  start(versions[0]).free();
   console.log(`${cpus()[0].model}, Node ${process.version}, ${BLOCK} frames at ${RATE} Hz, budget ${BUDGET_US.toFixed(0)} us`);
   console.log(`WASM ${bytes.length} bytes, ${gzipSync(bytes).length} gzipped`);
   console.log(`Compile ${(compiled - compileStart).toFixed(1)} ms, create player ${(performance.now() - created).toFixed(1)} ms`);
-  console.log("\nsoundscape         mean us (range of 5)   p99.9    max   over budget  mean load");
+  console.log("\nsoundscape           mean us (range of 5)   p99.9    max   over budget  mean load");
   const RUNS = 5;
   const blocks = (6 * RATE) / BLOCK;
-  const results = ids.map(() => ({ means: [], all: [], energy: 0 }));
+  const results = versions.map(() => ({ means: [], all: [], energy: 0 }));
   // One run of every soundscape at a time, so that drift affects all of them.
-  const players = ids.map((_, i) => start(i));
+  const players = versions.map(start);
   // Pads and drums have entered after three minutes.
   for (const player of players) for (let i = 0; i < (180 * RATE) / 4096; i += 1) player.process(4096);
   for (let run = 0; run < RUNS; run += 1) {
@@ -57,15 +60,15 @@ function time() {
       results[p].all.push(...times);
     });
   }
-  ids.forEach((id, p) => {
+  versions.forEach(({ name }, p) => {
     const { means, all, energy } = results[p];
-    if (!(energy > 0)) throw new Error(`${id} was silent, so its times mean nothing`);
+    if (!(energy > 0)) throw new Error(`${name} was silent, so its times mean nothing`);
     means.sort((a, b) => a - b);
     all.sort((a, b) => a - b);
     const mean = at(means, 0.5);
     const over = all.filter((t) => t > BUDGET_US).length;
     console.log(
-      `${id.padEnd(17)} ${mean.toFixed(1).padStart(8)} (${means[0].toFixed(1)} to ${means[RUNS - 1].toFixed(1)})`.padEnd(42) +
+      `${name.padEnd(19)} ${mean.toFixed(1).padStart(8)} (${means[0].toFixed(1)} to ${means[RUNS - 1].toFixed(1)})`.padEnd(44) +
         `${at(all, 0.999).toFixed(0).padStart(5)} ${all.at(-1).toFixed(0).padStart(6)} ${`${over}/${all.length}`.padStart(13)} ${((mean / BUDGET_US) * 100).toFixed(2).padStart(9)}%`,
     );
   });
@@ -85,11 +88,12 @@ function compare() {
   const folder = mkdtempSync(join(tmpdir(), "seijaku-"));
   let failed = false;
   try {
-    ids.forEach((id, p) => {
-      const output = join(folder, `${id}.wav`);
-      execFileSync(join(root, "target/release/renderer"), ["--preset", id, "--start", "0", "--duration", String(SECONDS), "--seed", "1", "--output", output]);
+    for (const version of versions) {
+      const { id, n, name } = version;
+      const output = join(folder, `${name}.wav`);
+      execFileSync(join(root, "target/release/renderer"), ["--preset", id, "--variation", String(n + 1), "--start", "0", "--duration", String(SECONDS), "--seed", "1", "--output", output]);
       const native = readWav(output);
-      const player = start(p);
+      const player = start(version);
       let signal = 0;
       let error = 0;
       for (let frame = 0; frame + BLOCK <= SECONDS * RATE; frame += BLOCK) {
@@ -108,8 +112,8 @@ function compare() {
       const difference = 10 * Math.log10(error / signal);
       const ok = signal > 0 && difference < -60;
       failed ||= !ok;
-      console.log(`${ok ? "ok  " : "FAIL"} ${id.padEnd(17)} difference ${difference.toFixed(0)} dB`);
-    });
+      console.log(`${ok ? "ok  " : "FAIL"} ${name.padEnd(19)} difference ${difference.toFixed(0)} dB`);
+    }
   } finally {
     rmSync(folder, { recursive: true });
   }

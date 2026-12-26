@@ -34,7 +34,7 @@ The most energetic option. A clear pulse with simple harmony and an arpeggio tha
 
 ## 7. Oscillator types
 
-Band-limited sawtooth and square. Sine for the kick.
+Two band-limited saws, 11 cents apart, for the arpeggio. Square for the bass and saws for the pad. Sine for the kick.
 
 ## 8. Noise characteristics
 
@@ -66,7 +66,7 @@ State-variable low-pass on the arpeggio. Low-pass on bass and pad.
 
 ## 15. Required effects
 
-Dotted-eighth delay, reverb 2 s, output limiter.
+Dotted-eighth delay, light saturation and chorus on the pad, reverb 2.4 s, output limiter.
 
 ## 16. Stereo characteristics
 
@@ -74,11 +74,11 @@ Arpeggio echoes alternate sides. Bass and kick in the centre.
 
 ## 17. Composition rules
 
-Choose arpeggio notes from the current chord. Change one step of the pattern every 4 bars.
+Choose arpeggio notes from the current chord. Change one step of the pattern every 4 bars. The bass plays a busier bar at the end of every fourth.
 
 ## 18. Randomization boundaries
 
-Pattern mutations, velocity, cutoff targets.
+Pattern mutations, velocity, extra quiet hats, the colour of each hat, cutoff targets.
 
 ## 19. Evolution over a 90-minute session
 
@@ -98,6 +98,8 @@ Build-ups with a drop, risers, crashes, vocal samples. No words or voice-like fi
 - noise hit
 - envelope
 - drift
+- chorus
+- saturation
 - delay
 - reverb
 - step sequencer
@@ -120,3 +122,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 6 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. Bright saws in G mixolydian at 112 beats per minute.
+2. Night: 98, hollow tones in D dorian, half-time kick.
+3. Dawn: 124, glassy plucks in D major.

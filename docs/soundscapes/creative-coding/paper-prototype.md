@@ -26,13 +26,13 @@ Playful and light, with no drums. Two short motifs of different length drift aga
 
 ## 6. Sound layers
 
-- Mallet A: five-step motif
-- Mallet B: eight-step motif, an octave lower
+- Wood: five-step motif
+- Soft metal: eight-step motif, an octave lower
 - Pad: soft sine chord
 
 ## 7. Oscillator types
 
-Decaying sine partials at marimba-like ratios (1, 3.9, 9.2).
+Decaying sine partials. Wood is short with marimba-like ratios (1, 3.95, 9.4). Soft metal rings for longer, with ratios near a vibraphone (1, 4, 10.1).
 
 ## 8. Noise characteristics
 
@@ -64,11 +64,11 @@ Low-pass 4 kHz on the mallets.
 
 ## 15. Required effects
 
-Quarter-note delay, reverb 3 s, output limiter.
+Quarter-note delay, light chorus on the pad, reverb 3 s, output limiter.
 
 ## 16. Stereo characteristics
 
-Mallet A left of centre, B right.
+Wood left of centre, soft metal right.
 
 ## 17. Composition rules
 
@@ -93,6 +93,7 @@ Drums, dissonant clashes, bright metallic attacks. No words or voice-like filter
 - additive osc
 - envelope
 - drift
+- chorus
 - delay
 - reverb
 - step sequencer
@@ -115,3 +116,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 6 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. Wood and soft metal in C major at 92 beats per minute.
+2. Folded: 74, A minor, muted thumb-piano tones.
+3. Glass: 106, G major, glass above soft metal.

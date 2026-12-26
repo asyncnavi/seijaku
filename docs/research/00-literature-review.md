@@ -208,7 +208,7 @@ The soundscape specifications cite these by number.
 | **R5** Energy below 200 Hz stays under half of the total, unweighted. Creative Coding is exempt, because bass and kick are part of the music | Evidence that dominance is a problem [liang-2024]. Our limit is taste |
 | **R6** Noise is pink or darker, never white | Weak evidence on comfort [lu-2020] |
 | **R7** No binaural beats, and no 8 to 40 Hz modulation | Evidence of no dependable benefit [klichowski-2026], [virjonen-2019] |
-| **R8** One fixed palette per soundscape, varied inside set limits | Inference from [bell-2012], [szpunar-2004] |
+| **R8** One fixed palette per session, varied inside set limits. Only the listener changes it | Inference from [bell-2012], [szpunar-2004] |
 | **R9** All soundscapes match in integrated loudness | Standard practice [ebu-r128-2023]. The target is taste |
 | **R10** Silence is offered as an equal option | Evidence [cheah-2022], [jahncke-2016] |
 | **R11** The product makes no claim about focus, output, ADHD or brainwaves | Evidence, all of the above |

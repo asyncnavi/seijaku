@@ -27,7 +27,9 @@ A more natural bed for people who find flat noise harsh. Bands move together, wh
 ## 6. Sound layers
 
 - Field: steady noise
-- Wind: a band whose centre and level move together
+- Near wind: a band whose centre and level move together
+- Stems: a quiet high band that follows the near wind
+- Far wind: a low band on its own, slower time
 
 ## 7. Oscillator types
 
@@ -39,7 +41,7 @@ Field at -4 dB per octave. Wind is pink through a moving band-pass.
 
 ## 9. Frequency ranges
 
-Field 120 Hz to 5 kHz. Wind centre 380 to 620 Hz.
+Field 120 Hz to 5 kHz. Near wind centre 380 to 620 Hz, stems 2.3 to 3.4 kHz, far wind 190 to 300 Hz.
 
 ## 10. Tempo
 
@@ -55,7 +57,7 @@ None.
 
 ## 13. Modulation parameters
 
-Wind centre and level share one slow random curve: up to 2.5 dB over 12 to 35 s.
+Near wind and stems share one slow random curve: up to 3 dB and 5 dB over 12 to 35 s. Far wind moves by up to 2 dB over 25 to 60 s.
 
 ## 14. Filter requirements
 
@@ -108,3 +110,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 3.5 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. Wind through grass, with a far wind behind it.
+2. Tall pines: higher and thinner.
+3. Low dunes: low and sheltered, with no leaves.

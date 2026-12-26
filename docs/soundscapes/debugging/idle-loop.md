@@ -48,7 +48,7 @@ Pulse 220 to 294 Hz. Bed 140 Hz to 4 kHz.
 
 ## 11. Harmonic structure
 
-One note over a held fifth. The seed picks one of three keys.
+One note over a held fifth.
 
 ## 12. Rhythmic complexity
 
@@ -76,7 +76,7 @@ Play the same note on every beat. Attack 90 ms, so there is no click.
 
 ## 18. Randomization boundaries
 
-Noise, pad levels and the key. The pulse has no randomness.
+Noise and pad levels. The pulse has no randomness.
 
 ## 19. Evolution over a 90-minute session
 
@@ -113,3 +113,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 2 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. A soft low pulse at 50 beats per minute.
+2. A dry wooden bar at 47.
+3. A high glass bowl at 54.

@@ -47,7 +47,7 @@ Free of tempo. Chords change every 32 to 48 s.
 
 ## 11. Harmonic structure
 
-Major-key cycle of four seventh chords with common tones, in F [T]. The seed picks one of three: this cycle, a second one two semitones higher, or an open one with fewer notes.
+Major-key cycle of four seventh chords with common tones, in F [T].
 
 ## 12. Rhythmic complexity
 
@@ -75,7 +75,7 @@ Follow the four-chord cycle. One time in five, replace a chord with its relative
 
 ## 18. Randomization boundaries
 
-Hold time, substitutions, cutoff targets, and which of the three versions plays.
+Hold time, substitutions, cutoff targets.
 
 ## 19. Evolution over a 90-minute session
 
@@ -114,3 +114,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 5 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. Worn, warm chords in F major.
+2. Evening: darker, slower to open, with other chords in another key.
+3. Open: clear organ-like tones with wide gaps.

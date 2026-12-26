@@ -49,7 +49,7 @@ Bass 55 to 110 Hz. Keys 165 to 660 Hz. Brush 2 to 7 kHz.
 
 ## 11. Harmonic structure
 
-Eight-chord loop in E flat major with sevenths and ninths. The seed picks this loop, or a second one in one of two other keys. One in six chords is substituted [I, from cheung-2019].
+Eight-chord loop in E flat major with sevenths and ninths. One in six chords is substituted [I, from cheung-2019].
 
 ## 12. Rhythmic complexity
 
@@ -77,7 +77,7 @@ Play chords on one of three syncopated two-bar patterns. Some phrases end with a
 
 ## 18. Randomization boundaries
 
-Loop and key, patterns, answers, substitutions, small timing shifts up to 12 ms, note velocity, hit probability.
+Patterns, answers, substitutions, small timing shifts up to 12 ms, note velocity, hit probability.
 
 ## 19. Evolution over a 90-minute session
 
@@ -119,3 +119,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 6 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. Electric piano at 74 beats per minute.
+2. Late: 66, darker, with other chords.
+3. Up: 84, soft bars and no drums.

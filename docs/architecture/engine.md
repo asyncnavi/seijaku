@@ -4,11 +4,11 @@ This design follows from the [DSP matrix](../soundscapes/dsp-matrix.md), which
 follows from the 16 specifications, which follow from the
 [research](../research/00-literature-review.md).
 
-## From 28 primitives to seven building blocks
+## From 30 primitives to seven building blocks
 
 | Block | Covers these primitives | Used by |
 |---|---|---|
-| **Bed**: tilted noise, high-pass, low-pass, drift. A separate wind layer has a moving band | tilt noise, biquad, svf, drift | 13 |
+| **Bed**: tilted noise, high-pass, low-pass, drift. Up to three separate wind layers have a moving band, and may follow the first | tilt noise, biquad, svf, drift | 13 |
 | **Pad**: up to five notes, in ten slots so that old and new chords can overlap | sine, triangle, saw and additive oscillators, envelope, drift, chord walk, voice-leading walk, chord loop | 8 |
 | **Notes**: a fixed pool of decaying voices | modal, electric piano, sine, saw, square, kick, noise hit | 5 |
 | **Drops**: up to two dense clouds of tiny resonators. Near drops fall in pitch and splash | drop cloud | 1 |
@@ -23,14 +23,15 @@ There are no plugins, no dynamic graph and no trait objects.
 
 ```text
 Preset (const data)
- ├─ beds: up to 3 Bed         wind: Option<Wind>     drops: up to 2 Drops
+ ├─ beds: up to 3 Bed         wind: up to 3 Wind     drops: up to 2 Drops
  ├─ hum: up to 3 steady tones, as frequency and level
  ├─ harmony: Harmony          Fixed | Walk | OneVoice | Loop
  ├─ pad: Option<Pad>          plays the current chord
  ├─ score: Score              None | Pulse | Groove | Arp | Motifs | Bells
  ├─ space: Space              chorus, reverb, delay, tremolo
  ├─ weather: Sway             moves noise and drops together
- ├─ variants: up to 3 Variant key, harmony, drop rate. The seed picks one
+ ├─ shift: semitones          moves the harmony and the score
+ ├─ variations: [Preset]      complete alternatives, picked by the listener
  ├─ evolution: up to 3 Lane   target, shape, depth
  └─ gain_db                   calibrated so that all presets match in loudness
 ```
@@ -74,6 +75,7 @@ values in place, so it is safe to call on the audio thread.
 | Every cutoff is clamped below 45 percent of the sample rate | Some Bluetooth devices run at low rates, where a high cutoff would make a filter unstable |
 | Composition uses integers and the generator only | `sin` and `exp` differ slightly between native and WASM, and must not change which note is chosen |
 | Two scenes with a crossfade | R3 forbids abrupt change. It takes 1.5 s with a short overlap, so that two rhythms hardly mix. A request during a crossfade speeds it up, and the latest one wins. While paused, a new choice loads at once |
+| A [variation](../soundscapes/variations.md) is a whole `Preset` | It can change anything, and `renderer --check` treats it like a soundscape. Changing it keeps the age of the session, so entrances do not play again |
 | Parameters update every 32 samples on an internal counter | Output is then identical for every host block length |
 | One seeded generator per scene, split by purpose | The same seed gives the same session. Adding a noise sample does not change the melody |
 | Phase is a 32-bit integer that wraps once per cycle, and time is counted in whole samples | A growing `f32` time value loses precision within a 90-minute session |
@@ -114,9 +116,10 @@ React ── AudioController (TypeScript) ── MessagePort ── Worklet ─�
 - The controller compiles the module and passes it to the worklet.
 - One WASM call is made per audio block. The worklet copies two channels out of
   WASM memory, because the browser owns the output buffers.
-- The seed crosses as two 32-bit halves.
+- The seed crosses as two 32-bit halves. A soundscape and its variation cross as
+  two numbers in one message, so there is only one crossfade.
 - Rust owns preset sound. TypeScript owns names and descriptions. A test checks
-  that the IDs match.
+  that the IDs and the number of variations match.
 - The [spike notes](wasm-worklet-findings.md) list the browser limits behind this.
 
 ## Crates

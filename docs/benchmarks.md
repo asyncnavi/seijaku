@@ -64,6 +64,23 @@ as similar. The engine file is now 134 kB, or 57 kB gzipped.
 | Tape Loom | 23.7 µs | 20.7 to 26.5 | 0.89% |
 | Idle Loop | 22.6 µs | 22.5 to 22.8 | 0.85% |
 
+Later that day eight soundscapes had three variations each, and the script now
+times all 32 versions. This run was on Node 26 with nothing else busy, so its times
+are lower than those above and the two cannot be compared.
+
+| Version | Mean per block | Range of runs | Share of budget |
+|---|---|---|---|
+| Side Project 2 (heaviest) | 22.8 µs | 21.6 to 27.3 | 0.85% |
+| Paper Prototype 3 | 21.7 µs | 17.8 to 22.4 | 0.81% |
+| Hot Reload 3 | 17.2 µs | 17.0 to 17.5 | 0.64% |
+| Midnight Kernel 3 | 10.5 µs | 10.4 to 10.9 | 0.39% |
+| Steady State (lightest) | 3.6 µs | 3.6 to 3.6 | 0.14% |
+
+No block of 360,000 went over the budget, and the slowest took 104 µs. In one of
+two earlier runs, two blocks of Tape Loom 1 did, at up to 5.8 ms, while its neighbours
+also stalled. It did not happen again, so we think that the system paused the script.
+The engine file is 142 kB, or 60 kB gzipped.
+
 ## CPU, memory and missed deadlines
 
 Hot Reload in headless Chromium, playing for ten minutes while the machine also
@@ -83,8 +100,8 @@ chords, which add no work.
 
 ## Browser output against native output
 
-`node tools/benchmark.mjs --compare` renders 40 seconds of every soundscape both
-ways. The difference is at most -87 dB relative to the signal (Side Project), so measurements
+`node tools/benchmark.mjs --compare` renders 40 seconds of every version both
+ways. The difference is at most -70 dB relative to the signal (Idle Loop 3), so measurements
 from the native renderer also hold for the browser.
 
 ## Long sessions
@@ -98,6 +115,9 @@ soundscape natively, faster than real time, and compares it with the targets.
   after one of its chords changed, and the others were not affected.
 - The four redesigned soundscapes met every target again over 90 minutes, and
   with twelve seeds each over ten minutes.
+- All 24 versions of the soundscapes with variations met every target over 90
+  minutes, from -23.5 to -22.5 LUFS and with no peak above -5.6 dBTP. They also met
+  them over ten minutes with at least five seeds each.
 - Long Horizon varies most between seeds, so we ran four. One of them had 36% of
   its energy below 200 Hz against a limit of 35%. The others met every target.
 

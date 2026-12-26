@@ -27,12 +27,12 @@ A continuous bed hides nearby speech and a slow drone gives the noise a sense of
 ## 6. Sound layers
 
 - Bed: one continuous noise layer
-- Drone: three-voice chord with long crossfades
-- Root: one quiet fixed 73 Hz sine
+- Drone: three-voice chord of filtered saws with long crossfades
+- Root: one very quiet fixed 73 Hz sine
 
 ## 7. Oscillator types
 
-Triangle for the drone, sine for the root. Triangle has weak upper harmonics, so it stays soft.
+Two band-limited saws per note, 7 cents apart in both ears, behind a low filter that opens as each note swells. Sine for the root.
 
 ## 8. Noise characteristics
 
@@ -40,7 +40,7 @@ Slope -4.5 dB per octave in power density [T], within the range where darker noi
 
 ## 9. Frequency ranges
 
-Bed 110 Hz to 5 kHz. Drone 147 to 330 Hz fundamentals. Quiet root at 73 Hz.
+Bed 160 Hz to 5 kHz. Drone 147 to 330 Hz fundamentals. Quiet root at 73 Hz.
 
 ## 10. Tempo
 
@@ -60,11 +60,11 @@ Bed level drifts by up to 1.5 dB over 25 to 60 s. Each drone voice swells by up 
 
 ## 14. Filter requirements
 
-High-pass 110 Hz and low-pass 5 kHz on the bed. Low-pass 700 Hz on the drone.
+High-pass 160 Hz and low-pass 5 kHz on the bed. Low-pass near 520 Hz on the drone, which wanders by up to 0.3 octaves over 40 to 90 s.
 
 ## 15. Required effects
 
-Reverb on the drone, 6 s. Output limiter.
+Light saturation and chorus, and a reverb of 6 s, on the drone. Output limiter.
 
 ## 16. Stereo characteristics
 
@@ -80,7 +80,7 @@ Chord order, hold time, drift targets. Pitch set, voicings and timbre are fixed.
 
 ## 19. Evolution over a 90-minute session
 
-0-5 min: bed first, drone fades in slowly. 5-75 min: chords turn over and the part of the bed above 600 Hz moves by up to 2 dB. 75-90 min and after: the same process, with no ending.
+0-5 min: bed first, drone fades in slowly. 5-75 min: chords turn over and the part of the bed above 600 Hz moves by up to 1.5 dB. 75-90 min and after: the same process, with no ending.
 
 ## 20. Features explicitly avoided
 
@@ -90,10 +90,14 @@ Brown noise as a focus claim, melody, chord changes that move every voice at onc
 
 - tilt noise
 - biquad
+- svf
 - triangle osc
+- saw osc
 - sine osc
 - envelope
 - drift
+- chorus
+- saturation
 - reverb
 - chord walk
 - arc
@@ -113,3 +117,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 3 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. A dark drone in D minor over soft noise.
+2. Embers: fuller chords around F major and little noise.
+3. Cellar: mostly a wide, hollow hush, with bare fifths far behind it.

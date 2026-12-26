@@ -73,7 +73,7 @@ Drops placed at random positions. Wide.
 
 ## 17. Composition rules
 
-About 260 far drops and 18 near drops per second. Far drops vary within 9 dB and near drops within 12 dB, so none stands out. The seed picks slate, thick tiles in slower rain, or thin metal in quicker rain.
+About 260 far drops and 18 near drops per second. Far drops vary within 9 dB and near drops within 12 dB, so none stands out.
 
 ## 18. Randomization boundaries
 
@@ -111,3 +111,11 @@ Measured by `cargo run -p renderer -- --check`, from minute 6 onward:
 | Loudness spread | at most 2 LU |
 
 Needs human listeners: comfort after 60 minutes, whether anything drew attention, and whether they would choose it again. Compare with silence where possible.
+
+## Variations
+
+The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).
+
+1. Even rain on slate.
+2. Thick tiles in slow rain.
+3. Thin metal in quick rain.

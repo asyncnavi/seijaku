@@ -1,7 +1,7 @@
 """Generate docs/soundscapes from specs.py:  python3 tools/soundscapes/build.py"""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.dont_write_bytecode = True
-from specs import SAFE, SPECS
+from specs import SAFE, SPECS, VARIATIONS
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs/soundscapes"
 CATS = {"deep-work": "Deep Work", "debugging": "Debugging", "reading": "Reading", "creative-coding": "Creative Coding"}
@@ -32,6 +32,9 @@ def page(s):
            "[literature review](../../research/00-literature-review.md#design-rules).", ""]
     for n, (h, b) in enumerate(zip(SECTIONS, body, strict=True), 1):
         out += [f"## {n}. {h}", "", b, ""]
+    if s["id"] in VARIATIONS:
+        out += ["## Variations", "", "The listener picks one. All of them meet the targets above. The sections above describe the first. See [variations](../variations.md).", ""]
+        out += [f"{n}. {v}." for n, v in enumerate(VARIATIONS[s["id"]], 1)] + [""]
     return "\n".join(out)
 
 def main():
@@ -45,6 +48,7 @@ def main():
         idx += [f"## {n}", "", "| Soundscape | Best for | Sound |", "|---|---|---|"]
         idx += [f"| [{s['name']}]({c}/{s['id']}.md) | {s['activity']} | {s['experience']} |" for s in SPECS if s["cat"] == c] + [""]
     (OUT / "README.md").write_text("\n".join(idx))
+    assert set(VARIATIONS) <= {s["id"] for s in SPECS}
     prims = sorted({p for s in SPECS for p in s["prims"]}, key=lambda p: (-sum(p in s["prims"] for s in SPECS), p))
     m = ["| Primitive | Uses | " + " | ".join(s["id"] for s in SPECS) + " |", "|---|---|" + "---|" * 16]
     m += [f"| {p} | {sum(p in s['prims'] for s in SPECS)} | " + " | ".join("x" if p in s["prims"] else "" for s in SPECS) + " |" for p in prims]
