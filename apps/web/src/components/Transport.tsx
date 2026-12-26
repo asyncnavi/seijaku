@@ -3,16 +3,19 @@ import { PRESETS, SILENCE } from "@seijaku/presets";
 import type { CSSProperties } from "react";
 import { type Plan, progress, type Timer } from "../audio/timer.ts";
 import { Illustration } from "../illustrations/Illustration.tsx";
-import { PauseIcon, PlayIcon, RetryIcon, VolumeIcon } from "./icons.tsx";
+import { LayersIcon, PauseIcon, PlayIcon, RetryIcon, VolumeIcon } from "./icons.tsx";
 import { TimerMenu } from "./TimerMenu.tsx";
 
 interface Props {
   readonly state: State;
   readonly timer: Timer;
   readonly presetId: string;
+  /** Counted from 0. */
+  readonly variation: number;
   readonly silent: boolean;
   readonly volume: number;
   readonly onToggle: () => void;
+  readonly onVary: (variation: number) => void;
   readonly onVolume: (volume: number) => void;
   readonly onPlan: (plan: Plan) => void;
 }
@@ -20,9 +23,10 @@ interface Props {
 const LABELS = { stopped: "Play", loading: "Pause", playing: "Pause", failed: "Try again" } as const;
 const ICONS = { stopped: PlayIcon, loading: PauseIcon, playing: PauseIcon, failed: RetryIcon } as const;
 
-export function Transport({ state, timer, presetId, silent, volume, onToggle, onVolume, onPlan }: Props) {
+export function Transport({ state, timer, presetId, variation, silent, volume, onToggle, onVary, onVolume, onPlan }: Props) {
   const preset = PRESETS.find((p) => p.id === presetId);
   const name = silent ? SILENCE.name : (preset?.name ?? "");
+  const count = preset?.variations ?? 1;
   const mode = silent ? SILENCE.category : preset?.category;
   const playing = state.status === "playing" && !silent;
   const error = state.status === "failed" && !silent ? (state.error ?? "Something went wrong") : undefined;
@@ -67,7 +71,21 @@ export function Transport({ state, timer, presetId, silent, volume, onToggle, on
             </button>
             <div className="controls">
               <TimerMenu timer={timer} onPlan={onPlan} />
-              <label className="flex min-w-0 flex-1 items-center gap-2 text-muted sm:flex-none">
+              {count > 1 && (
+                <button
+                  type="button"
+                  onClick={() => onVary((variation + 1) % count)}
+                  aria-label={`Variation ${variation + 1} of ${count}, change`}
+                  className="timer"
+                >
+                  <LayersIcon />
+                  <span className="whitespace-nowrap tabular-nums">
+                    <span className="md:max-lg:hidden">Variation </span>
+                    {variation + 1}/{count}
+                  </span>
+                </button>
+              )}
+              <label className="flex min-w-0 flex-1 items-center gap-2 text-muted md:flex-none">
                 <span className="sr-only">Volume</span>
                 <VolumeIcon level={volume} />
                 <input
@@ -77,7 +95,7 @@ export function Transport({ state, timer, presetId, silent, volume, onToggle, on
                   value={Math.round(volume * 100)}
                   aria-valuetext={`${Math.round(volume * 100)} percent`}
                   onChange={(e) => onVolume(e.currentTarget.valueAsNumber / 100)}
-                  className="slider sm:w-28"
+                  className="slider md:w-28"
                   style={{ "--fill": `${volume * 100}%` } as CSSProperties}
                 />
               </label>

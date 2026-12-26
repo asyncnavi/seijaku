@@ -77,7 +77,7 @@ class SeijakuProcessor extends AudioWorkletProcessor {
 function apply(player: Player, command: Command): void {
   switch (command.type) {
     case "load":
-      return player.load_preset(command.index);
+      return player.load_preset(command.index, command.variation);
     case "playing":
       return player.set_playing(command.value);
     case "volume":

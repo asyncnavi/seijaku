@@ -38,6 +38,8 @@ export function App({ initial }: { readonly initial: Settings }) {
         timer={player.timer}
         onPlan={player.setPlan}
         presetId={player.settings.presetId}
+        variation={player.variation}
+        onVary={player.vary}
         silent={player.settings.silent}
         volume={player.settings.volume}
         onToggle={player.toggle}

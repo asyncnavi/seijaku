@@ -18,6 +18,11 @@ export const RetryIcon = () => (
     <path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4" />
   </svg>
 );
+export const LayersIcon = () => (
+  <svg {...line} className="size-4.5 shrink-0 max-sm:hidden">
+    <path d="m12 4 8.5 4.5L12 13 3.5 8.5zM4 13l8 4.2 8-4.2M4 17l8 4.2 8-4.2" />
+  </svg>
+);
 export const ClockIcon = () => (
   <svg {...line} className="size-4.5">
     <circle cx="12" cy="13" r="7.5" />

@@ -6,10 +6,12 @@ import type { Plan } from "../audio/timer.ts";
 import workletUrl from "../worklets/seijaku.worklet.ts?worker&url";
 import { useTimer } from "./useTimer.ts";
 
+const variationOf = (settings: Settings, presetId: string) => settings.variations[presetId] ?? 0;
+
 export function usePlayer(initial: Settings) {
   const [settings, setSettings] = useState(initial);
   const [controller] = useState(
-    () => new AudioController({ workletUrl, wasmUrl }, initial),
+    () => new AudioController({ workletUrl, wasmUrl }, { ...initial, variation: variationOf(initial, initial.presetId) }),
   );
   const state = useSyncExternalStore(
     (listener) => controller.subscribe(listener),
@@ -46,10 +48,18 @@ export function usePlayer(initial: Settings) {
     settings,
     state,
     timer,
+    variation: variationOf(settings, settings.presetId),
     select(presetId: string, andPlay: boolean) {
       setSettings((s) => ({ ...s, presetId, silent: false }));
-      if (presetId !== settings.presetId) controller.selectPreset(presetId);
+      if (presetId !== settings.presetId) controller.selectPreset(presetId, variationOf(settings, presetId));
       if (andPlay) start();
+    },
+    /** Choose a variation of the current soundscape, and play it. */
+    vary(variation: number) {
+      const { presetId } = settings;
+      setSettings((s) => ({ ...s, variations: { ...s.variations, [presetId]: variation } }));
+      controller.selectPreset(presetId, variation);
+      start();
     },
     silence() {
       setSettings((s) => ({ ...s, silent: true }));

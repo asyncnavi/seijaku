@@ -6,10 +6,7 @@ import { DEFAULTS, loadSettings } from "./audio/settings.ts";
 import { App } from "./components/App.tsx";
 import "./styles/app.css";
 
-const initial = await loadSettings(
-  { ...DEFAULTS, seed: newSeed() },
-  PRESETS.map((p) => p.id),
-);
+const initial = await loadSettings({ ...DEFAULTS, seed: newSeed() }, PRESETS);
 const root = document.getElementById("root");
 if (!root) throw new Error("index.html has no #root element");
 createRoot(root).render(

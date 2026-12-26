@@ -44,7 +44,7 @@ class FakeNode {
   }
 }
 
-const make = () => new AudioController({ workletUrl: "w", wasmUrl: "e" }, { presetId: "b", volume: 0.5, seed: [0, 1] });
+const make = () => new AudioController({ workletUrl: "w", wasmUrl: "e" }, { presetId: "b", variation: 2, volume: 0.5, seed: [0, 1] });
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -66,7 +66,7 @@ test("play loads the chosen soundscape by name and then starts", async () => {
   await c.play();
   expect(c.state).toEqual({ status: "playing" });
   expect(sent).toEqual([
-    { type: "load", index: 1 },
+    { type: "load", index: 1, variation: 2 },
     { type: "volume", value: 0.25 },
     { type: "playing", value: true },
   ]);

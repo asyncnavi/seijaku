@@ -5,8 +5,8 @@ import { CATEGORIES, PRESETS } from "./index.ts";
 
 test("the catalogue and the engine list the same soundscapes", () => {
   initSync({ module: readFileSync(new URL("../../audio-controller/pkg/seijaku_bg.wasm", import.meta.url)) });
-  const engine = Array.from({ length: Player.preset_count() }, (_, i) => Player.preset_id(i));
-  expect(PRESETS.map((p) => p.id).sort()).toEqual(engine.sort());
+  const engine = Array.from({ length: Player.preset_count() }, (_, i) => `${Player.preset_id(i)}: ${Player.variation_count(i)}`);
+  expect(PRESETS.map((p) => `${p.id}: ${p.variations}`).sort()).toEqual(engine.sort());
 });
 
 test("categories match the specifications", () => {

@@ -9,7 +9,7 @@ export interface ProcessorOptions {
 
 /** Controller to worklet. */
 export type Command =
-  | { readonly type: "load"; readonly index: number }
+  | { readonly type: "load"; readonly index: number; readonly variation: number }
   | { readonly type: "playing"; readonly value: boolean }
   | { readonly type: "volume"; readonly value: number }
   | { readonly type: "reset"; readonly seed: Seed };

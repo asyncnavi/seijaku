@@ -19,6 +19,8 @@ export interface Options {
 
 export interface Session {
   readonly presetId: string;
+  /** Counted from 0. */
+  readonly variation: number;
   /** 0 to 1. */
   readonly volume: number;
   readonly seed: Seed;
@@ -130,8 +132,9 @@ export class AudioController {
     }, SUSPEND_AFTER_MS);
   }
 
-  selectPreset(presetId: string): void {
-    this.#session = { ...this.#session, presetId };
+  /** Crossfade to a soundscape, or to another variation of the same one. */
+  selectPreset(presetId: string, variation: number): void {
+    this.#session = { ...this.#session, presetId, variation };
     try {
       this.#load();
     } catch (error) {
@@ -144,7 +147,7 @@ export class AudioController {
     this.#send({ type: "volume", value: toGain(volume) });
   }
 
-  /** Start a new variation of the same soundscape. */
+  /** Start a new session of the same soundscape. */
   setSeed(seed: Seed): void {
     this.#session = { ...this.#session, seed };
     this.#send({ type: "reset", seed });
@@ -163,7 +166,7 @@ export class AudioController {
     if (!this.#graph) return;
     const index = this.#graph.presetIds.indexOf(this.#session.presetId);
     if (index < 0) throw new Error(`The engine has no soundscape called ${this.#session.presetId}`);
-    this.#send({ type: "load", index });
+    this.#send({ type: "load", index, variation: this.#session.variation });
   }
 
   #fail(error: string): void {

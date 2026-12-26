@@ -119,6 +119,30 @@ test("arrow keys move through the list quietly, and Space plays", async ({ page 
   await expect(page.getByRole("status")).toHaveText("Playing Undertow");
 });
 
+test("the variation button plays the next one in order and each choice is remembered", async ({ page }) => {
+  await tapOutput(page);
+  await page.goto("/");
+  const button = (n: number) => page.getByRole("button", { name: `Variation ${n} of 3` });
+  await button(1).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+  await expect.poll(() => level(page), { timeout: 10_000 }).toBeGreaterThan(0.004);
+  await button(2).click();
+  await expect(button(3)).toBeVisible();
+  await page.getByRole("radio", { name: /^Tape Loom/ }).click();
+  await button(1).click();
+  await expect(button(2)).toBeVisible();
+  // One version only, so there is nothing to choose.
+  await page.getByRole("radio", { name: /^Undertow/ }).click();
+  await expect(page.getByRole("button", { name: /^Variation/ })).toHaveCount(0);
+  await page.waitForTimeout(500);
+  await page.reload();
+  await page.getByRole("radio", { name: /^Midnight Kernel/ }).click();
+  await button(3).click();
+  await expect(button(1)).toBeVisible();
+  await page.getByRole("radio", { name: /^Tape Loom/ }).click();
+  await expect(button(2)).toBeVisible();
+});
+
 test("a timer fades the sound out, ends the session and is remembered", async ({ page }) => {
   await tapOutput(page);
   await page.clock.install();
