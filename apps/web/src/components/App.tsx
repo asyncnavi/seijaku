@@ -1,5 +1,6 @@
 import type { Settings } from "../audio/settings.ts";
 import { usePlayer } from "../hooks/usePlayer.ts";
+import { InstallButton } from "./InstallButton.tsx";
 import { SoundscapeList } from "./SoundscapeList.tsx";
 import { Transport } from "./Transport.tsx";
 
@@ -31,7 +32,10 @@ export function App({ initial }: { readonly initial: Settings }) {
           onSelect={player.select}
           onSilence={player.silence}
         />
-        <p className="mt-4 text-sm sm:mt-10 text-muted">Listen at a comfortable volume.</p>
+        <div className="mt-4 flex items-center justify-between gap-4 text-sm text-muted sm:mt-10">
+          <p>Listen at a comfortable volume.</p>
+          {!player.settings.silent && <InstallButton />}
+        </div>
       </main>
       <Transport
         state={player.state}

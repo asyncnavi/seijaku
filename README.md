@@ -10,7 +10,7 @@ recordings, no accounts and no server.
 After one visit it also opens and plays without a network, and you can install it
 as an app:
 
-- Chrome or Edge: the install icon in the address bar.
+- Chrome or Edge: Install app, at the bottom of the page.
 - Safari on a Mac: File, then Add to Dock.
 - iPhone or iPad: Share, then Add to Home Screen.
 

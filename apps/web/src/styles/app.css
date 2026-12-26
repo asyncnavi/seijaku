@@ -276,6 +276,16 @@
     border-radius: 99rem;
     font-size: 0.875rem;
   }
+  .link {
+    /* A large target that adds no height to the line of text. */
+    min-height: 2.75rem;
+    margin-block: -0.75rem;
+    white-space: nowrap;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
   .timer {
     display: flex;
     align-items: center;

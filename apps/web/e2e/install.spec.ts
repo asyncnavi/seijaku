@@ -58,3 +58,34 @@ test("the player stays clear of a phone's home bar and notch", async ({ page, br
     await page.screenshot({ path: test.info().outputPath(`${width}.png`) });
   }
 });
+
+test("the install button opens the browser's own window once", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chromium has an install window");
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Install app" })).toBeHidden();
+  await page.evaluate(() => {
+    const offer = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), { prompt: async () => Object.assign(window, { asked: true }) });
+    window.dispatchEvent(offer);
+  });
+  await page.getByRole("button", { name: "Install app" }).click();
+  expect(await page.evaluate(() => (window as unknown as { asked?: boolean }).asked)).toBe(true);
+  await expect(page.getByRole("button", { name: "Install app" })).toBeHidden();
+});
+
+test("Safari shows the install steps, and they fit on a phone", async ({ browser, browserName }) => {
+  test.skip(browserName !== "webkit", "the steps are for Safari");
+  for (const [width, step] of [[1280, "Add to Dock"], [390, "Add to Home Screen"]] as const) {
+    const phone = width === 390;
+    const page = await browser.newPage({
+      viewport: { width, height: 664 },
+      hasTouch: phone,
+      ...(phone && { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 Version/18.5 Mobile/15E148 Safari/604.1" }),
+    });
+    await page.goto("/");
+    if (phone) expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
+    await page.getByRole("button", { name: "Install app" }).click();
+    await expect(page.getByRole("dialog", { name: "Install app" })).toContainText(step);
+    await page.screenshot({ path: test.info().outputPath(`${width}.png`) });
+    await page.close();
+  }
+});
