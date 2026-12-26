@@ -224,3 +224,37 @@ for (const category of CATEGORIES) {
     expect(errors).toEqual([]);
   });
 }
+
+test("the device's own media controls pause and play the soundscape", async ({ page }) => {
+  await page.addInitScript(() => {
+    const handlers: Record<string, (() => void) | null> = {};
+    const media: HTMLAudioElement[] = [];
+    navigator.mediaSession.setActionHandler = (action, handler) => {
+      handlers[action] = handler as (() => void) | null;
+    };
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLAudioElement) {
+      if (!media.includes(this)) media.push(this);
+      return play.call(this);
+    };
+    Object.assign(window, { handlers, media });
+  });
+  const press = (action: string) => page.evaluate((name) => (window as unknown as { handlers: Record<string, () => void> }).handlers[name]?.(), action);
+  const shown = () => page.evaluate(() => [navigator.mediaSession.metadata?.title, navigator.mediaSession.playbackState]);
+  const holding = () => page.evaluate(() => (window as unknown as { media: HTMLAudioElement[] }).media.map((m) => !m.paused));
+  await page.goto("/");
+  await page.getByRole("radio", { name: /^Tape Loom/ }).click();
+  await expect(page.getByRole("status")).toHaveText("Playing Tape Loom");
+  await expect.poll(shown).toEqual(["Tape Loom", "playing"]);
+  await expect.poll(holding).toEqual([true]);
+  await press("pause");
+  await expect(page.getByRole("status")).toHaveText("Tape Loom");
+  await expect.poll(shown).toEqual(["Tape Loom", "paused"]);
+  await expect.poll(holding).toEqual([false]);
+  await press("play");
+  await expect(page.getByRole("status")).toHaveText("Playing Tape Loom");
+  await expect.poll(holding).toEqual([true]);
+  await page.getByRole("radio", { name: /^\/dev\/null/ }).click();
+  await expect.poll(shown).toEqual([undefined, "none"]);
+  await expect.poll(holding).toEqual([false]);
+});

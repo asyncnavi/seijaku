@@ -1,6 +1,8 @@
 import { AudioController } from "@seijaku/audio-controller";
 import wasmUrl from "@seijaku/audio-controller/wasm-binary?url";
+import { PRESETS } from "@seijaku/presets";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { NowPlaying } from "../audio/nowPlaying.ts";
 import { type Settings, saveSettings } from "../audio/settings.ts";
 import type { Plan } from "../audio/timer.ts";
 import workletUrl from "../worklets/seijaku.worklet.ts?worker&url";
@@ -13,6 +15,7 @@ export function usePlayer(initial: Settings) {
   const [controller] = useState(
     () => new AudioController({ workletUrl, wasmUrl }, { ...initial, variation: variationOf(initial, initial.presetId) }),
   );
+  const [nowPlaying] = useState(() => new NowPlaying());
   const state = useSyncExternalStore(
     (listener) => controller.subscribe(listener),
     () => controller.state,
@@ -35,6 +38,7 @@ export function usePlayer(initial: Settings) {
   /** Undoes the fade of an earlier session. */
   function play() {
     controller.setVolume(settings.volume);
+    nowPlaying.hold();
     void controller.play();
   }
 
@@ -43,6 +47,22 @@ export function usePlayer(initial: Settings) {
     if (timer.phase !== "session") restart(settings.timer);
     if (!active) play();
   }
+
+  // A break keeps hold of the device, or a locked phone would not end it.
+  const held = !settings.silent && (active || timer.phase === "break");
+  useEffect(() => {
+    if (!held) nowPlaying.release();
+  }, [held, nowPlaying]);
+
+  useEffect(() => {
+    if (settings.silent) return nowPlaying.hide();
+    nowPlaying.show({
+      title: timer.phase === "break" ? "Break" : (PRESETS.find((p) => p.id === settings.presetId)?.name ?? "Seijaku"),
+      playing: active,
+      onPlay: start,
+      onPause: () => controller.stop(),
+    });
+  });
 
   return {
     settings,
