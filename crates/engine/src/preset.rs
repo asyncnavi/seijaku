@@ -25,32 +25,26 @@ pub struct Preset {
     pub evolution: &'static [Lane],
     /// Brings the preset to -23 LUFS. Measured with `renderer --check`.
     pub gain_db: f32,
-    /// The seed picks one. Empty means that every session has the same material.
-    pub variants: &'static [Variant],
-}
-
-/// A clearly different version of the same soundscape.
-#[derive(Clone, Copy, Debug)]
-pub struct Variant {
-    /// Moves every pitch by this many semitones.
+    /// Moves every note of the harmony and the score by this many semitones.
     pub shift: i8,
-    /// Replaces the chords.
-    pub harmony: Option<Harmony>,
-    /// Multiplies the number of drops.
-    pub drops: f32,
-}
-
-impl Variant {
-    pub const SAME: Self = Self { shift: 0, harmony: None, drops: 1.0 };
-
-    pub const fn shifted(shift: i8) -> Self {
-        Self { shift, ..Self::SAME }
-    }
+    /// Clearly different takes on the same soundscape, for the listener to
+    /// choose. This one is the first, and the rest are here.
+    pub variations: &'static [Preset],
 }
 
 impl Preset {
     pub fn by_id(id: &str) -> Option<&'static Preset> {
         PRESETS.iter().find(|p| p.id == id)
+    }
+
+    /// How many variations there are, including this one.
+    pub fn count(&self) -> usize {
+        self.variations.len() + 1
+    }
+
+    /// Counted from 0. An unknown number gives the first.
+    pub fn variation(&'static self, number: usize) -> &'static Preset {
+        number.checked_sub(1).and_then(|i| self.variations.get(i)).unwrap_or(self)
     }
 }
 

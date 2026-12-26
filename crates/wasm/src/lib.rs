@@ -41,10 +41,14 @@ impl Player {
         PRESETS.get(index).map(|p| p.id.to_owned())
     }
 
-    /// Crossfade to a preset. An unknown index is ignored.
-    pub fn load_preset(&mut self, index: usize) {
+    pub fn variation_count(index: usize) -> usize {
+        PRESETS.get(index).map_or(0, |p| p.count())
+    }
+
+    /// Crossfade to a preset. `variation` counts from 0. An unknown index is ignored.
+    pub fn load_preset(&mut self, index: usize, variation: usize) {
         if let Some(preset) = PRESETS.get(index) {
-            self.engine.load_preset(preset);
+            self.engine.load_preset(preset.variation(variation));
         }
     }
 

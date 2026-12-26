@@ -53,6 +53,10 @@ fn resumed(mut e: AudioEngine) -> Vec<[f32; 2]> {
     play(&mut e, 96_000, 128)
 }
 
+fn every_variation() -> impl Iterator<Item = (&'static Preset, usize)> {
+    PRESETS.iter().flat_map(|p| (0..p.count()).map(move |n| (p, n)))
+}
+
 fn rms(x: &[[f32; 2]]) -> f32 {
     (x.iter().map(|f| f[0] * f[0] + f[1] * f[1]).sum::<f32>() / x.len() as f32 / 2.0).sqrt()
 }
@@ -96,6 +100,10 @@ fn the_audio_thread_never_allocates() {
         for _ in 0..2_000 {
             e.process(&mut l, &mut r);
         }
+        e.load_preset(PRESETS[i % PRESETS.len()].variation(i % 3));
+        for _ in 0..2_000 {
+            e.process(&mut l, &mut r);
+        }
         e.reset(i as u64);
     }
     assert_eq!(ALLOCATIONS.get(), 0);
@@ -103,10 +111,13 @@ fn the_audio_thread_never_allocates() {
 
 #[test]
 fn every_preset_is_audible_soon_and_stays_within_range() {
-    for (p, Preset { id, .. }) in PRESETS.iter().enumerate() {
-        let x = play(&mut started(p, 5), SR as usize * 20, 128);
-        assert!(x.iter().flatten().all(|v| v.is_finite() && v.abs() <= 0.85), "{id}");
-        assert!(rms(&x[96_000..]) > 0.002, "{id} is almost silent: {}", rms(&x[96_000..]));
+    for (p, n) in every_variation() {
+        let id = p.id;
+        let mut e = AudioEngine::new(SR, 5);
+        e.load_preset(p.variation(n));
+        let x = play(&mut e, SR as usize * 20, 128);
+        assert!(x.iter().flatten().all(|v| v.is_finite() && v.abs() <= 0.85), "{id} {n}");
+        assert!(rms(&x[96_000..]) > 0.002, "{id} {n} is almost silent: {}", rms(&x[96_000..]));
     }
 }
 
@@ -175,7 +186,7 @@ fn changing_between_any_neighbours_makes_no_click() {
 }
 
 #[test]
-fn a_new_variation_makes_no_click_or_hole() {
+fn a_new_session_makes_no_click_or_hole() {
     for (p, Preset { id, .. }) in PRESETS.iter().enumerate() {
         let mut e = started(p, 1);
         let before = play(&mut e, SR as usize * 12, 128);
@@ -233,4 +244,37 @@ fn the_latest_choice_is_heard_soon_and_alone() {
     let from = second * 3 / 2;
     let same = |lag: usize| x[from..from + 500].iter().zip(&alone[from + lag..]).all(|(a, b)| (a[0] - b[0]).abs() < 1e-5);
     assert!((0..second / 2).any(same), "something else is still playing");
+}
+
+#[test]
+fn the_next_variation_is_heard_at_once_and_in_full() {
+    let second = SR as usize;
+    for (p, n) in every_variation().filter(|(p, _)| p.count() > 1) {
+        let id = p.id;
+        let next = p.variation((n + 1) % p.count());
+        let mut e = AudioEngine::new(SR, 1);
+        e.load_preset(p.variation(n));
+        let before = sharpest(&play(&mut e, second * 8, 128));
+        e.load_preset(next);
+        let x = play(&mut e, second * 8, 128);
+        let settled = play(&mut e, second * 30, 128);
+        let after = sharpest(&settled);
+        assert!(sharpest(&x) < (before + after) * 1.5, "{id} {n} clicks: {} between {before} and {after}", sharpest(&x));
+        // Entrances take up to 90 seconds. A change must not play them again.
+        let (soon, later) = (rms(&x[second * 2..]), rms(&settled[second * 20..]));
+        assert!((soon / later).log2().abs() < 0.8, "{id} {n}: {soon} soon after the change and {later} later");
+    }
+}
+
+#[test]
+fn choosing_the_same_variation_again_changes_nothing() {
+    let p = PRESETS.iter().find(|p| p.count() > 1).unwrap();
+    let mut e = AudioEngine::new(SR, 1);
+    e.load_preset(p.variation(1));
+    let mut same = AudioEngine::new(SR, 1);
+    same.load_preset(p.variation(1));
+    play(&mut e, 48_000, 128);
+    play(&mut same, 48_000, 128);
+    e.load_preset(p.variation(1));
+    assert!(play(&mut e, 96_000, 128) == play(&mut same, 96_000, 128));
 }

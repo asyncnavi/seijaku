@@ -5,7 +5,7 @@ mod wav;
 
 use seijaku_engine::{AudioEngine, PRESETS, Preset};
 use stats::{Report, Stats};
-use std::{fmt::Write as _, process::ExitCode, thread};
+use std::{process::ExitCode, thread};
 
 const USAGE: &str = "\
 Render a soundscape to a WAV file:
@@ -16,6 +16,7 @@ Check soundscapes against docs/soundscapes/targets.json:
 
 Options:
   --preset ID       One soundscape. With --check, the default is all of them
+  --variation N     Which variation, from 1 (default 1, or every one with --check)
   --duration SECS   Length to render or measure (default 60, or 600 with --check)
   --start SECS      Skip this much of the session first (default 0, or 360 with --check)
   --output FILE     24-bit stereo WAV
@@ -27,6 +28,7 @@ const CHUNK: usize = 1024;
 
 struct Options {
     preset: Option<&'static Preset>,
+    variation: Option<usize>,
     duration: f64,
     start: f64,
     output: Option<String>,
@@ -38,6 +40,7 @@ struct Options {
 fn parse() -> Result<Option<Options>, String> {
     let mut args = std::env::args().skip(1).collect::<Vec<_>>().into_iter();
     let (mut preset, mut duration, mut start, mut output) = (None, None, None, None);
+    let mut variation = None;
     let (mut seed, mut sample_rate, mut check) = (1, 48_000.0, false);
     while let Some(flag) = args.next() {
         let mut value = || args.next().ok_or(format!("{flag} needs a value"));
@@ -50,6 +53,7 @@ fn parse() -> Result<Option<Options>, String> {
                 let id = value()?;
                 preset = Some(Preset::by_id(&id).ok_or(format!("unknown soundscape {id}. Try --list"))?);
             }
+            "--variation" => variation = Some(value()?.parse().ok().filter(|n| *n > 0).ok_or("--variation needs a number from 1")?),
             "--duration" => duration = Some(seconds(value()?)?),
             "--start" => start = Some(seconds(value()?)?),
             "--output" => output = Some(value()?),
@@ -73,9 +77,15 @@ fn parse() -> Result<Option<Options>, String> {
     if !check && (preset.is_none() || output.is_none()) {
         return Err(format!("--preset and --output are required\n\n{USAGE}"));
     }
+    if let (Some(p), Some(n)) = (preset, variation)
+        && n > p.count()
+    {
+        return Err(format!("{} has {} variation(s)", p.id, p.count()));
+    }
     let (default_duration, default_start) = if check { (600.0, 360.0) } else { (60.0, 0.0) };
     Ok(Some(Options {
         preset,
+        variation,
         duration: duration.unwrap_or(default_duration),
         start: start.unwrap_or(default_start),
         output,
@@ -137,6 +147,10 @@ fn misses(r: &Report, target: &serde_json::Value) -> Vec<String> {
     out
 }
 
+/// The smallest allowed distance between two soundscapes, or two variations of
+/// one. A new seed alone gave 0.1 to 2.8, which was too small to notice in use.
+const CLEAR: f64 = 3.0;
+
 /// How different two soundscapes sound, as a sum of simple measured differences.
 fn distance(a: &Report, b: &Report) -> f64 {
     let bands = a.bands.iter().zip(b.bands).map(|(x, y)| (x - y).clamp(-20.0, 20.0).powi(2)).sum::<f64>() / a.bands.len() as f64;
@@ -148,24 +162,29 @@ fn check(o: &Options) -> Result<bool, String> {
     const TARGETS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/soundscapes/targets.json");
     let text = std::fs::read_to_string(TARGETS).map_err(|e| format!("{TARGETS}: {e}"))?;
     let targets: serde_json::Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
-    let chosen: Vec<&'static Preset> = PRESETS.iter().filter(|p| o.preset.is_none_or(|c| c.id == p.id)).collect();
+    let chosen: Vec<(usize, &'static Preset)> = PRESETS
+        .iter()
+        .filter(|p| o.preset.is_none_or(|c| c.id == p.id))
+        .flat_map(|p| (0..p.count()).map(move |n| (n + 1, p.variation(n))))
+        .filter(|(n, _)| o.variation.is_none_or(|v| v == *n))
+        .collect();
     let workers = thread::available_parallelism().map_or(2, |n| (n.get() / 2).max(1));
     let mut reports = Vec::new();
     for group in chosen.chunks(workers) {
         reports.extend(thread::scope(|s| {
-            let jobs: Vec<_> = group.iter().map(|p| s.spawn(move || (*p, measure(p, o)))).collect();
+            let jobs: Vec<_> = group.iter().map(|&(n, p)| s.spawn(move || (n, p, measure(p, o)))).collect();
             jobs.into_iter().map(|j| j.join().expect("a render thread panicked")).collect::<Vec<_>>()
         }));
     }
     let mut ok = true;
     println!(
-        "{:17} {:>6} {:>6} {:>5} {:>6} {:>5} {:>6} {:>5} {:>6} {:>5}",
+        "{:19} {:>6} {:>6} {:>5} {:>6} {:>5} {:>6} {:>5} {:>6} {:>5}",
         "soundscape", "LUFS", "peak", "low", "centre", "corr", "ons/m", "swing", "creep", "tonal"
     );
-    for (p, r) in &reports {
+    for (n, p, r) in &reports {
         println!(
-            "{:17} {:6.1} {:6.1} {:4.0}% {:6.0} {:5.2} {:6.1} {:5.2} {:6.2} {:5.2}",
-            p.id,
+            "{:19} {:6.1} {:6.1} {:4.0}% {:6.0} {:5.2} {:6.1} {:5.2} {:6.2} {:5.2}",
+            format!("{} {n}", p.id),
             r.lufs,
             r.true_peak_db,
             r.low_share * 100.0,
@@ -180,18 +199,20 @@ fn check(o: &Options) -> Result<bool, String> {
         ok &= missed.is_empty();
         missed.iter().for_each(|m| println!("    MISS {m}"));
     }
-    let mut pairs = Vec::new();
-    for (i, (p, a)) in reports.iter().enumerate() {
-        pairs.extend(reports[i + 1..].iter().map(|(q, b)| (distance(a, b), p.id, q.id)));
+    let (mut between, mut within) = (Vec::new(), Vec::new());
+    for (i, (n, p, a)) in reports.iter().enumerate() {
+        for (m, q, b) in &reports[i + 1..] {
+            let pairs = if p.id == q.id { &mut within } else { &mut between };
+            pairs.push((distance(a, b), format!("{} {n} / {} {m}", p.id, q.id)));
+        }
     }
-    pairs.sort_by(|a, b| a.0.total_cmp(&b.0));
-    let mut closest = String::new();
-    for (d, a, b) in pairs.iter().take(5) {
-        let _ = write!(closest, "\n  {d:.1}  {a} / {b}");
-        ok &= *d >= 3.0;
-    }
-    if !closest.is_empty() {
-        println!("\nMost similar pairs (at least 3.0 is required):{closest}");
+    for (what, mut pairs) in [("soundscapes", between), ("variations of one soundscape", within)] {
+        pairs.sort_by(|a, b| a.0.total_cmp(&b.0));
+        ok &= pairs.iter().all(|(d, _)| *d >= CLEAR);
+        if !pairs.is_empty() {
+            println!("\nMost similar {what} (at least {CLEAR:.1} is required):");
+        }
+        pairs.iter().take(6).for_each(|(d, names)| println!("  {d:.1}  {names}"));
     }
     Ok(ok)
 }
@@ -204,7 +225,7 @@ fn run() -> Result<bool, String> {
     let (Some(p), Some(path)) = (o.preset, &o.output) else { return Err(USAGE.into()) };
     let mut stats = Stats::new(o.sample_rate);
     let mut file = wav::Writer::create(path, o.sample_rate as u32).map_err(|e| format!("{path}: {e}"))?;
-    render(p, &o, |l, r| {
+    render(p.variation(o.variation.unwrap_or(1) - 1), &o, |l, r| {
         stats.add(l, r);
         file.write(l, r).map_err(|e| format!("{path}: {e}"))
     })?;

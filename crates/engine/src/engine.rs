@@ -61,18 +61,21 @@ impl AudioEngine {
 
     /// Crossfade to a preset. A request during a crossfade speeds it up and
     /// waits, and the latest request wins. Loading the current preset changes nothing.
+    /// Another variation of it continues the session at the same age.
     pub fn load_preset(&mut self, preset: &'static Preset) {
         let hurried = self.waiting.take().is_some();
         let current = &self.scenes[self.active];
-        if current.preset().is_some_and(|p| p.id == preset.id) && current.seed() == self.seed {
+        if current.preset().is_some_and(|p| core::ptr::eq(p, preset)) && current.seed() == self.seed {
             return;
         }
+        let same = current.preset().is_some_and(|p| p.id == preset.id) && current.seed() == self.seed;
+        let age = same.then(|| current.age());
         if current.preset().is_none() || self.is_paused() {
-            self.scenes[self.active].load(preset, self.seed);
+            self.start(preset, age);
             self.crossfade = Glide::new(1.0);
         } else if self.crossfade.is_settled() {
             self.active ^= 1;
-            self.scenes[self.active].load(preset, self.seed);
+            self.start(preset, age);
             self.crossfade = Glide::new(0.0);
             self.crossfade.to(1.0, self.blocks(CROSSFADE));
         } else {
@@ -83,7 +86,15 @@ impl AudioEngine {
         }
     }
 
-    /// Crossfade to another variation of the current preset.
+    fn start(&mut self, preset: &'static Preset, age: Option<u64>) {
+        let scene = &mut self.scenes[self.active];
+        match age {
+            Some(age) => scene.join(preset, self.seed, age),
+            None => scene.load(preset, self.seed),
+        }
+    }
+
+    /// Crossfade to a new session of the current preset.
     pub fn reset(&mut self, seed: u64) {
         self.seed = seed;
         if let Some(preset) = self.waiting.or(self.preset()) {

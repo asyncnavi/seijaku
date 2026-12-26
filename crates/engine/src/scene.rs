@@ -5,7 +5,7 @@ use crate::{
     evolution::{Evolution, Target},
     notes::{Buses, Notes},
     pad::{PadLayer, PadMoves},
-    preset::{Drops, Harmony, Preset, Score, Sway, Variant},
+    preset::{Harmony, Preset, Score, Sway},
     sequencer::Sequencer,
 };
 use seijaku_dsp::{
@@ -20,6 +20,8 @@ use seijaku_dsp::{
 const MAX_BEDS: usize = 3;
 const MAX_HUM: usize = 3;
 const MAX_DROPS: usize = 2;
+/// Seconds after which every layer of every preset has entered.
+const SETTLED: f32 = 240.0;
 
 /// One soundscape with all of its state. Effect memory is allocated once and
 /// reused by every preset that this scene plays.
@@ -31,7 +33,6 @@ pub struct Scene {
     wind: Option<WindLayer>,
     drops: [Option<DropCloud>; MAX_DROPS],
     weather: Drift,
-    variant: Variant,
     chorus: Chorus,
     hum: [Phase; MAX_HUM],
     progression: Progression,
@@ -58,7 +59,6 @@ impl Scene {
             wind: None,
             drops: [const { None }; MAX_DROPS],
             weather: Drift::new(Sway::STILL.seconds, rng.clone()),
-            variant: Variant::SAME,
             chorus: Chorus::new(sample_rate),
             hum: Default::default(),
             progression: Progression::new(Harmony::Fixed(&[]), 0, rng.clone(), 1.0),
@@ -83,30 +83,39 @@ impl Scene {
         self.seed
     }
 
+    /// Samples since the session began.
+    pub fn age(&self) -> u64 {
+        self.samples
+    }
+
     /// Start a preset from its beginning. Does not allocate.
     pub fn load(&mut self, preset: &'static Preset, seed: u64) {
+        self.begin(preset, seed, 0);
+    }
+
+    /// Start a preset in the middle of a session, with every layer present.
+    pub fn join(&mut self, preset: &'static Preset, seed: u64, age: u64) {
+        self.begin(preset, seed, age.max((SETTLED * self.sample_rate) as u64));
+    }
+
+    fn begin(&mut self, preset: &'static Preset, seed: u64, age: u64) {
         let (rate, rng) = (self.sample_rate, Rng::new(seed));
         (self.preset, self.seed) = (Some(preset), seed);
-        self.samples = 0;
+        self.samples = age;
         self.beds = core::array::from_fn(|i| preset.beds.get(i).map(|b| BedLayer::new(b, rate, &rng.fork(10 + i as u64))));
         self.wind = preset.wind.as_ref().map(|w| WindLayer::new(w, rate, &rng.fork(15)));
-        self.variant = match preset.variants {
-            [] => Variant::SAME,
-            all => all[rng.fork(40).below(all.len())],
-        };
-        let shift = self.variant.shift;
-        let pitch = (f32::from(shift) / 12.0).exp2();
-        self.drops = core::array::from_fn(|i| {
-            let d = preset.drops.get(i)?;
-            let d = Drops { hz: (d.hz.0 * pitch, d.hz.1 * pitch), per_second: d.per_second * self.variant.drops, ..*d };
-            Some(DropCloud::new(&d, rate, &rng.fork(16 + i as u64)))
-        });
+        self.drops = core::array::from_fn(|i| preset.drops.get(i).map(|d| DropCloud::new(d, rate, &rng.fork(16 + i as u64))));
         self.weather = Drift::new(preset.weather.seconds, rng.fork(18));
         self.chorus.clear();
         self.hum = Default::default();
-        self.progression = Progression::new(self.variant.harmony.unwrap_or(preset.harmony), shift, rng.fork(20), rate / BLOCK as f32);
-        self.pad = preset.pad.as_ref().map(|p| PadLayer::new(p, self.progression.chord(), shift, rate, rng.fork(21)));
-        self.sequencer = Sequencer::new(preset.score, shift, rate, rng.fork(22));
+        self.progression = Progression::new(preset.harmony, preset.shift, rng.fork(20), rate / BLOCK as f32);
+        self.pad = preset.pad.map(|mut p| {
+            if age > 0 {
+                p.enter = p.enter.min(1.0);
+            }
+            PadLayer::new(&p, self.progression.chord(), preset.shift, rate, rng.fork(21))
+        });
+        self.sequencer = Sequencer::new(preset.score, preset.shift, rate, rng.fork(22));
         self.notes = Notes::new(rate, rng.fork(23));
         self.evolution = Evolution::new(preset.evolution, &rng.fork(30));
         self.reverb.configure(preset.space.reverb, preset.space.damping_hz);
