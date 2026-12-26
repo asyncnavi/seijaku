@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Seijaku",
+  "short_name": "Seijaku",
+  "description": "Free, open-source generative soundscapes for deep work, debugging, reading and creative coding. Generated locally in your browser using Rust and WebAssembly.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#15100f",
+  "background_color": "#15100f",
+  "categories": ["music", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
