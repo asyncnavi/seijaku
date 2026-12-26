@@ -23,3 +23,4 @@ time	decision	why	evidence	result
 2026-12-26	Tape Loom: chorus 0.3, second saw 6 dB quieter, second version up two semitones	Strong chorus and equal saws made held notes swell. Three semitones up pulsed with any chords	onsets per minute by setting, seeds 1 to 20	at most 1.2 onsets per minute, limit 3
 2026-12-26	A click on a soundscape plays it, arrow keys only browse	The owner asked for it. Keyboard users should not start sound while they move	57 browser tests	passes in Chromium, Firefox and WebKit
 2026-12-26	Timer: open, one length, or lengths with breaks, with an 8 s fade	The owner asked for a timer like Brain.fm, which offers infinite, timer and intervals	timer tests with a simulated clock	not pushed
+2026-12-26	The offline worker downloads its own copies with no-store	In WebKit the first Play failed when it overlapped the offline save: the page got 24 of 134 kB	Local server, 16 first visits per setting	14 of 16 failed before, 0 of 16 after; test added

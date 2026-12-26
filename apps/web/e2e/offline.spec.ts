@@ -12,16 +12,27 @@ const TYPES: Record<string, string> = { html: "text/html", js: "text/javascript"
 class Site {
   /** Text to serve in place of a file. */
   readonly changed = new Map<string, string>();
+  /** Sends files in small pieces, as a real network does. */
+  slow = false;
   #server: Server | undefined;
   #port = 0;
 
   async start(): Promise<void> {
-    this.#server = createServer((request, response) => {
+    this.#server = createServer(async (request, response) => {
       const path = new URL(request.url ?? "/", "http://site").pathname;
       const file = path === "/" ? "/index.html" : path;
       try {
         const body = this.changed.get(file) ?? readFileSync(DIST + file);
-        response.writeHead(200, { "content-type": TYPES[file.split(".").pop() ?? ""] ?? "text/plain" }).end(body);
+        response.writeHead(200, {
+          "content-type": TYPES[file.split(".").pop() ?? ""] ?? "text/plain",
+          "cache-control": "public, max-age=0, must-revalidate",
+          etag: `"${file}"`,
+        });
+        for (let at = 0; this.slow && at < body.length; at += 16_384) {
+          response.write(body.slice(at, at + 16_384));
+          await new Promise((resolve) => setTimeout(resolve, 8));
+        }
+        response.end(this.slow ? undefined : body);
       } catch {
         response.writeHead(404).end();
       }
@@ -69,6 +80,18 @@ test("after one visit the site opens and plays without a network", async ({ cont
   for (const { name } of PRESETS) {
     await page.getByRole("radio", { name: new RegExp(`^${name}`) }).check();
     await expect(page.getByRole("status")).toHaveText(`Playing ${name}`);
+  }
+});
+
+test("Play works while the files are still being saved for offline use", async ({ browser }) => {
+  site.slow = true;
+  for (let visits = 0; visits < 6; visits++) {
+    const context = await browser.newContext({ serviceWorkers: "allow" });
+    const page = await context.newPage();
+    await page.goto(site.url);
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.getByRole("status")).toHaveText("Playing Midnight Kernel");
+    await context.close();
   }
 });
 

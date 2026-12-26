@@ -30,11 +30,16 @@ self.addEventListener("fetch", (event) => {
   else if (pathname !== "/" && Object.hasOwn(FILES, pathname)) event.respondWith(savedFile(event.request, pathname));
 });
 
-/** Save every file or none. The browser rejects a file whose hash differs. */
+/**
+ * Save every file or none. The browser rejects a file whose hash differs.
+ *
+ * `no-store` keeps these downloads apart from the page's own. Safari cut the
+ * engine short when both loaded it through the shared cache at the same time.
+ */
 async function save() {
   const files = await Promise.all(
     Object.entries(FILES).map(async ([path, integrity]) => {
-      const response = await fetch(path, { cache: "no-cache", integrity });
+      const response = await fetch(path, { cache: "no-store", integrity });
       if (!response.ok) throw new Error(`${path}: ${response.status}`);
       return [path, response];
     }),
