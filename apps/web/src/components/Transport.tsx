@@ -39,7 +39,7 @@ export function Transport({ state, timer, presetId, variation, silent, volume, o
 
   const Icon = ICONS[state.status];
   return (
-    <footer className="sticky bottom-0 mx-auto w-full max-w-6xl px-2 pb-2 sm:px-5 sm:pb-4 xl:max-w-7xl">
+    <footer className="dock sticky bottom-0 mx-auto w-full max-w-6xl px-2 sm:px-5 xl:max-w-7xl">
       <div className={`player ${silent ? "silent" : ""}`} style={{ "--progress": silent ? 0 : progress(timer) } as CSSProperties}>
         <div className="flex min-w-0 items-center gap-3">
           {mode && (

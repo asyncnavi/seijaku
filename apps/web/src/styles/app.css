@@ -13,6 +13,13 @@
   --danger: light-dark(#a02a1c, #ff9c8a);
   --blush: light-dark(#f3c9a4, #57261b);
   --haze: light-dark(#d9d3e6, #2c2340);
+  /* The space under the player. */
+  --foot: max(0.5rem, env(safe-area-inset-bottom));
+}
+@media (width >= 40rem) {
+  :root {
+    --foot: max(1rem, env(safe-area-inset-bottom));
+  }
 }
 
 @theme inline {
@@ -41,6 +48,8 @@
   .page {
     position: relative;
     isolation: isolate;
+    /* The page reaches under a phone's rounded corners, notch and home bar. */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
     background:
       radial-gradient(56rem 34rem at 88% -6rem, var(--blush), transparent),
       radial-gradient(48rem 36rem at -8% 8rem, var(--haze), transparent);
@@ -166,6 +175,9 @@
     background: color-mix(in oklab, var(--surface) 92%, transparent);
     backdrop-filter: blur(1.25rem);
     box-shadow: 0 1rem 2.5rem -1rem rgb(30 12 4 / 0.4);
+  }
+  .dock {
+    padding-bottom: var(--foot);
   }
   .player.silent {
     grid-template-columns: 1fr;
@@ -324,7 +336,10 @@
 
   .menu {
     position: fixed;
-    inset: auto max(0.75rem, calc((100vw - 80rem) / 2 + 1.25rem)) 7rem auto;
+    inset: auto max(0.75rem, env(safe-area-inset-right), calc((100vw - 80rem) / 2 + 1.25rem)) calc(var(--above) + var(--foot)) auto;
+    --above: 6rem;
+    max-height: calc(100dvh - var(--above) - var(--foot) - max(0.5rem, env(safe-area-inset-top)));
+    overflow-y: auto;
     width: min(24rem, calc(100vw - 1.5rem));
     padding: 1rem;
     border: 1px solid var(--rule);
@@ -335,7 +350,7 @@
   }
   @media (width < 48rem) {
     .menu {
-      bottom: 8.25rem;
+      --above: 7.75rem;
     }
   }
   .menu-title {
