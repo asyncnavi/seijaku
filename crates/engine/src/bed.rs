@@ -88,8 +88,10 @@ impl WindLayer {
         Self { spec: *spec, noise, filter: Svf::default(), norm, curve, place, gains: [0.0; 2], sample_rate }
     }
 
-    pub fn render(&mut self, out: &mut [Stereo; BLOCK], dt: f32, calm: f32) {
-        let x = self.curve.next(dt / (1.0 + calm.max(0.0)));
+    /// Returns where the layer is on its curve, from -1 to 1. `lead` is that
+    /// place for the first layer.
+    pub fn render(&mut self, out: &mut [Stereo; BLOCK], dt: f32, calm: f32, lead: f32) -> f32 {
+        let x = if self.spec.follows { lead } else { self.curve.next(dt / (1.0 + calm.max(0.0))) };
         let (low, high) = self.spec.centre_hz;
         self.filter.set(low + (high - low) * (x + 1.0) / 2.0, self.spec.q, self.sample_rate);
         let level = db(self.spec.level_db + x * self.spec.depth_db) * self.norm * core::f32::consts::SQRT_2;
@@ -102,6 +104,7 @@ impl WindLayer {
                 frame[side] += y * self.gains[side];
             }
         }
+        x
     }
 }
 

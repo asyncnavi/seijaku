@@ -18,6 +18,7 @@ use seijaku_dsp::{
 };
 
 const MAX_BEDS: usize = 3;
+const MAX_WINDS: usize = 3;
 const MAX_HUM: usize = 3;
 const MAX_DROPS: usize = 2;
 /// Seconds after which every layer of every preset has entered.
@@ -30,7 +31,7 @@ pub struct Scene {
     preset: Option<&'static Preset>,
     seed: u64,
     beds: [Option<BedLayer>; MAX_BEDS],
-    wind: Option<WindLayer>,
+    winds: [Option<WindLayer>; MAX_WINDS],
     drops: [Option<DropCloud>; MAX_DROPS],
     weather: Drift,
     chorus: Chorus,
@@ -56,7 +57,7 @@ impl Scene {
             preset: None,
             seed: 0,
             beds: [const { None }; MAX_BEDS],
-            wind: None,
+            winds: [const { None }; MAX_WINDS],
             drops: [const { None }; MAX_DROPS],
             weather: Drift::new(Sway::STILL.seconds, rng.clone()),
             chorus: Chorus::new(sample_rate),
@@ -103,7 +104,7 @@ impl Scene {
         (self.preset, self.seed) = (Some(preset), seed);
         self.samples = age;
         self.beds = core::array::from_fn(|i| preset.beds.get(i).map(|b| BedLayer::new(b, rate, &rng.fork(10 + i as u64))));
-        self.wind = preset.wind.as_ref().map(|w| WindLayer::new(w, rate, &rng.fork(15)));
+        self.winds = core::array::from_fn(|i| preset.wind.get(i).map(|w| WindLayer::new(w, rate, &rng.fork(50 + i as u64))));
         self.drops = core::array::from_fn(|i| preset.drops.get(i).map(|d| DropCloud::new(d, rate, &rng.fork(16 + i as u64))));
         self.weather = Drift::new(preset.weather.seconds, rng.fork(18));
         self.chorus.clear();
@@ -161,8 +162,12 @@ impl Scene {
             let level = if i == 1 { self.evolution.get(Target::SecondBed) } else { 0.0 };
             bed.render(out, dt, self.split, level + weather, tone);
         }
-        if let Some(wind) = &mut self.wind {
-            wind.render(out, dt, self.evolution.get(Target::Calm));
+        let mut lead = 0.0;
+        for (i, wind) in self.winds.iter_mut().flatten().enumerate() {
+            let x = wind.render(out, dt, self.evolution.get(Target::Calm), lead);
+            if i == 0 {
+                lead = x;
+            }
         }
         for drops in self.drops.iter_mut().flatten() {
             drops.render(rain, dt, self.evolution.get(Target::Density) + weather * 0.12);

@@ -104,8 +104,12 @@ impl Notes {
                 }
                 (attack, partials.iter().fold(0.0, |m: f32, p| m.max(p.2)))
             }
-            Timbre::Filtered { attack, decay: seconds, cutoff_hz, .. } => {
-                v.steps[0] = Phase::step(hz, rate);
+            Timbre::Filtered { detune_cents, attack, decay: seconds, cutoff_hz, .. } => {
+                let half = (detune_cents / 2400.0).exp2();
+                v.steps[0] = Phase::step(hz / half, rate);
+                v.steps[1] = Phase::step(hz * half, rate);
+                // A quarter turn apart, so that the pair starts at the same level each time.
+                v.phases[1] = Phase(1 << 30);
                 (v.levels[0], v.decays[0]) = (1.0, decay(seconds));
                 v.cutoff = cutoff_hz * on.cutoff.exp2();
                 (attack, seconds)
@@ -168,13 +172,15 @@ impl Notes {
                             v.levels[p] *= v.decays[p];
                         }
                     }
-                    Timbre::Filtered { shape, .. } => {
-                        let x = match shape {
-                            Shape::Saw => v.phases[0].saw(v.steps[0]),
-                            Shape::Square => v.phases[0].square(v.steps[0]),
+                    Timbre::Filtered { shape, detune_cents, .. } => {
+                        let wave = |k: usize| match shape {
+                            Shape::Saw => v.phases[k].saw(v.steps[k]),
+                            Shape::Square => v.phases[k].square(v.steps[k]),
                         };
+                        let x = if detune_cents > 0.0 { (wave(0) + wave(1)) * core::f32::consts::FRAC_1_SQRT_2 } else { wave(0) };
                         y = v.filter.process(x).low * v.levels[0];
                         v.phases[0].advance(v.steps[0]);
+                        v.phases[1].advance(v.steps[1]);
                         v.levels[0] *= v.decays[0];
                     }
                     Timbre::Kick { sweep, .. } => {

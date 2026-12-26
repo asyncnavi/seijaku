@@ -9,7 +9,8 @@ pub struct Preset {
     pub id: &'static str,
     /// Up to three noise layers.
     pub beds: &'static [Bed],
-    pub wind: Option<Wind>,
+    /// Up to three layers of wind.
+    pub wind: &'static [Wind],
     /// Up to two clouds of drops.
     pub drops: &'static [Drops],
     /// Rain that comes and goes: beds get louder by up to this much while drops
@@ -81,6 +82,8 @@ pub struct Wind {
     pub q: f32,
     pub depth_db: f32,
     pub seconds: (f32, f32),
+    /// Move with the first layer instead of alone, as leaves do.
+    pub follows: bool,
 }
 
 /// A cloud of tiny decaying tones.
@@ -229,8 +232,9 @@ pub struct Part {
 pub enum Timbre {
     /// Up to six sines: frequency ratio, level in dB and decay.
     Partials { partials: &'static [(f32, f32, f32)], attack: f32, cutoff_hz: f32 },
-    /// A bright wave through a low-pass filter that closes with the note.
-    Filtered { shape: Shape, attack: f32, decay: f32, cutoff_hz: f32, sweep_octaves: f32 },
+    /// A bright wave through a low-pass filter that closes with the note. With
+    /// `detune_cents` above 0, two waves sound that far apart.
+    Filtered { shape: Shape, detune_cents: f32, attack: f32, decay: f32, cutoff_hz: f32, sweep_octaves: f32 },
     /// A sine that starts `sweep` times higher and falls to `hz`.
     Kick { hz: f32, sweep: f32, decay: f32 },
     /// A short burst of band-passed noise.
@@ -267,9 +271,16 @@ pub enum Score {
         swing: f32,
         humanise: f32,
     },
-    /// Straight pulse with an arpeggio grouped in threes.
+    /// Straight pulse with an arpeggio grouped in threes. Steps are sixteenths.
     Arp {
         bpm: f32,
+        /// Chord tones, which change slowly from here.
+        pattern: [u8; 8],
+        /// The usual bar, then the one that ends every fourth.
+        bass_steps: [&'static [usize]; 2],
+        kick_steps: &'static [usize],
+        /// Step and strength.
+        hat_steps: &'static [(usize, f32)],
         arp: &'static Part,
         bass: &'static Part,
         kick: &'static Part,
@@ -278,6 +289,9 @@ pub enum Score {
     /// A five-step motif against an eight-step one.
     Motifs {
         bpm: f32,
+        /// Positions in the scale: five steps, then eight. They change slowly
+        /// and return about every 20 minutes.
+        motifs: [[u8; 8]; 2],
         a: &'static Part,
         b: &'static Part,
         scale: &'static [u8],

@@ -6,7 +6,7 @@ use crate::{
 };
 
 pub static PRESETS: [Preset; 16] = [
-    MIDNIGHT_KERNEL,
+    Preset { variations: &[MIDNIGHT_EMBERS, MIDNIGHT_CELLAR], ..MIDNIGHT_KERNEL },
     UNDERTOW,
     LONG_HORIZON,
     Preset { variations: &[TAPE_EVENING, TAPE_OPEN], ..TAPE_LOOM },
@@ -17,17 +17,17 @@ pub static PRESETS: [Preset; 16] = [
     QUIET_STACKS,
     Preset { variations: &[RAIN_ON_TILES, RAIN_ON_TIN], ..RAIN_ON_SLATE },
     PAPER_LANTERN,
-    LONG_GRASS,
+    Preset { variations: &[TALL_PINES, LOW_DUNES], ..LONG_GRASS },
     Preset { variations: &[PROJECT_LATE, PROJECT_UP], ..SIDE_PROJECT },
-    HOT_RELOAD,
-    PAPER_PROTOTYPE,
+    Preset { variations: &[RELOAD_NIGHT, RELOAD_DAWN], ..HOT_RELOAD },
+    Preset { variations: &[PAPER_FOLDED, PAPER_GLASS], ..PAPER_PROTOTYPE },
     OPEN_CANVAS,
 ];
 
 const EMPTY: Preset = Preset {
     id: "",
     beds: &[],
-    wind: None,
+    wind: &[],
     drops: &[],
     weather: Sway::STILL,
     hum: &[],
@@ -51,25 +51,64 @@ const fn wander(target: Target, from: f32, to: f32, depth: f32) -> Lane {
 
 // ---------------------------------------------------------------- Deep Work
 
+const KERNEL_PAD: Pad = Pad {
+    level_db: 3.0,
+    wave: Wave::Saw { detune_cents: 7.0, second: 0.45 },
+    cutoff_hz: 520.0,
+    cutoff_octaves: 0.3,
+    cutoff_seconds: (40.0, 90.0),
+    bloom: 1.2,
+    drive: 0.1,
+    enter: 90.0,
+    fade: 20.0,
+    stagger: 12.0,
+    sway: sway(1.5, 40.0, 90.0),
+    spread: 0.7,
+    root: Some((38, -18.0)),
+    ..Pad::BASE
+};
+
 const MIDNIGHT_KERNEL: Preset = Preset {
     id: "midnight-kernel",
-    beds: &[Bed { level_db: 0.0, slope: -4.5, low_hz: 110.0, high_hz: 5000.0, correlation: 0.4, drift: sway(1.5, 25.0, 60.0) }],
+    beds: &[Bed { level_db: 0.0, slope: -4.5, low_hz: 160.0, high_hz: 5000.0, correlation: 0.4, drift: sway(1.2, 25.0, 60.0) }],
     // D minor pentatonic with an E as a passing tone. Neighbours share notes.
     harmony: Harmony::Walk { chords: &[&[50, 57, 62], &[53, 57, 60], &[50, 55, 62], &[52, 57, 62]], hold: (180.0, 300.0) },
-    pad: Some(Pad {
-        level_db: 0.0,
-        cutoff_hz: 700.0,
-        enter: 90.0,
-        fade: 20.0,
-        stagger: 12.0,
-        sway: sway(2.0, 40.0, 90.0),
-        root: Some((38, -12.0)),
-        ..Pad::BASE
-    }),
-    space: Space::hall(6.0, 2500.0, 0.5),
-    evolution: &[wander(Target::BedTone, 10.0, 18.0, 2.0)],
+    pad: Some(KERNEL_PAD),
+    space: Space { chorus: 0.25, ..Space::hall(6.0, 2500.0, 0.5) },
+    evolution: &[wander(Target::BedTone, 10.0, 18.0, 1.5), wander(Target::PadCutoff, 8.0, 14.0, 0.25)],
     gain_db: -28.4,
     ..EMPTY
+};
+/// Warmer and more musical: fuller chords around F major, and little noise.
+const MIDNIGHT_EMBERS: Preset = Preset {
+    beds: &[Bed { level_db: -10.0, slope: -4.5, low_hz: 140.0, high_hz: 5000.0, correlation: 0.4, drift: sway(1.5, 25.0, 60.0) }],
+    harmony: Harmony::Walk { chords: &[&[53, 60, 65, 69], &[57, 62, 65, 69], &[55, 60, 64, 67], &[53, 58, 62, 67]], hold: (120.0, 220.0) },
+    pad: Some(Pad {
+        wave: Wave::Saw { detune_cents: 5.0, second: 0.2 },
+        bloom: 0.3,
+        drive: 0.0,
+        stagger: 5.0,
+        sway: sway(0.8, 40.0, 90.0),
+        level_db: 4.0,
+        cutoff_hz: 800.0,
+        root: Some((41, -18.0)),
+        ..KERNEL_PAD
+    }),
+    space: Space { chorus: 0.3, ..Space::hall(8.0, 3000.0, 0.6) },
+    gain_db: -24.4,
+    ..MIDNIGHT_KERNEL
+};
+/// Mostly room: a wider, hollow hush with bare fifths far behind it.
+const MIDNIGHT_CELLAR: Preset = Preset {
+    beds: &[
+        Bed { level_db: 0.0, slope: -4.0, low_hz: 130.0, high_hz: 3500.0, correlation: 0.35, drift: sway(1.2, 25.0, 60.0) },
+        Bed { level_db: -1.0, slope: -3.0, low_hz: 500.0, high_hz: 900.0, correlation: 0.1, drift: sway(2.0, 30.0, 70.0) },
+    ],
+    harmony: Harmony::Walk { chords: &[&[50, 57], &[52, 59], &[48, 55]], hold: (180.0, 300.0) },
+    pad: Some(Pad { level_db: -3.5, wave: Wave::Triangle, cutoff_hz: 700.0, root: None, ..KERNEL_PAD }),
+    space: Space::hall(9.0, 2000.0, 0.8),
+    gain_db: -29.2,
+    ..MIDNIGHT_KERNEL
 };
 
 const UNDERTOW: Preset = Preset {
@@ -338,7 +377,7 @@ const RAIN_ON_TILES: Preset = Preset {
         Drops { level_db: -4.0, per_second: 150.0, hz: (800.0, 3400.0), ..Drops::FAR },
         Drops { level_db: -7.0, per_second: 14.0, hz: (330.0, 1100.0), range_db: 12.0, ring: 5.0, fall: 0.3, splash: 2 },
     ],
-    gain_db: -26.0,
+    gain_db: -25.4,
     ..RAIN_ON_SLATE
 };
 /// Thin metal in quick rain.
@@ -369,13 +408,41 @@ const PAPER_LANTERN: Preset = Preset {
     ..EMPTY
 };
 
+const FIELD_WIND: Wind = Wind { level_db: -2.0, centre_hz: (380.0, 620.0), q: 1.2, depth_db: 3.0, seconds: (12.0, 35.0), follows: false };
+
 const LONG_GRASS: Preset = Preset {
     id: "long-grass",
-    beds: &[Bed { level_db: 0.0, slope: -4.0, low_hz: 120.0, high_hz: 5000.0, correlation: 0.3, drift: Sway::STILL }],
-    wind: Some(Wind { level_db: -1.0, centre_hz: (380.0, 620.0), q: 1.2, depth_db: 2.5, seconds: (12.0, 35.0) }),
+    beds: &[Bed { level_db: -2.0, slope: -4.0, low_hz: 120.0, high_hz: 5000.0, correlation: 0.3, drift: Sway::STILL }],
+    wind: &[
+        FIELD_WIND,
+        // Stems and seed heads, which move with the wind that is near.
+        Wind { level_db: -15.0, centre_hz: (2300.0, 3400.0), q: 0.5, depth_db: 5.0, follows: true, ..FIELD_WIND },
+        // Far wind, on its own time.
+        Wind { level_db: -8.0, centre_hz: (190.0, 300.0), q: 0.8, depth_db: 2.0, seconds: (25.0, 60.0), follows: false },
+    ],
     evolution: &[Lane { target: Target::Calm, shape: Move::Ease { over: 30.0 }, depth: 0.5 }],
-    gain_db: -28.5,
+    gain_db: -28.0,
     ..EMPTY
+};
+/// The hush of needles overhead: higher, thinner and a little livelier.
+const TALL_PINES: Preset = Preset {
+    beds: &[Bed { level_db: -4.0, slope: -4.0, low_hz: 220.0, high_hz: 5000.0, correlation: 0.1, drift: Sway::STILL }],
+    wind: &[
+        Wind { level_db: -1.0, centre_hz: (600.0, 950.0), q: 1.6, depth_db: 2.5, seconds: (10.0, 28.0), follows: false },
+        Wind { level_db: -18.0, centre_hz: (2800.0, 4000.0), q: 0.6, depth_db: 4.0, follows: true, ..FIELD_WIND },
+    ],
+    gain_db: -27.4,
+    ..LONG_GRASS
+};
+/// Low and sheltered, with no leaves.
+const LOW_DUNES: Preset = Preset {
+    beds: &[Bed { level_db: -3.0, slope: -3.0, low_hz: 160.0, high_hz: 2200.0, correlation: 0.25, drift: Sway::STILL }],
+    wind: &[
+        Wind { level_db: 0.0, centre_hz: (300.0, 480.0), q: 1.4, depth_db: 2.5, seconds: (18.0, 45.0), follows: false },
+        Wind { level_db: -6.0, centre_hz: (190.0, 280.0), q: 0.8, depth_db: 2.0, seconds: (30.0, 70.0), follows: false },
+    ],
+    gain_db: -27.8,
+    ..LONG_GRASS
 };
 
 // ---------------------------------------------------------- Creative Coding
@@ -471,20 +538,22 @@ const SIDE_PROJECT: Preset = Preset {
 /// Slower and darker, with other chords.
 const PROJECT_LATE: Preset = Preset {
     harmony: LATE_CHORDS,
+    beds: &[Bed { level_db: -20.0, slope: -5.0, low_hz: 200.0, high_hz: 3000.0, correlation: 0.3, drift: Sway::STILL }],
     shift: 2,
     score: Score::Groove {
         bpm: 66.0,
         keys: &Part {
-            timbre: Timbre::Tine { attack: 0.008, decay: 4.2, bright: 0.7, mellow: 2.0, bell_db: -40.0, cutoff_hz: 1500.0 },
+            timbre: Timbre::Tine { attack: 0.008, decay: 4.2, bright: 0.7, mellow: 2.0, bell_db: -40.0, cutoff_hz: 1200.0 },
             reverb: 0.45,
             ..KEYS
         },
         bass: &BASS,
         kick: &Part { level_db: -8.0, ..KICK },
-        brush: &Part { level_db: -14.0, ..BRUSH },
+        brush: &Part { level_db: -17.0, ..BRUSH },
         swing: 0.62,
         humanise: 0.016,
     },
+    gain_db: -9.0,
     ..SIDE_PROJECT
 };
 /// Quicker, with soft vibraphone-like bars and no drums.
@@ -511,6 +580,46 @@ const PROJECT_UP: Preset = Preset {
     ..SIDE_PROJECT
 };
 
+const RELOAD_PAD: Pad = Pad {
+    level_db: -11.0,
+    wave: Wave::Saw { detune_cents: 10.0, second: 0.8 },
+    skip_bass: true,
+    cutoff_hz: 1000.0,
+    bloom: 0.9,
+    drive: 0.35,
+    fade: 1.8,
+    stagger: 0.0,
+    sway: sway(1.0, 20.0, 40.0),
+    spread: 0.8,
+    ..Pad::BASE
+};
+const ARP: Part = Part {
+    timbre: Timbre::Filtered { shape: Shape::Saw, detune_cents: 11.0, attack: 0.004, decay: 0.5, cutoff_hz: 1500.0, sweep_octaves: 1.7 },
+    level_db: -9.0,
+    pan: 0.0,
+    reverb: 0.25,
+    delay: 0.45,
+    tremolo: false,
+};
+const ARP_BASS: Part = Part {
+    timbre: Timbre::Filtered { shape: Shape::Square, detune_cents: 0.0, attack: 0.006, decay: 0.5, cutoff_hz: 340.0, sweep_octaves: 0.9 },
+    level_db: -10.0,
+    pan: 0.0,
+    reverb: 0.0,
+    delay: 0.0,
+    tremolo: false,
+};
+const PULSE_KICK: Part =
+    Part { timbre: Timbre::Kick { hz: 50.0, sweep: 2.0, decay: 0.28 }, level_db: -3.0, pan: 0.0, reverb: 0.0, delay: 0.0, tremolo: false };
+const HAT: Part = Part {
+    timbre: Timbre::Hit { centre_hz: 7500.0, q: 1.0, attack: 0.002, decay: 0.07 },
+    level_db: -15.0,
+    pan: 0.0,
+    reverb: 0.05,
+    delay: 0.0,
+    tremolo: false,
+};
+
 const HOT_RELOAD: Preset = Preset {
     id: "hot-reload",
     harmony: Harmony::Loop {
@@ -520,65 +629,129 @@ const HOT_RELOAD: Preset = Preset {
         chance: 0.25,
         hold: Hold::Bars(4),
     },
-    pad: Some(Pad {
-        level_db: -13.0,
-        wave: Wave::Saw { detune_cents: 10.0, second: 1.0 },
-        skip_bass: true,
-        cutoff_hz: 900.0,
-        fade: 1.8,
-        stagger: 0.0,
-        sway: sway(1.0, 20.0, 40.0),
-        spread: 0.8,
-        ..Pad::BASE
-    }),
+    pad: Some(RELOAD_PAD),
     score: Score::Arp {
         bpm: 112.0,
-        arp: &Part {
-            timbre: Timbre::Filtered { shape: Shape::Saw, attack: 0.004, decay: 0.45, cutoff_hz: 1300.0, sweep_octaves: 1.6 },
-            level_db: -9.0,
-            pan: 0.0,
-            reverb: 0.2,
-            delay: 0.45,
-            tremolo: false,
-        },
-        bass: &Part {
-            timbre: Timbre::Filtered { shape: Shape::Square, attack: 0.006, decay: 0.5, cutoff_hz: 320.0, sweep_octaves: 0.8 },
-            level_db: -10.0,
-            pan: 0.0,
-            reverb: 0.0,
-            delay: 0.0,
-            tremolo: false,
-        },
-        kick: &Part {
-            timbre: Timbre::Kick { hz: 50.0, sweep: 2.0, decay: 0.28 },
-            level_db: -3.0,
-            pan: 0.0,
-            reverb: 0.0,
-            delay: 0.0,
-            tremolo: false,
-        },
-        hat: &Part {
-            timbre: Timbre::Hit { centre_hz: 7500.0, q: 1.0, attack: 0.002, decay: 0.07 },
-            level_db: -15.0,
-            pan: 0.0,
-            reverb: 0.05,
-            delay: 0.0,
-            tremolo: false,
-        },
+        pattern: [0, 2, 4, 1, 3, 5, 2, 4],
+        bass_steps: [&[0, 3, 6, 8, 11, 14], &[0, 3, 6, 8, 10, 12, 14]],
+        kick_steps: &[0, 4, 8, 12],
+        hat_steps: &[(2, 1.0), (4, 0.3), (6, 0.9), (10, 1.0), (12, 0.3), (14, 0.95)],
+        arp: &ARP,
+        bass: &ARP_BASS,
+        kick: &PULSE_KICK,
+        hat: &HAT,
     },
     // Three sixteenths at 112 BPM.
-    space: Space { delay: 0.401_785_7, feedback: 0.4, ..Space::hall(2.0, 5000.0, 0.35) },
+    space: Space { delay: 0.401_785_7, feedback: 0.4, chorus: 0.45, ..Space::hall(2.4, 5000.0, 0.4) },
     evolution: &[
         wander(Target::NoteCutoff, 0.5, 1.0, 0.6),
         wander(Target::Density, 5.0, 7.0, 0.3),
         Lane { target: Target::Drums, shape: Move::Dips { every: 12.0, length: 2.0 }, depth: -15.0 },
     ],
-    gain_db: -8.8,
+    gain_db: -9.8,
     ..EMPTY
 };
+/// Late and mellow: D dorian, hollow tones and a half-time kick.
+const RELOAD_NIGHT: Preset = Preset {
+    harmony: Harmony::Loop {
+        // D minor seventh, G seventh, F major seventh, A minor seventh.
+        chords: &[&[38, 57, 60, 65, 69], &[43, 55, 59, 62, 65], &[41, 57, 60, 64, 69], &[33, 55, 60, 64, 67]],
+        substitutes: &[&[], &[36, 55, 60, 64, 67], &[34, 58, 62, 65, 69], &[45, 57, 60, 64, 67]],
+        chance: 0.25,
+        hold: Hold::Bars(4),
+    },
+    pad: Some(Pad { level_db: -14.0, cutoff_hz: 700.0, ..RELOAD_PAD }),
+    score: Score::Arp {
+        bpm: 98.0,
+        pattern: [0, 1, 2, 3, 2, 1, 4, 3],
+        bass_steps: [&[0, 6, 10], &[0, 6, 10, 13]],
+        kick_steps: &[0, 10],
+        hat_steps: &[(4, 0.8), (7, 0.3), (12, 0.8)],
+        arp: &Part {
+            timbre: Timbre::Filtered {
+                shape: Shape::Square,
+                detune_cents: 6.0,
+                attack: 0.008,
+                decay: 0.7,
+                cutoff_hz: 900.0,
+                sweep_octaves: 1.4,
+            },
+            level_db: -9.0,
+            reverb: 0.4,
+            ..ARP
+        },
+        bass: &ARP_BASS,
+        kick: &Part { level_db: -5.0, ..PULSE_KICK },
+        hat: &Part { timbre: Timbre::Hit { centre_hz: 4500.0, q: 0.8, attack: 0.006, decay: 0.12 }, level_db: -19.0, ..HAT },
+    },
+    // Three sixteenths at 98 BPM.
+    space: Space { delay: 0.459_183_7, feedback: 0.45, chorus: 0.5, ..Space::hall(3.6, 3500.0, 0.5) },
+    gain_db: -8.2,
+    ..HOT_RELOAD
+};
+/// Quick and clear: D major, glassy plucks and a light kick.
+const RELOAD_DAWN: Preset = Preset {
+    harmony: Harmony::Loop {
+        // D, A over C sharp, B minor seventh, G.
+        chords: &[&[38, 57, 62, 66, 69], &[37, 57, 61, 64, 69], &[35, 59, 62, 66, 69], &[31, 59, 62, 67, 71]],
+        substitutes: &[&[], &[33, 57, 61, 64, 69], &[40, 59, 64, 67, 71], &[31, 57, 62, 66, 71]],
+        chance: 0.25,
+        hold: Hold::Bars(4),
+    },
+    pad: Some(Pad { level_db: -15.0, wave: Wave::Sines { partials: 5, falloff_db: 7.0 }, cutoff_hz: 2200.0, ..RELOAD_PAD }),
+    score: Score::Arp {
+        bpm: 124.0,
+        pattern: [0, 3, 1, 4, 2, 5, 3, 4],
+        bass_steps: [&[0, 4, 8, 12], &[0, 4, 8, 11, 14]],
+        kick_steps: &[0, 4, 8, 12],
+        hat_steps: &[(2, 1.0), (6, 1.0), (10, 1.0), (14, 1.0)],
+        arp: &Part {
+            timbre: Timbre::Partials {
+                partials: &[(1.0, 0.0, 0.7), (2.0, -7.0, 0.5), (3.0, -14.0, 0.35), (5.0, -24.0, 0.2)],
+                attack: 0.003,
+                cutoff_hz: 5000.0,
+            },
+            level_db: -7.0,
+            ..ARP
+        },
+        bass: &Part { level_db: -12.0, ..ARP_BASS },
+        kick: &Part { level_db: -9.0, ..PULSE_KICK },
+        hat: &HAT,
+    },
+    // Three sixteenths at 124 BPM.
+    space: Space { delay: 0.362_903_2, feedback: 0.4, chorus: 0.35, ..Space::hall(2.8, 6000.0, 0.4) },
+    gain_db: -10.0,
+    ..HOT_RELOAD
+};
 
-const MALLET: Timbre =
-    Timbre::Partials { partials: &[(1.0, 0.0, 1.3), (3.9, -17.0, 0.45), (9.2, -30.0, 0.15)], attack: 0.004, cutoff_hz: 4000.0 };
+const WOOD: Part = Part {
+    timbre: Timbre::Partials { partials: &[(1.0, 0.0, 1.2), (3.95, -15.0, 0.35), (9.4, -27.0, 0.1)], attack: 0.004, cutoff_hz: 4000.0 },
+    level_db: -4.0,
+    pan: -0.45,
+    reverb: 0.25,
+    delay: 0.25,
+    tremolo: false,
+};
+const SOFT_METAL: Part = Part {
+    timbre: Timbre::Partials {
+        partials: &[(1.0, 0.0, 2.8), (2.0, -25.0, 1.6), (4.0, -17.0, 0.9), (10.1, -36.0, 0.25)],
+        attack: 0.009,
+        cutoff_hz: 3200.0,
+    },
+    level_db: -8.5,
+    pan: 0.45,
+    reverb: 0.35,
+    delay: 0.1,
+    tremolo: false,
+};
+const PAPER_PAD: Pad = Pad {
+    level_db: -14.0,
+    wave: Wave::Sines { partials: 4, falloff_db: 9.0 },
+    fade: 5.0,
+    stagger: 0.5,
+    sway: sway(1.0, 20.0, 50.0),
+    ..Pad::BASE
+};
 
 const PAPER_PROTOTYPE: Preset = Preset {
     id: "paper-prototype",
@@ -589,27 +762,87 @@ const PAPER_PROTOTYPE: Preset = Preset {
         chance: 0.2,
         hold: Hold::Bars(8),
     },
-    pad: Some(Pad {
-        level_db: -14.0,
-        wave: Wave::Sines { partials: 3, falloff_db: 10.0 },
-        fade: 5.0,
-        stagger: 0.5,
-        sway: sway(1.0, 20.0, 50.0),
-        ..Pad::BASE
-    }),
+    pad: Some(PAPER_PAD),
     score: Score::Motifs {
         bpm: 92.0,
-        a: &Part { timbre: MALLET, level_db: -4.0, pan: -0.45, reverb: 0.25, delay: 0.25, tremolo: false },
-        b: &Part { timbre: MALLET, level_db: -5.0, pan: 0.45, reverb: 0.25, delay: 0.1, tremolo: false },
+        motifs: [[7, 9, 8, 11, 10, 0, 0, 0], [3, 5, 6, 5, 2, 4, 6, 3]],
+        a: &WOOD,
+        b: &SOFT_METAL,
         // C major pentatonic.
         scale: &[48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72, 74, 76],
         density: 0.68,
     },
     // One beat at 92 BPM.
-    space: Space { delay: 0.652_173_9, feedback: 0.3, ..Space::hall(3.0, 4500.0, 0.4) },
+    space: Space { delay: 0.652_173_9, feedback: 0.3, chorus: 0.2, ..Space::hall(3.0, 4500.0, 0.4) },
     evolution: &[wander(Target::Density, 10.0, 10.0, 0.25), wander(Target::NoteLevel, 0.35, 0.85, 1.0)],
     gain_db: -12.0,
     ..EMPTY
+};
+/// Slow and close: A minor, with muted thumb-piano tones over the wood.
+const PAPER_FOLDED: Preset = Preset {
+    harmony: Harmony::Loop {
+        // A minor, F over A, D minor seventh, E minor seventh.
+        chords: &[&[45, 52, 60, 64], &[45, 53, 60, 65], &[50, 57, 60, 65], &[52, 59, 62, 67]],
+        substitutes: &[&[], &[48, 55, 60, 64], &[50, 57, 62, 65], &[50, 55, 62, 67]],
+        chance: 0.2,
+        hold: Hold::Bars(6),
+    },
+    pad: Some(Pad { level_db: -13.5, ..PAPER_PAD }),
+    score: Score::Motifs {
+        bpm: 74.0,
+        motifs: [[8, 7, 9, 6, 10, 0, 0, 0], [5, 4, 6, 3, 7, 5, 4, 6]],
+        a: &Part {
+            timbre: Timbre::Partials {
+                partials: &[(1.0, 0.0, 1.9), (2.0, -18.0, 0.9), (5.4, -26.0, 0.2)],
+                attack: 0.007,
+                cutoff_hz: 1800.0,
+            },
+            level_db: -5.0,
+            reverb: 0.4,
+            ..WOOD
+        },
+        b: &Part { level_db: -6.0, pan: 0.45, delay: 0.1, ..WOOD },
+        // A minor pentatonic.
+        scale: &[45, 48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72, 74],
+        density: 0.52,
+    },
+    // One beat at 74 BPM.
+    space: Space { delay: 0.810_810_8, feedback: 0.3, chorus: 0.2, ..Space::hall(4.2, 3500.0, 0.5) },
+    gain_db: -11.7,
+    ..PAPER_PROTOTYPE
+};
+/// Small and bright: G major, with glass above soft metal and almost no pad.
+const PAPER_GLASS: Preset = Preset {
+    harmony: Harmony::Loop {
+        // G, E minor, C with a D in it, D.
+        chords: &[&[55, 59, 62, 67], &[52, 59, 64, 67], &[48, 55, 62, 67], &[50, 57, 62, 66]],
+        substitutes: &[&[], &[52, 57, 62, 67], &[48, 55, 64, 67], &[50, 57, 62, 69]],
+        chance: 0.2,
+        hold: Hold::Bars(8),
+    },
+    pad: Some(Pad { level_db: -20.0, ..PAPER_PAD }),
+    score: Score::Motifs {
+        bpm: 106.0,
+        motifs: [[10, 7, 9, 11, 8, 0, 0, 0], [2, 6, 4, 7, 3, 5, 8, 4]],
+        a: &Part {
+            timbre: Timbre::Partials {
+                partials: &[(1.0, 0.0, 1.6), (2.32, -16.0, 0.8), (4.25, -24.0, 0.4)],
+                attack: 0.006,
+                cutoff_hz: 5000.0,
+            },
+            level_db: -6.0,
+            reverb: 0.4,
+            ..WOOD
+        },
+        b: &SOFT_METAL,
+        // G major pentatonic.
+        scale: &[55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81, 83],
+        density: 0.6,
+    },
+    // One beat at 106 BPM.
+    space: Space { delay: 0.566_037_7, feedback: 0.35, chorus: 0.2, ..Space::hall(4.5, 6000.0, 0.4) },
+    gain_db: -10.4,
+    ..PAPER_PROTOTYPE
 };
 
 const OPEN_CANVAS: Preset = Preset {

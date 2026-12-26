@@ -52,11 +52,6 @@ pub struct Sequencer {
     shift: i8,
 }
 
-/// Original motifs, as positions in the scale of the preset.
-const MOTIFS: [[u8; MOTIF]; 2] = [[7, 9, 8, 11, 10, 0, 0, 0], [3, 5, 6, 5, 2, 4, 6, 3]];
-/// Arpeggio as chord tones, grouped in threes.
-const ARPEGGIO: [u8; MOTIF] = [0, 2, 4, 1, 3, 5, 2, 4];
-
 impl Sequencer {
     pub fn new(score: Score, shift: i8, sample_rate: f32, rng: Rng) -> Self {
         let bpm = match score {
@@ -64,7 +59,11 @@ impl Sequencer {
             Score::None | Score::Bells { .. } => 1.0,
         };
         let clock = Clock { samples_per_step: f64::from(sample_rate) * 15.0 / f64::from(bpm), step: 0, sample: 0 };
-        let patterns = if matches!(score, Score::Arp { .. }) { [ARPEGGIO; 2] } else { MOTIFS };
+        let patterns = match score {
+            Score::Arp { pattern, .. } => [pattern; 2],
+            Score::Motifs { motifs, .. } => motifs,
+            _ => [[0; MOTIF]; 2],
+        };
         Self {
             score,
             clock,
@@ -188,7 +187,7 @@ impl Sequencer {
                     on(brush, 0, v * enter(90.0, 90.0), human(&mut self.rng), drums, 0.15, self.rng.bipolar() * 300.0);
                 }
             }
-            Score::Arp { arp, bass, kick, hat, .. } => {
+            Score::Arp { arp, bass, kick, hat, bass_steps, kick_steps, hat_steps, .. } => {
                 let bar = step / STEPS_PER_BAR;
                 let at = (step % STEPS_PER_BAR) as usize;
                 if at == 0 && bar > 0 && bar.is_multiple_of(4) {
@@ -206,24 +205,26 @@ impl Sequencer {
                     let v = accent * self.rng.range((0.8, 1.0)) * enter(0.0, 2.0);
                     on(arp, note, v, 0, level, 0.0, 0.0);
                 }
-                if [0, 3, 6, 8, 11, 14].contains(&at) {
+                if bass_steps[usize::from(bar % 4 == 3)].contains(&at) {
                     let v = if at.is_multiple_of(8) { 1.0 } else { 0.7 };
                     on(bass, tones[0], v * enter(15.0, 30.0), 0, 0.0, 0.0, 0.0);
                 }
-                if at.is_multiple_of(4) {
+                if kick_steps.contains(&at) {
                     on(kick, 0, enter(45.0, 60.0), 0, drums, 0.0, 0.0);
                 }
-                if at % 4 == 2 || (at % 2 == 1 && self.rng.chance(0.2)) {
-                    let v = if at % 4 == 2 { 1.0 } else { 0.4 };
-                    on(hat, 0, v * enter(75.0, 60.0), 0, drums, 0.2, 0.0);
+                // Now and then a quiet extra hat. No two hits are quite the same.
+                let hit = hat_steps.iter().find(|(s, _)| *s == at).map(|(_, v)| *v);
+                if let Some(v) = hit.or_else(|| (at % 2 == 1 && self.rng.chance(0.12)).then_some(0.35)) {
+                    let v = v * self.rng.range((0.75, 1.0)) * enter(75.0, 60.0);
+                    on(hat, 0, v, 0, drums, 0.2, self.rng.bipolar() * 250.0);
                 }
             }
-            Score::Motifs { a, b, scale, density: base, .. } => {
+            Score::Motifs { a, b, motifs, scale, density: base, .. } => {
                 let bar = step / STEPS_PER_BAR;
                 if step.is_multiple_of(STEPS_PER_BAR) && bar > 0 {
                     // The first motifs return about every 20 minutes.
                     if bar.is_multiple_of(460) {
-                        self.patterns = MOTIFS;
+                        self.patterns = motifs;
                     } else if bar.is_multiple_of(8) {
                         let (which, limit) = if self.rng.chance(0.5) { (0, 5) } else { (1, MOTIF) };
                         let i = self.rng.below(limit);
